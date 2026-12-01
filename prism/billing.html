@@ -142,15 +142,15 @@
         </button>
       </div>
 
-      <!-- Optional Founding Partner / Promo Code -->
+      <!-- Optional Promo / Partner Code -->
       <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider font-mono">🤝 Founding Partner / Promo Code</div>
-          <p class="text-xs text-slate-400 mt-0.5">Have a Founding Partner code from a demo? Enter it here to apply your Year 1 discount.</p>
+          <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider font-mono">Promo / Partner Code <span class="text-slate-400 font-normal">(optional)</span></div>
+          <p class="text-xs text-slate-400 mt-0.5">Have a code from our team? Apply it before checking out.</p>
         </div>
         <div class="flex flex-col sm:items-end gap-1.5 w-full sm:w-auto">
           <div class="flex items-center gap-2">
-            <input id="promoCodeInput" type="text" maxlength="32" placeholder="Enter code (e.g. FOUNDING50)" class="w-48 sm:w-52 px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-cyan-400 outline-none text-xs sm:text-sm font-mono uppercase text-white" />
+            <input id="promoCodeInput" type="text" maxlength="32" placeholder="Enter code" class="w-44 sm:w-48 px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-cyan-400 outline-none text-xs sm:text-sm font-mono uppercase text-white" />
             <button type="button" id="btnApplyPromo" class="py-2 px-3.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-bold text-xs cursor-pointer transition-colors">Apply</button>
             <button type="button" id="btnClearPromo" class="hidden py-2 px-2.5 rounded-xl border border-slate-700 hover:border-slate-500 text-slate-300 text-xs cursor-pointer">Clear</button>
           </div>
@@ -601,7 +601,7 @@
       const clr = document.getElementById('btnClearPromo');
       if (!code) {
         clearPromo({ clearInput: false });
-        if (!silentIfEmpty) setPromoFeedback('Enter a Founding Partner or Promo code first.', true);
+        if (!silentIfEmpty) setPromoFeedback('Enter a promo code first.', true);
         return null;
       }
       if (inp) inp.value = code;
