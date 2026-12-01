@@ -141,6 +141,22 @@
           <div class="text-[11px] text-slate-400">One weekend tourney</div>
         </button>
       </div>
+
+      <!-- Optional Founding Partner / Promo Code -->
+      <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider font-mono">🤝 Founding Partner / Promo Code</div>
+          <p class="text-xs text-slate-400 mt-0.5">Have a Founding Partner code from a demo? Enter it here to apply your Year 1 discount.</p>
+        </div>
+        <div class="flex flex-col sm:items-end gap-1.5 w-full sm:w-auto">
+          <div class="flex items-center gap-2">
+            <input id="promoCodeInput" type="text" maxlength="32" placeholder="Enter code (e.g. FOUNDING50)" class="w-48 sm:w-52 px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-cyan-400 outline-none text-xs sm:text-sm font-mono uppercase text-white" />
+            <button type="button" id="btnApplyPromo" class="py-2 px-3.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-bold text-xs cursor-pointer transition-colors">Apply</button>
+            <button type="button" id="btnClearPromo" class="hidden py-2 px-2.5 rounded-xl border border-slate-700 hover:border-slate-500 text-slate-300 text-xs cursor-pointer">Clear</button>
+          </div>
+          <div id="promoFeedback" class="hidden text-xs font-semibold"></div>
+        </div>
+      </div>
     </section>
 
     <!-- Step 2: Accepted Payment Methods -->
@@ -467,36 +483,77 @@
     const PLANS = {
       league: {
         sku: 'independent_league',
+        name: 'Independent League',
+        amount: 149,
+        unit: '/ year',
         badge: 'Independent League — $149 / year',
         label: 'Independent League ($149 / year)',
         price: '$149 / year'
       },
       center: {
         sku: 'center_standard',
+        name: 'Center Standard',
+        amount: 299,
+        unit: '/ year',
         badge: 'Center Standard — $299 / year',
         label: 'Center Standard ($299 / year)',
         price: '$299 / year'
       },
       association: {
         sku: 'association_pro',
+        name: 'Association Pro A.I.',
+        amount: 599,
+        unit: '/ year',
         badge: 'Association Pro A.I. — $599 / year',
         label: 'Association Pro A.I. ($599 / year)',
         price: '$599 / year'
       },
       enterprise: {
         sku: 'enterprise',
+        name: 'State & Enterprise',
+        amount: 1199,
+        unit: '/ year',
         badge: 'State & Enterprise — $1,199 / year',
         label: 'State & Enterprise ($1,199 / year)',
         price: '$1,199 / year'
       },
       event: {
         sku: 'single_event',
+        name: 'Single-Event Pass',
+        amount: 49,
+        unit: '/ event',
         badge: 'Single-Event Pass — $49 / event',
         label: 'Single-Event Pass ($49 / event)',
         price: '$49 / event'
       }
     };
     let selectedPlanKey = 'association';
+    let activePromo = null;
+
+    function formatUsd(val) {
+      const n = Number(val || 0);
+      if (Math.abs(n - Math.round(n)) < 0.005) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+      return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderPricingDisplay() {
+      const plan = PLANS[selectedPlanKey] || PLANS.association;
+      const hasDiscount = Boolean(activePromo && activePromo.sku === plan.sku);
+      const finalAmt = hasDiscount ? Number(activePromo.final_amount_usd) : plan.amount;
+      const priceStr = `${formatUsd(finalAmt)} ${plan.unit}`;
+      const badgeStr = hasDiscount
+        ? `${plan.name} — ${priceStr} (${activePromo.discount_percent}% off ${formatUsd(plan.amount)} · ${activePromo.code})`
+        : plan.badge;
+      const badge = document.getElementById('selectedPlanBadge');
+      if (badge) badge.textContent = badgeStr;
+      const amtBadge = document.getElementById('step2AmountBadge');
+      if (amtBadge) amtBadge.textContent = hasDiscount ? `${priceStr} (${activePromo.code})` : priceStr;
+      document.querySelectorAll('[data-plan-price]').forEach((el) => {
+        el.textContent = priceStr;
+      });
+    }
 
     function applySelectedPlan(key) {
       const actualKey = PLANS[key] ? key : 'association';
@@ -505,16 +562,91 @@
       document.querySelectorAll('.plan-btn').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.plan === actualKey));
       });
-      const badge = document.getElementById('selectedPlanBadge');
-      if (badge) badge.textContent = plan.badge;
-      const amtBadge = document.getElementById('step2AmountBadge');
-      if (amtBadge) amtBadge.textContent = plan.price;
-      document.querySelectorAll('[data-plan-price]').forEach((el) => {
-        el.textContent = plan.price;
-      });
       const sel = document.getElementById('bPlan');
       if (sel) sel.value = plan.label;
+      renderPricingDisplay();
+      const promoVal = (document.getElementById('promoCodeInput')?.value || '').trim();
+      if (promoVal) {
+        validateAndApplyPromo(promoVal, { silentIfEmpty: true });
+      }
     }
+
+    function setPromoFeedback(msg, isError) {
+      const fb = document.getElementById('promoFeedback');
+      if (!fb) return;
+      if (!msg) {
+        fb.textContent = '';
+        fb.classList.add('hidden');
+        return;
+      }
+      fb.textContent = msg;
+      fb.classList.remove('hidden', 'text-emerald-300', 'text-amber-300');
+      fb.classList.add(isError ? 'text-amber-300' : 'text-emerald-300');
+    }
+
+    function clearPromo({ clearInput = false } = {}) {
+      activePromo = null;
+      const inp = document.getElementById('promoCodeInput');
+      const clr = document.getElementById('btnClearPromo');
+      if (clearInput && inp) inp.value = '';
+      if (clr && (!inp || !inp.value.trim())) clr.classList.add('hidden');
+      if (clearInput) setPromoFeedback('', false);
+      renderPricingDisplay();
+    }
+
+    async function validateAndApplyPromo(rawCode, { silentIfEmpty = false } = {}) {
+      const code = String(rawCode || '').trim().toUpperCase();
+      const inp = document.getElementById('promoCodeInput');
+      const btn = document.getElementById('btnApplyPromo');
+      const clr = document.getElementById('btnClearPromo');
+      if (!code) {
+        clearPromo({ clearInput: false });
+        if (!silentIfEmpty) setPromoFeedback('Enter a Founding Partner or Promo code first.', true);
+        return null;
+      }
+      if (inp) inp.value = code;
+      if (clr) clr.classList.remove('hidden');
+      if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
+      try {
+        const plan = PLANS[selectedPlanKey] || PLANS.association;
+        const r = await fetch(`${PRISM_API_BASE}/api/public/billing/validate-promo`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, sku: plan.sku })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.valid) {
+          activePromo = null;
+          renderPricingDisplay();
+          setPromoFeedback(j.error || `Promo code '${code}' could not be applied to ${plan.name}.`, true);
+          return null;
+        }
+        activePromo = j;
+        renderPricingDisplay();
+        setPromoFeedback(`✅ ${j.code} applied — ${j.discount_percent}% off Year 1 (${formatUsd(j.final_amount_usd)} instead of ${formatUsd(j.base_amount_usd)}).`, false);
+        return j;
+      } catch {
+        activePromo = null;
+        renderPricingDisplay();
+        setPromoFeedback('Could not verify promo code right now — please try again.', true);
+        return null;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Apply'; }
+      }
+    }
+
+    document.getElementById('btnApplyPromo')?.addEventListener('click', () => {
+      validateAndApplyPromo(document.getElementById('promoCodeInput')?.value || '');
+    });
+    document.getElementById('btnClearPromo')?.addEventListener('click', () => {
+      clearPromo({ clearInput: true });
+    });
+    document.getElementById('promoCodeInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        validateAndApplyPromo(e.target.value || '');
+      }
+    });
 
     document.querySelectorAll('.plan-btn').forEach((btn) => {
       btn.addEventListener('click', () => applySelectedPlan(btn.dataset.plan));
@@ -527,6 +659,11 @@
     });
 
     const params = new URLSearchParams(window.location.search);
+    const initialPromoParam = (params.get('promo') || '').trim();
+    if (initialPromoParam) {
+      const pInp = document.getElementById('promoCodeInput');
+      if (pInp) pInp.value = initialPromoParam.toUpperCase();
+    }
     applySelectedPlan(params.get('plan') || 'association');
 
     document.querySelectorAll('.btn-copy').forEach((btn) => {
@@ -590,23 +727,29 @@
       const notes = document.getElementById('bNotes').value.trim();
       if (!name || !email || !org) return;
 
+      const curPlan = PLANS[selectedPlanKey] || PLANS.association;
+      const promoApplied = Boolean(activePromo && activePromo.sku === curPlan.sku);
+      const promoLine = promoApplied
+        ? ` | Promo: ${activePromo.code} (${activePromo.discount_percent}% off → ${formatUsd(activePromo.final_amount_usd)} ${curPlan.unit})`
+        : '';
+
       postBillingInquiry({
         name,
         email,
         service: 'Prism 2.0 Billing — ' + plan,
         timelineBudget: method,
-        goal: `Org: ${org} | Method: ${method} | Notes: ${notes || 'None'}`,
+        goal: `Org: ${org} | Method: ${method}${promoLine} | Notes: ${notes || 'None'}`,
         source: 'legacycomputingservices.com/prism/billing.html'
       });
 
       const subj = encodeURIComponent(`Prism 2.0 Billing: ${org} (${plan})`);
       const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nOrganization: ${org}\nPlan: ${plan}\nPayment Method: ${method}\nNotes / Confirmation #: ${notes || '(None)'}`
+        `Name: ${name}\nEmail: ${email}\nOrganization: ${org}\nPlan: ${plan}${promoApplied ? `\nPromo Code: ${activePromo.code} (${formatUsd(activePromo.final_amount_usd)} ${curPlan.unit})` : ''}\nPayment Method: ${method}\nNotes / Confirmation #: ${notes || '(None)'}`
       );
       const mailBtn = document.getElementById('billingMailtoBtn');
       if (mailBtn) mailBtn.href = `mailto:scott@legacycomputingservices.com?subject=${subj}&body=${body}`;
       const txt = document.getElementById('billingSuccessText');
-      if (txt) txt.textContent = `We logged your ${method} note for ${org} (${plan}) for Legacy Computing Services — our team will follow up right away.`;
+      if (txt) txt.textContent = `We logged your ${method} note for ${org} (${plan}${promoApplied ? `, promo ${activePromo.code}` : ''}) for Legacy Computing Services — our team will follow up right away.`;
       document.getElementById('billingConfirmForm').classList.add('hidden');
       document.getElementById('billingSuccess').classList.remove('hidden');
     });
@@ -667,10 +810,24 @@
               throw new Error('Organization name required');
             }
             const sku = (PLANS[selectedPlanKey] || PLANS.association).sku;
+            const typedPromo = (document.getElementById('promoCodeInput')?.value || '').trim().toUpperCase();
+            if (typedPromo && (!activePromo || activePromo.code !== typedPromo || activePromo.sku !== sku)) {
+              const checked = await validateAndApplyPromo(typedPromo, { silentIfEmpty: true });
+              if (!checked) {
+                showIcErr('Please fix or clear your promo code above before clicking Pay.');
+                throw new Error('Promo invalid');
+              }
+            }
             const cr = await fetch(`${PRISM_API_BASE}/api/public/billing/paypal/create-order`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ sku, name, email, org_name: orgName })
+              body: JSON.stringify({
+                sku,
+                name,
+                email,
+                org_name: orgName,
+                promo_code: activePromo && activePromo.sku === sku ? activePromo.code : ''
+              })
             });
             const cj = await cr.json().catch(() => ({}));
             if (!cr.ok || !cj.id) {
@@ -721,7 +878,7 @@
             showIcErr('Checkout cancelled — your selected plan is still ready whenever you want to try again.');
           },
           onError(err) {
-            if (err && (err.message === 'Name required' || err.message === 'Email required' || err.message === 'Organization name required')) return;
+            if (err && (err.message === 'Name required' || err.message === 'Email required' || err.message === 'Organization name required' || err.message === 'Promo invalid')) return;
             showIcErr((err && err.message) || 'Checkout could not be completed. You can also pay via PayPal or Venmo below.');
           }
         }).render('#icPaypalButtons');
