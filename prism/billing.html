@@ -109,8 +109,8 @@
         <button type="button" class="plan-btn text-left rounded-2xl p-4 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/60 transition-all cursor-pointer" data-plan="league" aria-pressed="false">
           <div class="text-[10.5px] font-mono uppercase text-emerald-300">1–2 Leagues</div>
           <div class="mt-1 font-display font-bold text-white text-sm">Independent League</div>
-          <div class="mt-2 text-lg font-extrabold text-white">$14<span class="text-xs font-normal text-slate-400">/mo</span></div>
-          <div class="text-[11px] text-emerald-300 font-semibold">or $149 / year</div>
+          <div class="mt-2 text-lg font-extrabold text-white">$149<span class="text-xs font-normal text-slate-400">/yr</span></div>
+          <div class="text-[11px] text-emerald-300 font-semibold">Unlimited bowlers</div>
         </button>
 
         <button type="button" class="plan-btn text-left rounded-2xl p-4 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/60 transition-all cursor-pointer" data-plan="center" aria-pressed="false">
@@ -153,6 +153,56 @@
         </div>
         <div class="text-xs sm:text-sm text-slate-300 bg-slate-950/75 border border-cyan-500/35 rounded-xl px-4 py-2 shrink-0">
           Total Due: <strong id="step2AmountBadge" class="text-emerald-300 font-mono">$599 / year</strong>
+        </div>
+      </div>
+
+      <!-- Automated PayPal + Venmo + Card Smart Checkout (auto-enabled when server PayPal credentials are active) -->
+      <div id="instantCheckoutBox" class="hidden mb-6 rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-emerald-500/15 via-slate-900/90 to-cyan-500/10 border border-emerald-400/50 space-y-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">⚡ Instant Automated Checkout</span>
+            <h3 class="mt-1.5 font-display text-lg sm:text-xl font-bold text-white">Pay Online &amp; Unlock Prism 2.0 Immediately</h3>
+            <p class="text-xs sm:text-sm text-slate-300">Your workspace, plan features, and Timeless receipt are activated automatically the moment checkout completes.</p>
+          </div>
+          <div class="text-xs sm:text-sm font-mono font-bold text-emerald-300 bg-slate-950/80 border border-emerald-400/35 px-3 py-1.5 rounded-xl">
+            <span data-plan-price>$599 / year</span>
+          </div>
+        </div>
+
+        <div id="instantCheckoutForm" class="space-y-4">
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label for="icName" class="block text-xs font-semibold text-slate-300 mb-1">Your Name *</label>
+              <input id="icName" type="text" placeholder="Jane Smith" class="w-full px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+            </div>
+            <div>
+              <label for="icEmail" class="block text-xs font-semibold text-slate-300 mb-1">Account Email *</label>
+              <input id="icEmail" type="email" placeholder="you@yourcenter.com" class="w-full px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+            </div>
+            <div>
+              <label for="icOrg" class="block text-xs font-semibold text-slate-300 mb-1">Bowling Center / League / Assoc. *</label>
+              <input id="icOrg" type="text" placeholder="Forest Hill Lanes" class="w-full px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-3 max-w-md">
+            <div id="icPaypalButtons" class="min-h-[46px]"></div>
+          </div>
+          <p id="icStatus" class="hidden text-xs font-semibold text-amber-300"></p>
+        </div>
+
+        <div id="icSuccessBox" class="hidden rounded-xl p-4 bg-slate-950/90 border border-emerald-400/50 space-y-2.5">
+          <div class="text-base font-display font-bold text-emerald-300">🎉 Payment Confirmed &amp; Prism 2.0 Unlocked!</div>
+          <p id="icSuccessSummary" class="text-xs sm:text-sm text-slate-200"></p>
+          <div id="icCredsBox" class="hidden rounded-lg bg-slate-900 border border-slate-700 p-3 font-mono text-xs text-cyan-200 space-y-1">
+            <div>Join Code: <strong id="icOutCode" class="text-white"></strong></div>
+            <div>Username: <strong id="icOutUser" class="text-white"></strong></div>
+            <div>Temp Password: <strong id="icOutPass" class="text-emerald-300"></strong></div>
+          </div>
+          <div class="pt-1">
+            <a id="icOpenPrismBtn" href="https://prism.legacycomputingservices.com/?onboarding=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-extrabold text-xs sm:text-sm">
+              🚀 Open Your Unlocked Prism 2.0 Workspace →
+            </a>
+          </div>
         </div>
       </div>
 
@@ -364,7 +414,7 @@
           <div>
             <label for="bPlan" class="block text-xs font-semibold text-slate-300 mb-1.5">Plan</label>
             <select id="bPlan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white">
-              <option value="Independent League ($14/mo or $149/yr)">Independent League ($14/mo or $149/yr)</option>
+              <option value="Independent League ($149 / year)">Independent League ($149 / year)</option>
               <option value="Center Standard ($299 / year)">Center Standard ($299 / year)</option>
               <option value="Association Pro A.I. ($599 / year)" selected>Association Pro A.I. ($599 / year)</option>
               <option value="State & Enterprise ($1,199 / year)">State &amp; Enterprise ($1,199 / year)</option>
@@ -413,37 +463,45 @@
   <script src="../portal/logic.js"></script>
   <script src="../portal/config.js"></script>
   <script>
+    const PRISM_API_BASE = 'https://prism.legacycomputingservices.com';
     const PLANS = {
       league: {
-        badge: 'Independent League — $14/mo or $149/yr',
-        label: 'Independent League ($14/mo or $149/yr)',
-        price: '$14/mo or $149/yr'
+        sku: 'independent_league',
+        badge: 'Independent League — $149 / year',
+        label: 'Independent League ($149 / year)',
+        price: '$149 / year'
       },
       center: {
+        sku: 'center_standard',
         badge: 'Center Standard — $299 / year',
         label: 'Center Standard ($299 / year)',
         price: '$299 / year'
       },
       association: {
+        sku: 'association_pro',
         badge: 'Association Pro A.I. — $599 / year',
         label: 'Association Pro A.I. ($599 / year)',
         price: '$599 / year'
       },
       enterprise: {
+        sku: 'enterprise',
         badge: 'State & Enterprise — $1,199 / year',
         label: 'State & Enterprise ($1,199 / year)',
         price: '$1,199 / year'
       },
       event: {
+        sku: 'single_event',
         badge: 'Single-Event Pass — $49 / event',
         label: 'Single-Event Pass ($49 / event)',
         price: '$49 / event'
       }
     };
+    let selectedPlanKey = 'association';
 
     function applySelectedPlan(key) {
-      const plan = PLANS[key] || PLANS.association;
       const actualKey = PLANS[key] ? key : 'association';
+      const plan = PLANS[actualKey];
+      selectedPlanKey = actualKey;
       document.querySelectorAll('.plan-btn').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.plan === actualKey));
       });
@@ -558,6 +616,117 @@
       document.getElementById('billingSuccess').classList.add('hidden');
       document.getElementById('billingConfirmForm').classList.remove('hidden');
     });
+
+    (async function initAutomatedPayPalCheckout() {
+      const box = document.getElementById('instantCheckoutBox');
+      const btnWrap = document.getElementById('icPaypalButtons');
+      const statusEl = document.getElementById('icStatus');
+      if (!box || !btnWrap) return;
+      function showIcErr(msg) {
+        if (!statusEl) return;
+        statusEl.textContent = msg || '';
+        statusEl.classList.toggle('hidden', !msg);
+      }
+      try {
+        const res = await fetch(`${PRISM_API_BASE}/api/public/billing/config`);
+        const cfg = await res.json().catch(() => ({}));
+        if (!res.ok || !cfg.enabled || !cfg.client_id) return;
+
+        box.classList.remove('hidden');
+        await new Promise((resolve, reject) => {
+          if (window.paypal && typeof window.paypal.Buttons === 'function') return resolve();
+          const s = document.createElement('script');
+          s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.client_id)}&currency=USD&intent=capture&enable-funding=venmo,card`;
+          s.async = true;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error('PayPal SDK unavailable'));
+          document.head.appendChild(s);
+        });
+        if (!window.paypal || typeof window.paypal.Buttons !== 'function') return;
+
+        window.paypal.Buttons({
+          style: { layout: 'vertical', shape: 'rect', label: 'pay', height: 46 },
+          async createOrder() {
+            showIcErr('');
+            const name = (document.getElementById('icName')?.value || '').trim();
+            const email = (document.getElementById('icEmail')?.value || '').trim();
+            const orgName = (document.getElementById('icOrg')?.value || '').trim();
+            if (name.length < 2) {
+              showIcErr('Please enter your name above before clicking Pay.');
+              document.getElementById('icName')?.focus();
+              throw new Error('Name required');
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+              showIcErr('Please enter a valid account email above before clicking Pay.');
+              document.getElementById('icEmail')?.focus();
+              throw new Error('Email required');
+            }
+            if (orgName.length < 2) {
+              showIcErr('Please enter your bowling center, league, or association name above.');
+              document.getElementById('icOrg')?.focus();
+              throw new Error('Organization name required');
+            }
+            const sku = (PLANS[selectedPlanKey] || PLANS.association).sku;
+            const cr = await fetch(`${PRISM_API_BASE}/api/public/billing/paypal/create-order`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ sku, name, email, org_name: orgName })
+            });
+            const cj = await cr.json().catch(() => ({}));
+            if (!cr.ok || !cj.id) {
+              const msg = cj.error || 'Could not start PayPal checkout.';
+              showIcErr(msg);
+              throw new Error(msg);
+            }
+            return cj.id;
+          },
+          async onApprove(data, actions) {
+            showIcErr('Confirming payment & unlocking Prism 2.0…');
+            const capRes = await fetch(`${PRISM_API_BASE}/api/public/billing/paypal/capture-order`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ order_id: data.orderID })
+            });
+            const cj = await capRes.json().catch(() => ({}));
+            if (capRes.status === 422 && cj.issue === 'INSTRUMENT_DECLINED') {
+              showIcErr(cj.error || 'Funding source declined — please choose another card or payment method.');
+              return actions.restart();
+            }
+            if (!capRes.ok || cj.ok === false) {
+              const msg = cj.error || 'Payment capture could not be verified.';
+              showIcErr(msg);
+              throw new Error(msg);
+            }
+            showIcErr('');
+            document.getElementById('instantCheckoutForm')?.classList.add('hidden');
+            const sumEl = document.getElementById('icSuccessSummary');
+            if (sumEl) {
+              sumEl.textContent = `${cj.unlocked_summary || 'Workspace unlocked!'} Receipt and thank-you confirmation sent via email.`;
+            }
+            if (cj.provisioned) {
+              const cBox = document.getElementById('icCredsBox');
+              if (cBox) cBox.classList.remove('hidden');
+              const cOut = document.getElementById('icOutCode');
+              const uOut = document.getElementById('icOutUser');
+              const pOut = document.getElementById('icOutPass');
+              const openBtn = document.getElementById('icOpenPrismBtn');
+              if (cOut) cOut.textContent = cj.join_code || '';
+              if (uOut) uOut.textContent = cj.username || '';
+              if (pOut) pOut.textContent = cj.temp_password || '';
+              if (openBtn && cj.login_url) openBtn.href = cj.login_url;
+            }
+            document.getElementById('icSuccessBox')?.classList.remove('hidden');
+          },
+          onCancel() {
+            showIcErr('Checkout cancelled — your selected plan is still ready whenever you want to try again.');
+          },
+          onError(err) {
+            if (err && (err.message === 'Name required' || err.message === 'Email required' || err.message === 'Organization name required')) return;
+            showIcErr((err && err.message) || 'Checkout could not be completed. You can also pay via PayPal or Venmo below.');
+          }
+        }).render('#icPaypalButtons');
+      } catch {}
+    })();
   </script>
 </body>
 </html>
