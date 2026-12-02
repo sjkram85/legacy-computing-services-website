@@ -1,0 +1,74 @@
+name: Legacy Computing Site Legionnaire (CI)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: lcs-legionnaire-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  legionnaire-gatekeeper:
+    name: Static Security, Assets & Brand Invariants
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Legacy Computing Legionnaire Gatekeeper
+        run: python scripts/legionnaire_guard.py
+
+      - name: Report CI Status to Timeless Centurion
+        if: always()
+        env:
+          CENTURION_TOKEN: ${{ secrets.CENTURION_TOKEN }}
+          CENTURION_URL: https://timeless.legacycomputingservices.com
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHA_SHORT: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import os
+          from scripts import centurion_client
+          if not os.environ.get("CENTURION_TOKEN"):
+              print("CENTURION_TOKEN not set; skipping Centurion report.")
+              raise SystemExit(0)
+          job_status = os.environ.get("JOB_STATUS") or "unknown"
+          ok = job_status == "success"
+          sha = (os.environ.get("SHA_SHORT") or "")[:8]
+          run_url = os.environ.get("RUN_URL") or ""
+          if not ok:
+              centurion_client.report_incident(
+                  title=f"Legacy Computing CI Failed on {sha}",
+                  source_layer="ci",
+                  category="ci_failure",
+                  severity="high",
+                  detail=f"Workflow status: {job_status} · {run_url}",
+                  dedup_key="lcs-ci-gatekeeper",
+                  remediation_tier="tier2_pr_ci",
+                  remediation_pr_url=run_url,
+              )
+          res = centurion_client.send_heartbeat(
+              version=sha or None,
+              ci_status="pass" if ok else "fail",
+              ci_summary=f"Gatekeeper {job_status} ({sha})",
+              auto_resolve_layers=["ci"] if ok else None,
+              verification_note=f"CI Gatekeeper passed on {sha} ({run_url})" if ok else None,
+          )
+          print("Centurion CI report:", res)
+          PY

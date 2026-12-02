@@ -1,0 +1,60 @@
+name: Legacy Computing Site Legionnaire (Night Watch)
+
+on:
+  schedule:
+    # Daily live patrol at 09:30 UTC (04:30 EST / 05:30 EDT)
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: lcs-legionnaire-night-watch
+  cancel-in-progress: false
+
+jobs:
+  night-watch:
+    name: Daily Site, Subpages, APIs & TLS Patrol
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Live Perimeter, Subpages, APIs & TLS Patrol
+        env:
+          CENTURION_TOKEN: ${{ secrets.CENTURION_TOKEN }}
+          CENTURION_URL: https://timeless.legacycomputingservices.com
+        run: python scripts/legionnaire_patrol.py
+
+      - name: Report Night Watch Failure to Timeless Centurion
+        if: failure()
+        env:
+          CENTURION_TOKEN: ${{ secrets.CENTURION_TOKEN }}
+          CENTURION_URL: https://timeless.legacycomputingservices.com
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import os
+          from scripts import centurion_client
+          if not os.environ.get("CENTURION_TOKEN"):
+              raise SystemExit(0)
+          run_url = os.environ.get("RUN_URL") or ""
+          centurion_client.report_incident(
+              title="Legacy Computing Night Watch Alert",
+              source_layer="night_watch",
+              category="patrol_failure",
+              severity="high",
+              detail=f"Night Watch workflow failed. Inspect run: {run_url}",
+              dedup_key="lcs-night-watch-workflow",
+              remediation_tier="tier2_pr_ci",
+              remediation_pr_url=run_url,
+          )
+          centurion_client.send_heartbeat(
+              patrol_status="fail",
+              patrol_summary="Night Watch workflow failed",
+          )
+          PY
