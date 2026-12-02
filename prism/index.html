@@ -113,14 +113,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex h-16 sm:h-20 items-center justify-between gap-4">
         <!-- Brand -->
-        <div class="flex items-center gap-3 min-w-0">
-          <a href="#top" class="flex items-center gap-3 group min-w-0">
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="#top" class="flex items-center gap-3 group shrink-0">
             <img src="assets/prism-icon-192.png" alt="Prism 2.0 Logo" class="h-10 w-10 sm:h-11 sm:w-11 rounded-xl object-cover shadow-cyber-cyan shrink-0" />
-            <div class="leading-tight min-w-0">
-              <span class="block font-display text-base sm:text-lg font-extrabold tracking-wide text-white truncate">
+            <div class="leading-tight">
+              <span class="block font-display text-base sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">
                 PRISM <span class="text-cyan-400">2.0</span>
               </span>
-              <span class="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-slate-400 truncate">
+              <span class="block font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400 whitespace-nowrap">
                 by Legacy Computing Services
               </span>
             </div>
@@ -128,7 +128,7 @@
         </div>
 
         <!-- Desktop Nav -->
-        <nav aria-label="Prism Navigation" class="hidden lg:flex items-center gap-4 text-sm font-medium text-slate-300">
+        <nav aria-label="Prism Navigation" class="hidden xl:flex items-center gap-3.5 text-[13px] font-medium text-slate-300">
           <a href="#features" data-lane-jump="tournaments" class="whitespace-nowrap hover:text-cyan-400 transition-colors">Tournaments</a>
           <a href="#leagues" data-lane-jump="leagues" class="whitespace-nowrap text-sky-300 hover:text-sky-200 font-semibold transition-colors">Prism Leagues</a>
           <a href="#sandbox" class="whitespace-nowrap text-cyan-300 hover:text-cyan-200 font-semibold transition-colors">Interactive Demo</a>
@@ -141,10 +141,10 @@
 
         <!-- Actions -->
         <div class="flex items-center gap-2.5 shrink-0">
-          <a href="https://prism.legacycomputingservices.com/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 hover:border-cyan-400/60 bg-slate-900/80 text-slate-200 hover:text-white text-xs sm:text-sm font-semibold transition-all">
+          <a href="https://prism.legacycomputingservices.com/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 hover:border-cyan-400/60 bg-slate-900/80 text-slate-200 hover:text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
             Staff Sign In
           </a>
-          <a href="#demo" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm shadow-cyber-cyan transition-all">
+          <a href="#demo" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm whitespace-nowrap shadow-cyber-cyan transition-all">
             Book Demo
           </a>
           <button
@@ -152,7 +152,7 @@
             id="mobileMenuBtn"
             aria-label="Toggle Menu"
             aria-expanded="false"
-            class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800">
+            class="xl:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -162,7 +162,7 @@
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800 bg-[#070B12]/95 px-4 pt-3 pb-5 space-y-2">
+    <div id="mobileMenu" class="hidden xl:hidden border-t border-slate-800 bg-[#070B12]/95 px-4 pt-3 pb-5 space-y-2">
       <a href="#features" data-lane-jump="tournaments" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">🏆 Prism Tournaments</a>
       <a href="#leagues" data-lane-jump="leagues" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sky-300 hover:bg-slate-900 font-semibold">🎳 Prism Leagues (BLS Replacement)</a>
       <a href="#sandbox" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-cyan-300 hover:bg-slate-900 font-semibold">▶ Try Interactive Demo</a>
