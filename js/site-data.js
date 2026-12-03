@@ -509,9 +509,8 @@ window.LCS_DATA = {
       },
       {
         q: "What happens to my files and the details I send from Harford County?",
-        a: "This website does not store the consultation. Submit opens your email app, and nothing is delivered until you press Send. PC upgrade work lists bit-accurate cloning onto a new drive. A written privacy policy is not published yet.",
-        /* TODO(owner): how long customer files and drive images are kept, and where a privacy policy should live. */
-        soon: "Coming soon: how long files are kept."
+        a: "Consultations are used strictly to prepare your quote and reply. Any temporary PC backup or drive clone held during a repair or upgrade is permanently erased within 14 days after pickup (or immediately on pickup if you ask). Full details are published in our Legacy Brand Family Privacy Policy at privacy.html.",
+        soon: ""
       }
     ]
   },
