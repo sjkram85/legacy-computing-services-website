@@ -2577,7 +2577,27 @@
         if (planSel && targetVal) planSel.value = targetVal;
       });
     });
+  </script>
 
+  <!-- Proof Screenshot Lightbox Modal -->
+  <div id="proofLightbox" role="dialog" aria-modal="true" aria-labelledby="proofLightboxTitle" class="hidden fixed inset-0 z-[90] backdrop-blur-md p-4 sm:p-6 items-center justify-center" style="background:rgba(4,8,15,0.92)">
+    <div class="relative max-w-4xl w-full cyber-panel rounded-3xl overflow-hidden border-cyan-500/40 shadow-cyber-cyan">
+      <div class="flex items-center justify-between gap-4 px-5 py-3.5 bg-[#09111B] border-b border-slate-800">
+        <h3 id="proofLightboxTitle" class="font-display text-sm sm:text-base font-bold text-white truncate"></h3>
+        <button type="button" id="proofLightboxClose" aria-label="Close preview" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-white font-mono text-xs cursor-pointer">
+          ✕ Close
+        </button>
+      </div>
+      <div class="bg-[#050A12] p-3 sm:p-5 flex justify-center max-h-[75vh] overflow-auto">
+        <img id="proofLightboxImg" src="" alt="" class="max-h-[68vh] w-auto rounded-xl border border-slate-800 object-contain" />
+      </div>
+      <div class="px-5 py-3.5 bg-[#0D1725] border-t border-slate-800">
+        <p id="proofLightboxCaption" class="text-xs sm:text-sm text-slate-300"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
     // Field Proof Lightbox
     (function initProofLightbox() {
       const modal = document.getElementById('proofLightbox');
@@ -2616,23 +2636,5 @@
       });
     })();
   </script>
-
-  <!-- Proof Screenshot Lightbox Modal -->
-  <div id="proofLightbox" role="dialog" aria-modal="true" aria-labelledby="proofLightboxTitle" class="hidden fixed inset-0 z-50 bg-[#04080F]/92 backdrop-blur-md p-4 sm:p-6 items-center justify-center">
-    <div class="relative max-w-4xl w-full cyber-panel rounded-3xl overflow-hidden border-cyan-500/40 shadow-cyber-cyan">
-      <div class="flex items-center justify-between gap-4 px-5 py-3.5 bg-[#09111B] border-b border-slate-800">
-        <h3 id="proofLightboxTitle" class="font-display text-sm sm:text-base font-bold text-white truncate"></h3>
-        <button type="button" id="proofLightboxClose" aria-label="Close preview" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-white font-mono text-xs cursor-pointer">
-          ✕ Close
-        </button>
-      </div>
-      <div class="bg-[#050A12] p-3 sm:p-5 flex justify-center max-h-[75vh] overflow-auto">
-        <img id="proofLightboxImg" src="" alt="" class="max-h-[68vh] w-auto rounded-xl border border-slate-800 object-contain" />
-      </div>
-      <div class="px-5 py-3.5 bg-[#0D1725] border-t border-slate-800">
-        <p id="proofLightboxCaption" class="text-xs sm:text-sm text-slate-300"></p>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
