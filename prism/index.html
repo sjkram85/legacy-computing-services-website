@@ -128,13 +128,12 @@
         </div>
 
         <!-- Desktop Nav -->
-        <nav aria-label="Prism Navigation" class="hidden xl:flex items-center gap-3.5 text-[13px] font-medium text-slate-300">
+        <nav aria-label="Prism Navigation" class="hidden xl:flex items-center gap-4 text-[13px] font-medium text-slate-300">
+          <a href="#field-proof" class="whitespace-nowrap text-emerald-300 hover:text-emerald-200 font-semibold transition-colors">Live Proof</a>
           <a href="#features" data-lane-jump="tournaments" class="whitespace-nowrap hover:text-cyan-400 transition-colors">Tournaments</a>
           <a href="#leagues" data-lane-jump="leagues" class="whitespace-nowrap text-sky-300 hover:text-sky-200 font-semibold transition-colors">Prism Leagues</a>
           <a href="#sandbox" class="whitespace-nowrap text-cyan-300 hover:text-cyan-200 font-semibold transition-colors">Interactive Demo</a>
-          <a href="#preview" class="whitespace-nowrap hover:text-cyan-400 transition-colors">Screenshots</a>
           <a href="#pricing" class="whitespace-nowrap hover:text-cyan-400 transition-colors">Pricing</a>
-          <a href="#peace-of-mind" class="whitespace-nowrap text-emerald-300 hover:text-emerald-200 font-semibold transition-colors">Peace of Mind</a>
           <a href="#faq" class="whitespace-nowrap hover:text-cyan-400 transition-colors">FAQ</a>
           <a href="../" class="whitespace-nowrap text-slate-400 hover:text-white transition-colors font-mono text-xs">← Main Site</a>
         </nav>
@@ -163,13 +162,11 @@
 
     <!-- Mobile Drawer -->
     <div id="mobileMenu" class="hidden xl:hidden border-t border-slate-800 bg-[#070B12]/95 px-4 pt-3 pb-5 space-y-2">
+      <a href="#field-proof" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-emerald-300 hover:bg-slate-900 font-semibold">✓ Live 24-Lane Proof</a>
       <a href="#features" data-lane-jump="tournaments" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">🏆 Prism Tournaments</a>
       <a href="#leagues" data-lane-jump="leagues" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sky-300 hover:bg-slate-900 font-semibold">🎳 Prism Leagues (BLS Replacement)</a>
       <a href="#sandbox" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-cyan-300 hover:bg-slate-900 font-semibold">▶ Try Interactive Demo</a>
-      <a href="#preview" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">Screenshots</a>
       <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">Pricing</a>
-      <a href="#peace-of-mind" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-emerald-300 hover:bg-slate-900 font-semibold">🛡️ Peace of Mind &amp; Guarantees</a>
-      <a href="#community" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-indigo-300 hover:bg-slate-900 font-semibold">🤝 Community (Coming Soon)</a>
       <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">FAQ</a>
       <a href="../" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-900 hover:text-white font-mono text-xs">← Back to Legacy Computing Services</a>
       <div class="pt-2 grid grid-cols-2 gap-2">
@@ -182,468 +179,64 @@
   <main id="top">
 
     <!-- =================================================================== -->
-    <!-- 2. HERO SECTION                                                     -->
+    <!-- 1. CLEAN HERO SECTION                                               -->
     <!-- =================================================================== -->
     <section class="relative bg-cyber-matrix border-b border-slate-800/80 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
-        <div class="max-w-4xl mx-auto text-center space-y-6">
-          <div class="flex flex-wrap items-center justify-center gap-2.5">
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300 font-mono text-xs uppercase tracking-[0.14em]">
-              <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-              Built for USBC Associations, Bowling Centers &amp; Tournament Tours
-            </div>
-            <a href="#field-proof" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-300 font-mono text-xs font-bold uppercase tracking-[0.12em] transition-all">
-              <span>✓ Battle-Tested Live:</span>
-              <span class="text-white">55 Bowlers · 24 Lanes · 162/162 Games →</span>
-            </a>
-          </div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 lg:pt-16 lg:pb-20 text-center space-y-6">
+        <a href="#field-proof" class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-300 font-mono text-xs font-bold uppercase tracking-[0.12em] transition-all">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span>Battle-Tested Live:</span>
+          <span class="text-white">55 Bowlers · 24 Lanes · 162/162 Games · Forest Hill Lanes →</span>
+        </a>
 
-          <div class="flex justify-center">
-            <img src="assets/prism-icon-512.png" alt="Prism Tournament Control Center" class="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl object-cover shadow-cyber-cyan ring-1 ring-cyan-400/30" />
-          </div>
+        <div class="flex justify-center">
+          <img src="assets/prism-icon-512.png" alt="Prism Tournament Control Center" class="h-20 w-20 rounded-2xl object-cover shadow-cyber-cyan ring-1 ring-cyan-400/30" />
+        </div>
 
-          <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.08]">
-            Run USBC Tournaments &amp; Weekly Leagues — <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-emerald-300">Without 1990s Software.</span>
-          </h1>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.08]">
+          Run USBC Tournaments &amp; Weekly Leagues — <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-emerald-300">Without 1990s Software.</span>
+        </h1>
 
-          <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed">
-            Launch cleanly with a <strong class="text-white">5-step guided setup wizard</strong>, drop a flyer or BLS sheet for <strong class="text-white">10-second Smart Assist auto-setup (with full manual review)</strong>, track <strong class="text-white">Live Insights</strong> (projected cut lines, lane-pair radar &amp; typo alerts), run <strong class="text-white">Treasurer-Only Mode</strong>, and give bowlers a <strong class="text-white">$0/mo portal</strong> with Match Calc, Sub-Finder &amp; PIN Dues Wallet.
-          </p>
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed">
+          Set up events in seconds with Flyer Auto-Setup, score from any phone, drive live Lobby TVs, and give bowlers a <strong class="text-white">$0/mo mobile portal</strong> — built by USBC operators for centers, associations, and weekly leagues.
+        </p>
 
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <a href="https://prism.legacycomputingservices.com/start" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base shadow-cyber-cyan transition-all">
-              🚀 Start Free 14-Day Trial
-            </a>
-            <a href="#sandbox" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 font-bold text-sm sm:text-base transition-all">
-              ▶ Try Interactive Demo
-            </a>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-400">
-            <span>No credit card required</span>
-            <span aria-hidden="true">·</span>
-            <a href="#promo-video" class="text-slate-300 hover:text-cyan-300 underline underline-offset-4 transition-colors">🎬 Watch Promo Video</a>
-            <span aria-hidden="true">·</span>
-            <a href="#pricing" class="text-slate-300 hover:text-cyan-300 underline underline-offset-4 transition-colors">View Pricing</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://prism.legacycomputingservices.com/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:text-white font-semibold transition-colors">Existing Customer Login →</a>
-          </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a href="https://prism.legacycomputingservices.com/start" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base shadow-cyber-cyan transition-all">
+            🚀 Start Free 14-Day Trial
+          </a>
+          <a href="#sandbox" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 font-bold text-sm sm:text-base transition-all">
+            ▶ Try Interactive Demo
+          </a>
+          <a href="#promo-video" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm transition-all">
+            🎬 Watch 90-Sec Video
+          </a>
+        </div>
 
-          <!-- Trust Strip -->
-          <div class="pt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
-            <div class="cyber-panel rounded-2xl px-4 py-3 flex items-center gap-3">
-              <span class="text-emerald-400 text-lg">✓</span>
-              <div class="text-xs leading-snug"><strong class="block text-white">5-Step Guided Setup &amp; App</strong><span class="text-slate-400">Installable App on Phone, Tablet &amp; PC</span></div>
-            </div>
-            <div class="cyber-panel rounded-2xl px-4 py-3 flex items-center gap-3">
-              <span class="text-emerald-400 text-lg">✓</span>
-              <div class="text-xs leading-snug"><strong class="block text-white">Wi-Fi Drop &amp; Unsaved Guard</strong><span class="text-slate-400">Live offline queue &amp; pre-squad check</span></div>
-            </div>
-            <div class="cyber-panel rounded-2xl px-4 py-3 flex items-center gap-3">
-              <span class="text-emerald-400 text-lg">✓</span>
-              <div class="text-xs leading-snug"><strong class="block text-white">Youth SMART &amp; Officer Roles</strong><span class="text-slate-400">USBC Officer logins &amp; private Captain PINs</span></div>
-            </div>
-            <div class="cyber-panel rounded-2xl px-4 py-3 flex items-center gap-3">
-              <span class="text-emerald-400 text-lg">✓</span>
-              <div class="text-xs leading-snug"><strong class="block text-white">Private, Locked Data Vaults</strong><span class="text-slate-400">Every league &amp; center stays 100% separate</span></div>
-            </div>
-          </div>
-
-          <!-- Two Clear Product Lanes -->
-          <div class="pt-2 grid sm:grid-cols-2 gap-3.5 text-left">
-            <a href="#features" data-lane-jump="tournaments" class="cyber-panel cyber-panel-hover rounded-2xl p-4 sm:p-5 border-cyan-500/35 flex items-center justify-between gap-4 group">
-              <div>
-                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-cyan-400 font-semibold">Track 1 · Tournament Directors</div>
-                <div class="font-display font-bold text-white text-base sm:text-lg mt-0.5">🏆 Running USBC Tournaments?</div>
-                <p class="text-xs text-slate-300 mt-1">10-Sec Flyer Auto-Setup, Live Insights Radar, Phone Photo Scoring (always reviewable), 0%-Fee Payment Links, Multi-Entry Brackets &amp; WinLABS/SMART.</p>
-              </div>
-              <span class="shrink-0 font-mono text-xs font-bold text-cyan-300 group-hover:translate-x-0.5 transition-transform">Explore →</span>
-            </a>
-            <a href="#leagues" data-lane-jump="leagues" class="cyber-panel cyber-panel-hover rounded-2xl p-4 sm:p-5 border-emerald-500/35 flex items-center justify-between gap-4 group">
-              <div>
-                <div class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-emerald-400 font-semibold">Track 2 · Secretaries &amp; Treasurers</div>
-                <div class="font-display font-bold text-white text-base sm:text-lg mt-0.5">🎳 Weekly Leagues &amp; Treasurer-Only Mode</div>
-                <p class="text-xs text-slate-300 mt-1">BLS Migration or Treasurer-Only 1-Click Excel/Sheets start — put the $0/mo Bowler Portal on every bowler’s phone without asking your secretary to leave BLS.</p>
-              </div>
-              <span class="shrink-0 font-mono text-xs font-bold text-emerald-300 group-hover:translate-x-0.5 transition-transform">Explore →</span>
-            </a>
-          </div>
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-400">
+          <span>No credit card required</span>
+          <span aria-hidden="true">·</span>
+          <span>Works on Mac, PC, iPad &amp; Phone</span>
+          <span aria-hidden="true">·</span>
+          <a href="#pricing" class="text-slate-300 hover:text-cyan-300 underline underline-offset-4 transition-colors">View Pricing</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://prism.legacycomputingservices.com/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:text-white font-semibold transition-colors">Existing Customer Login →</a>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 2A. 90-SECOND COMMERCIAL PROMO VIDEO                                -->
-    <!-- =================================================================== -->
-    <section id="promo-video" class="py-14 lg:py-20 bg-[#0B131E] border-b border-slate-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Product Story &amp; Promo · Natural Studio Narration</span>
-          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Why We Built Prism 2.0 — Better, Faster, Safer Bowling Software
-          </h2>
-          <p class="mt-2.5 text-slate-300 text-base">
-            See why Prism 2.0 was built — and how it helps volunteer league officers, centers, and associations run leagues and tournaments better, faster, and safer.
-          </p>
-        </div>
-
-        <div class="mt-8 cyber-panel rounded-3xl overflow-hidden border-cyan-500/40 shadow-cyber-cyan">
-          <div class="bg-[#070D16] p-2 sm:p-3">
-            <div class="relative aspect-video rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
-              <video id="prismPromoVideo" controls playsinline webkit-playsinline x-webkit-airplay="allow" controlsList="nodownload" preload="metadata" poster="assets/screen-scoring.png?v=3" class="w-full h-full object-cover block">
-                <source src="assets/Prism_2_Promo.mp4?v=6" type="video/mp4" />
-              </video>
-              <div id="prismPromoFallback" class="hidden absolute inset-0 bg-[#08101A]/95 flex flex-col items-center justify-center p-6 text-center gap-3">
-                <img src="assets/screen-scoring.png?v=3" alt="Prism 2.0 Control Center Preview" class="max-h-44 rounded-xl border border-slate-700 opacity-90" />
-                <p class="text-xs sm:text-sm text-slate-300">Inline playback isn’t available in this browser view — open or download the HD promo directly.</p>
-                <a href="assets/Prism_2_Promo.mp4?v=6" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs">
-                  🎬 Watch / Download Promo Video (MP4)
-                </a>
-              </div>
-            </div>
-          </div>
-          <div class="px-5 sm:px-7 py-4 bg-[#0D1725] border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="text-xs sm:text-sm text-slate-300">
-              <strong class="text-white">Share with your board or proprietor:</strong> Download the HD MP4 or jump straight into the interactive practice demo below.
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-              <a href="assets/Prism_2.0_Board_Pitch_Sheet.pdf?v=12" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 font-bold text-xs transition-all">
-                📄 1-Page Board Pitch PDF
-              </a>
-              <a href="assets/Prism_2_Promo.mp4?v=6" download="Prism_2.0_Promo.mp4" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs transition-all">
-                ⬇ Download MP4
-              </a>
-              <a href="#demo" class="px-4 py-2 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs transition-all">
-                Book 3-Min Demo →
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 2B. INTERACTIVE HANDS-ON SANDBOX DEMO (COLLAPSIBLE TO KEEP SHORT)   -->
-    <!-- =================================================================== -->
-    <section id="sandbox" class="py-6 bg-[#0E1726] border-b border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <details id="details-sandbox" class="faq-item cyber-panel rounded-3xl p-5 sm:p-6 border-emerald-500/35">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer">
-            <div>
-              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">Hands-On Interactive Demo · No Sign-Up Needed</span>
-              <h2 class="mt-0.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
-                ▶ Test Drive Prism 2.0 Right Here (Scoring, Phone Photo Scan, 10-Sec Flyer Auto-Setup, Brackets &amp; League Treasurer)
-              </h2>
-            </div>
-            <span class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-bold text-xs">
-              Try Demo
-              <svg class="faq-chev w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-            </span>
-          </summary>
-          <div class="mt-6">
-
-        <!-- Sandbox Mode Tabs -->
-        <div class="mt-8 flex flex-wrap justify-center gap-2.5" role="tablist" aria-label="Interactive Practice Demos">
-          <button type="button" role="tab" aria-selected="true" data-sb="scoring" class="sb-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            ⚡ 1. Live Scoring &amp; Lobby Kiosk TV
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-sb="flyer" class="sb-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            📄 2. 10-Sec Flyer Auto-Setup
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-sb="bracket" class="sb-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            🌿 3. Zero-Self-Matchup Brackets
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-sb="league" class="sb-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            💵 4. League Treasurer &amp; BLS
-          </button>
-        </div>
-
-        <!-- Sandbox Stage -->
-        <div class="mt-7 cyber-panel rounded-3xl p-5 sm:p-7 border-cyan-500/35 shadow-cyber-cyan">
-
-          <!-- PANEL 1: LIVE SCORING + OCR + KIOSK TV -->
-          <div id="sb-panel-scoring">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Live Handicap Engine · 90% of 220 · 3-Game Singles</span>
-                <h3 class="font-display text-lg font-bold text-white">Type any score below (or simulate Phone Photo Score Scan)</h3>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" id="btnSimOcr" class="px-4 py-2 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer transition-all">
-                  📷 Simulate Phone Photo Score Scan
-                </button>
-                <button type="button" id="btnResetScores" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold text-xs sm:text-sm cursor-pointer">
-                  Reset
-                </button>
-              </div>
-            </div>
-
-            <div class="grid lg:grid-cols-12 gap-6 items-start">
-              <!-- Desk Score Grid -->
-              <div class="lg:col-span-7 overflow-x-auto rounded-2xl border border-slate-800 bg-[#08101A]">
-                <table class="w-full text-left text-xs sm:text-sm">
-                  <thead class="bg-[#0E1929] text-slate-400 font-mono text-[11px] uppercase">
-                    <tr>
-                      <th class="px-3 py-2.5">Slot</th>
-                      <th class="px-3 py-2.5">Bowler (Avg)</th>
-                      <th class="px-2 py-2.5 text-center">Hdcp/G</th>
-                      <th class="px-2 py-2.5 text-center">G1</th>
-                      <th class="px-2 py-2.5 text-center">G2</th>
-                      <th class="px-2 py-2.5 text-center">G3</th>
-                    </tr>
-                  </thead>
-                  <tbody id="sbScoreBody" class="divide-y divide-slate-800/70"></tbody>
-                </table>
-                <div id="sbOcrToast" class="hidden px-4 py-2.5 bg-emerald-500/15 border-t border-emerald-500/35 text-emerald-300 text-xs font-semibold"></div>
-              </div>
-
-              <!-- Live Mini Lobby Kiosk TV -->
-              <div class="lg:col-span-5 rounded-2xl border border-cyan-500/40 bg-gradient-to-b from-[#0E1D31] to-[#08101A] p-4 sm:p-5">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center gap-2">
-                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-300">Live Lobby Kiosk TV</span>
-                  </div>
-                  <span class="font-mono text-[11px] text-slate-400">Prize Pool: $200</span>
-                </div>
-                <div id="sbKioskList" class="space-y-2"></div>
-                <p class="mt-3 text-[11px] text-slate-400">
-                  Updates instantaneously on concourse TVs &amp; bowlers’ phones — zero paper sheets taped to the wall.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANEL 2: A.I. FLYER IMPORT SIMULATOR -->
-          <div id="sb-panel-flyer" class="hidden">
-            <div class="grid lg:grid-cols-12 gap-6 items-start">
-              <div class="lg:col-span-5 space-y-3">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Step 1 · Choose a Sample Tournament Flyer</span>
-                <h3 class="font-display text-lg font-bold text-white">Drop a PDF or Photo — Done in 10 Seconds</h3>
-                <div class="space-y-2">
-                  <button type="button" data-flyer="youth" class="sb-flyer-pick w-full text-left p-3.5 rounded-xl border border-cyan-400/60 bg-cyan-500/10 text-white cursor-pointer">
-                    <div class="font-bold text-sm">🏆 Youth SMART Championship Flyer (PDF)</div>
-                    <div class="text-xs text-slate-300 mt-0.5">4 Boys/Girls divisions · 90% of 210 · $35 SMART entry</div>
-                  </button>
-                  <button type="button" data-flyer="adult" class="sb-flyer-pick w-full text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-200 hover:border-cyan-400/50 cursor-pointer">
-                    <div class="font-bold text-sm">🎳 Memorial Handicap Singles Flyer (Photo)</div>
-                    <div class="text-xs text-slate-400 mt-0.5">3 games + Top-5 Stepladder · 80% of 225 · $50 cash</div>
-                  </button>
-                  <button type="button" data-flyer="doubles" class="sb-flyer-pick w-full text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-200 hover:border-cyan-400/50 cursor-pointer">
-                    <div class="font-bold text-sm">🔥 Scratch Doubles Marathon Sweeper (PDF)</div>
-                    <div class="text-xs text-slate-400 mt-0.5">6 games scratch · Auto A/B &amp; C/D lane pairing · $120/team</div>
-                  </button>
-                </div>
-                <button type="button" id="btnRunFlyerAi" class="w-full py-3 px-4 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-sm shadow-cyber-cyan cursor-pointer transition-all">
-                  ✨ Pre-Fill Flyer with Smart Assist
-                </button>
-              </div>
-
-              <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#08101A] p-5">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="font-mono text-xs text-cyan-300">SMART ASSIST PRE-FILLED DRAFT (EDIT BEFORE SAVING)</span>
-                  <span id="sbFlyerTime" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">Ready</span>
-                </div>
-                <div id="sbFlyerOut" class="space-y-3 text-sm text-slate-300"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- PANEL 3: MULTI-ENTRY BRACKETS -->
-          <div id="sb-panel-bracket" class="hidden">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Collision-Free Multi-Entry Engine</span>
-                <h3 class="font-display text-lg font-bold text-white">8-Person Brackets — Guaranteed Zero Self-Matchups</h3>
-              </div>
-              <button type="button" id="btnGenBracket" class="px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer">
-                🔀 Shuffle &amp; Generate Bracket
-              </button>
-            </div>
-            <div id="sbBracketGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-            <p class="mt-4 text-xs text-slate-400">
-              Unlike manual spreadsheets or clunky add-on bracket programs, Prism runs multi-entry brackets, High Game Pots, Eliminator, and Mystery Score directly from your live lane scores.
-            </p>
-          </div>
-
-          <!-- PANEL 4: LEAGUE TREASURER & BLS -->
-          <div id="sb-panel-league" class="hidden">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Prism Leagues · Week 2 Treasurer &amp; Point Engine</span>
-                <h3 class="font-display text-lg font-bold text-white">Edit Nightly Dues or Simulate a Google Sheet Import</h3>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btnSbLgSheet" class="px-3.5 py-2 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs cursor-pointer transition-all">
-                  📥 Simulate Google Sheet Import
-                </button>
-                <button type="button" id="btnSbLgExact" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/45 text-emerald-300 font-bold text-xs cursor-pointer">
-                  ✓ Fill Exact ($20)
-                </button>
-              </div>
-            </div>
-
-            <!-- Point System + Fee Split Bar -->
-            <div class="mb-5 grid md:grid-cols-2 gap-3 text-xs">
-              <div class="p-3 rounded-xl bg-[#08101A] border border-slate-800 flex flex-wrap items-center gap-2.5">
-                <span class="font-mono text-slate-400 uppercase">Split/Wk:</span>
-                <label class="text-slate-300">Dues $<input type="number" id="sbLgDues" value="20" min="1" step="1" class="w-12 ml-1 px-1.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono text-center" /></label>
-                <label class="text-slate-300">Lin $<input type="number" id="sbLgLin" value="12" min="0" step="1" class="w-12 ml-1 px-1.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono text-center" /></label>
-                <label class="text-slate-300">Sec $<input type="number" id="sbLgSec" value="1" min="0" step="0.5" class="w-12 ml-1 px-1.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono text-center" /></label>
-                <span id="sbLgPrzBadge" class="ml-auto font-mono font-bold text-amber-300">Prize: $7.00/wk</span>
-              </div>
-              <div class="p-3 rounded-xl bg-[#08101A] border border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                <label for="sbLgPts" class="font-mono text-slate-400 uppercase">Point System:</label>
-                <select id="sbLgPts" class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-semibold">
-                  <option value="7pt" selected>7-Point Standard (2/gm + 1 ser)</option>
-                  <option value="4pt">4-Point Streamlined (1/gm + 1 ser)</option>
-                  <option value="split_team">Split Match / Team (15-Pt Hybrid)</option>
-                  <option value="sport_multi">Sport Multi-Match (2 gms/match · 6 pts)</option>
-                </select>
-                <span id="sbLgPtsHint" class="font-mono text-cyan-300 font-semibold">7 pts/wk</span>
-              </div>
-            </div>
-
-            <div class="grid lg:grid-cols-12 gap-5 items-start">
-              <div class="lg:col-span-8 overflow-x-auto rounded-2xl border border-slate-800 bg-[#08101A]">
-                <table class="w-full text-left text-xs sm:text-sm">
-                  <thead class="bg-[#0E1929] text-slate-400 font-mono text-[11px] uppercase">
-                    <tr>
-                      <th class="px-3 py-2.5">Bowler (Prior Paid)</th>
-                      <th class="px-2 py-2.5 text-center">Paid Wk 2 ($)</th>
-                      <th class="px-3 py-2.5">Live Split</th>
-                      <th class="px-3 py-2.5">YTD Status</th>
-                    </tr>
-                  </thead>
-                  <tbody id="sbLgBody" class="divide-y divide-slate-800/70"></tbody>
-                </table>
-                <div id="sbLgToast" class="hidden px-4 py-2.5 bg-emerald-500/15 border-t border-emerald-500/35 text-emerald-300 text-xs font-semibold"></div>
-              </div>
-              <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5">
-                <div class="p-3.5 rounded-xl bg-[#08101A] border border-emerald-500/35">
-                  <div class="font-mono text-[10px] uppercase text-slate-400">Cash Collected (Wk 2)</div>
-                  <div id="sbLgCash" class="font-mono text-xl font-extrabold text-emerald-300 mt-0.5">$140.00</div>
-                </div>
-                <div class="p-3.5 rounded-xl bg-[#08101A] border border-cyan-500/35">
-                  <div class="font-mono text-[10px] uppercase text-slate-400">Alley Lineage Share</div>
-                  <div id="sbLgLinTot" class="font-mono text-xl font-extrabold text-cyan-300 mt-0.5">$84.00</div>
-                </div>
-                <div class="p-3.5 rounded-xl bg-[#08101A] border border-amber-500/35">
-                  <div class="font-mono text-[10px] uppercase text-slate-400">Prize Fund Share</div>
-                  <div id="sbLgPrzTot" class="font-mono text-xl font-extrabold text-amber-300 mt-0.5">$49.00</div>
-                </div>
-                <div class="p-3.5 rounded-xl bg-[#08101A] border border-slate-700">
-                  <div class="font-mono text-[10px] uppercase text-slate-400">Net Bank Deposit</div>
-                  <div id="sbLgDeposit" class="font-mono text-xl font-extrabold text-white mt-0.5">$92.00</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 2C. PRISM 2.0 VS. LEGACY 1990s SOFTWARE COMPARISON (COLLAPSIBLE)    -->
-    <!-- =================================================================== -->
-    <section id="compare" class="py-5 border-b border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <details id="details-compare" class="faq-item cyber-panel rounded-3xl p-5 sm:p-6 border-slate-700/70">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer">
-            <div>
-              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-400">Side-by-Side Comparison</span>
-              <h2 class="mt-0.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Prism 2.0 vs. Legacy Desktop Software &amp; Excel
-              </h2>
-            </div>
-            <span class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-bold text-xs">
-              Compare
-              <svg class="faq-chev w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-            </span>
-          </summary>
-
-        <div class="mt-6 cyber-panel rounded-2xl overflow-hidden border-slate-700/70">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[#09121E] border-b border-slate-800">
-                <tr>
-                  <th class="px-5 py-4 font-mono text-xs uppercase tracking-wider text-slate-400">Workflow</th>
-                  <th class="px-5 py-4 font-mono text-xs uppercase tracking-wider text-rose-300">Legacy Desktop Software / Excel</th>
-                  <th class="px-5 py-4 font-mono text-xs uppercase tracking-wider text-emerald-300 bg-cyan-500/10">Prism 2.0 Control Center</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-800/80">
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white">Devices &amp; Collaboration</td>
-                  <td class="px-5 py-4 text-slate-400">✕ Tied to 1 Windows laptop · USB backups · single operator bottleneck</td>
-                  <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ 100% Browser &amp; Mobile + Built-In TD Team Chat</strong> — Windows, Mac, iPad, or phone with live multi-director sync, online presence &amp; instant staff chat</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white">Tournament Setup &amp; Entry Fees</td>
-                  <td class="px-5 py-4 text-slate-400">✕ 30–45 minutes clicking through dated menus for divisions, handicaps &amp; manual Venmo checks</td>
-                  <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ 5-Step Guided Setup + 10-Sec Smart Assist Flyer Pre-Fill + 0%-Fee Payment Links</strong> — attach Venmo, PayPal, Square, or Stripe checkout links at zero Prism fee</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white">Score Entry, Live Insights &amp; Floor Sync</td>
-                  <td class="px-5 py-4 text-slate-400">✕ Paper recap sheets walked to the desk; manual cut-line &amp; typo hunting</td>
-                  <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ Phone Photo Scoring + Live Insights Radar + Offline Queue</strong> — auto Projected Cut Line, Lane-Pair Radar, Typo Alerts &amp; live Wi-Fi drop banner</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white">Desk Speed &amp; Safety Controls</td>
-                  <td class="px-5 py-4 text-slate-400">✕ Clumsy menu trees, easy to forget unsaved tabs, missed missing-lane assignments</td>
-                  <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ Ctrl+K Quick Jump + Pre-Squad Readiness Check</strong> — instant command palette, missing-lane/avg guard &amp; Unsaved-Changes Guard</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white">Bowler &amp; Lobby Experience</td>
-                  <td class="px-5 py-4 text-slate-400">✕ Printouts taped to the concourse wall; crowded desk asking “what’s the cut?”</td>
-                  <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ Live Lobby Kiosk TV + Phone Portal</strong> — PBA-style Stepladder TV &amp; paid sponsor banners</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white">Brackets &amp; Side Action</td>
-                  <td class="px-5 py-4 text-slate-400">✕ Separate paid bracket software or manual paper charts prone to double-entry errors</td>
-                  <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ Built-In Side Action Suite</strong> — Multi-entry brackets (0 self-matchups), Pots, Eliminator &amp; Mystery</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white">Closeout &amp; USBC Reporting</td>
-                  <td class="px-5 py-4 text-slate-400">✕ Manual envelope math, slow prize lists, separate spreadsheets for SMART &amp; WinLABS</td>
-                  <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ 1-Click Closeout Packet</strong> — One-Envelope cash sheets, Certificates, Social Winners Card, WinLABS &amp; SMART</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white">Social Media &amp; Website Updates</td>
-                  <td class="px-5 py-4 text-slate-400">✕ Manually type captions, upload graphics to Facebook/Instagram &amp; email your webmaster</td>
-                  <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ 1-Click “Post To...” Hub</strong> — auto-publish Winners Card &amp; standings straight to Facebook, Instagram &amp; your Website</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white">Financial Governance &amp; Roles</td>
-                  <td class="px-5 py-4 text-slate-400">✕ One shared PC password — anyone at the desk can alter both scores and cash payouts</td>
-                  <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ Separate USBC Officer Logins &amp; Separation of Duties</strong> — TD, FD, League President/VP/Secretary/Treasurer &amp; Read-Only Auditor with private Captain PINs</td>
-                </tr>
-                <tr>
-                  <td class="px-5 py-4 font-bold text-white">Data Safety &amp; Privacy Isolation</td>
-                  <td class="px-5 py-4 text-slate-400">✕ One dead hard drive loses years of bowler history; exposed youth IDs on printouts</td>
-                  <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ Private, Locked Data Vaults &amp; League Isolation</strong> — every association &amp; league stays 100% separate, with automated backups &amp; masked Youth SMART IDs</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 2C. BATTLE-TESTED TOURNAMENT DAY TIMELINE & LIVE PROOF              -->
+    <!-- 2. BATTLE-TESTED PROOF HUB (PHOTOS, FEEDBACK, VIDEO & SCREENS)      -->
     <!-- =================================================================== -->
     <section id="field-proof" class="py-12 lg:py-16 bg-[#0B131E] border-b border-slate-800/80 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Battle-Tested in Production · 55 Bowlers · 24 Lanes · 162/162 Games · Forest Hill Lanes</span>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Battle-Tested in Production · Forest Hill Lanes</span>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Battle-Tested on Tournament Day — <span class="text-cyan-300">From 10:00 AM Start to 1:09 PM Champions</span>
+            Proven on Tournament Day — <span class="text-cyan-300">10:00 AM Start to 1:09 PM Champions</span>
           </h2>
           <p class="mt-3 text-slate-300 text-base">
-            No clipboards, no runners sprinting paper recap sheets back to the desk, and no crowd packed around a printout taped to the wall. Prism 2.0 ran the entire 2nd Annual Rose Murphy Memorial Youth Scholarship Tournament end-to-end across 24 lanes and 5 scholarship divisions on a MacBook, an iPad, floor helper phones, and the lobby TV.
+            Prism 2.0 ran the 2nd Annual Rose Murphy Memorial Youth Scholarship Tournament end-to-end across 24 lanes on a MacBook, an iPad, floor helper phones, and the lobby wall TV — with zero paper bottlenecks.
           </p>
         </div>
 
@@ -667,10 +260,10 @@
           </div>
         </div>
 
-        <!-- Featured Hero Production Photo: Counter iPad + Packed Lobby + Wall TV -->
+        <!-- Featured Live Photo + Real Parent & Floor Helper Feedback -->
         <div class="mt-8 cyber-panel rounded-3xl overflow-hidden border-cyan-500/35 shadow-cyber-cyan">
-          <div class="grid lg:grid-cols-12 items-center">
-            <div class="lg:col-span-7 bg-[#070D16] p-3 sm:p-5 border-b lg:border-b-0 lg:border-r border-slate-800">
+          <div class="grid lg:grid-cols-12 items-stretch">
+            <div class="lg:col-span-7 bg-[#070D16] p-3 sm:p-5 border-b lg:border-b-0 lg:border-r border-slate-800 flex items-center">
               <button
                 type="button"
                 data-proof-img="assets/proof-battle-lobby.jpg?v=1"
@@ -686,181 +279,187 @@
                 </div>
               </button>
             </div>
-            <div class="lg:col-span-5 p-6 sm:p-8 space-y-5">
-              <div>
-                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">Live Center Deployment · Zero Wall Printouts</span>
-                <h3 class="mt-1.5 font-display text-2xl font-bold text-white">One Desk, One Lobby TV, Total Tournament Flow</h3>
+
+            <div class="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-4">
+              <div class="space-y-4">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">From the Lanes · Real Feedback</span>
+                  <h3 class="mt-1 font-display text-xl sm:text-2xl font-bold text-white">What Parents &amp; Floor Helpers Said</h3>
+                </div>
+
+                <div class="rounded-2xl bg-[#08101A] border border-cyan-500/30 p-4">
+                  <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-cyan-300 font-semibold">Parents · Lobby TV &amp; QR Standings</div>
+                  <p class="mt-1.5 text-sm text-slate-100 leading-relaxed font-medium">
+                    “It was awesome seeing the standings on the TV so I could track where my son/daughter was at — the ability to also scan the code and track their scores was great too.”
+                  </p>
+                </div>
+
+                <div class="rounded-2xl bg-[#08101A] border border-emerald-500/35 p-4">
+                  <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300 font-semibold">Floor Helpers · Mobile Scoring</div>
+                  <p class="mt-1.5 text-sm text-slate-100 leading-relaxed font-medium">
+                    “It was extremely easy to input the scores and move onto the next game — it sure beats paper.”
+                  </p>
+                </div>
               </div>
-              <ul class="space-y-3 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-emerald-400 font-bold mt-0.5">✓</span>
-                  <span><strong class="text-white">Real-Time Counter Command:</strong> Tournament directors watch all 24 lanes live on a MacBook and iPad right on the front shoe counter—no heavy server rack.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-emerald-400 font-bold mt-0.5">✓</span>
-                  <span><strong class="text-white">Auto-Updating Lobby Kiosk TV:</strong> Rotates check-in status, division standings, stepladder brackets, and SMART scholarship champions every 10 seconds with Scan-to-Phone QR.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-emerald-400 font-bold mt-0.5">✓</span>
-                  <span><strong class="text-white">Zero Crowd Bottlenecks:</strong> Families check scores on their own phones instead of huddling around paper sheets taped to the brick wall.</span>
-                </li>
-              </ul>
+
               <div class="pt-1 flex flex-wrap items-center gap-3">
                 <a href="https://prism.legacycomputingservices.com/start" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm transition-all">
                   Start Free 14-Day Trial →
                 </a>
-                <a href="#preview" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition-all">
-                  See Control Desk Screens ↓
+                <a href="#demo" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition-all">
+                  Book 3-Min Demo
                 </a>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 5-Step Tournament Day Timeline: Row 1 (2 Cards) + Row 2 (3 Cards) -->
-        <div class="mt-10 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-400">Tournament Day Timeline · Dec 6 at Forest Hill Lanes</span>
-            <h3 class="mt-1 font-display text-xl sm:text-2xl font-bold text-white">Every Stage Proven Live — Check-In to SMART Champions</h3>
-          </div>
-          <span class="font-mono text-xs text-slate-400">Click any photo to zoom ↗</span>
+        <!-- 4-Tab Interactive Proof Hub -->
+        <div id="proof-hub-tabs" role="tablist" aria-label="Battle-Tested Proof Views" class="mt-9 flex flex-wrap justify-center gap-2.5">
+          <button type="button" role="tab" aria-selected="true" data-proof-tab="timeline" class="proof-hub-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+            📅 Tournament Day (5)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-proof-tab="floor" class="proof-hub-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+            📱 Mobile Floor Scoring (3)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-proof-tab="certs" class="proof-hub-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+            🏆 1-Click Certificates (2)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-proof-tab="media" class="proof-hub-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+            🎬 90-Sec Video &amp; App Tour
+          </button>
         </div>
 
-        <div class="mt-5 grid md:grid-cols-2 gap-6">
-          <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
-            <button
-              type="button"
-              data-proof-img="assets/proof-battle-checkin.jpg?v=1"
-              data-proof-title="01 · Pre-Squad · Check-In Welcome TV &amp; QR Standings"
-              data-proof-caption="Pre-squad Lobby TV welcome board synced live ahead of the 10:00 AM start—showing check-in status (0 of 55 Bowlers Checked In) and Scan for Live Standings QR code."
-              class="group relative block w-full rounded-2xl overflow-hidden border border-slate-700/80 hover:border-cyan-400/70 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-zoom-in">
-              <img src="assets/proof-battle-checkin.jpg?v=1" alt="Lobby TV displaying Prism 2.0 Check-In Welcome screen with 0 of 55 Bowlers Checked In and QR code ahead of the 10:00 AM start" class="w-full aspect-[16/10] object-cover object-center block" loading="lazy" />
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#070D16]/90 border border-cyan-400/40 font-mono text-[10px] font-bold text-cyan-300">
-                PRE-SQUAD
-              </span>
-              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-cyan-400/60 font-mono text-[10px] text-slate-200 group-hover:text-cyan-300 transition-colors">
-                Click to zoom ↗
-              </span>
-            </button>
-            <div class="mt-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">01 · Check-In Open</span>
-              <h4 class="mt-1 font-display text-lg font-bold text-white">Branded Lobby Welcome &amp; Instant QR</h4>
-              <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
-                Families walk in to a custom tournament welcome TV showing live check-in progress (<strong class="text-white">0 of 55 Bowlers</strong>) and a scannable QR code for lane assignments.
-              </p>
-            </div>
-          </article>
+        <!-- TAB 1: TOURNAMENT DAY TIMELINE (5) -->
+        <div id="proof-tab-timeline" class="mt-7 space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
+              <button
+                type="button"
+                data-proof-img="assets/proof-battle-checkin.jpg?v=1"
+                data-proof-title="01 · Pre-Squad · Check-In Welcome TV &amp; QR Standings"
+                data-proof-caption="Pre-squad Lobby TV welcome board synced live ahead of the 10:00 AM start—showing check-in status (0 of 55 Bowlers Checked In) and Scan for Live Standings QR code."
+                class="group relative block w-full rounded-2xl overflow-hidden border border-slate-700/80 hover:border-cyan-400/70 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-zoom-in">
+                <img src="assets/proof-battle-checkin.jpg?v=1" alt="Lobby TV displaying Prism 2.0 Check-In Welcome screen with 0 of 55 Bowlers Checked In and QR code ahead of the 10:00 AM start" class="w-full aspect-[16/10] object-cover object-center block" loading="lazy" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#070D16]/90 border border-cyan-400/40 font-mono text-[10px] font-bold text-cyan-300">
+                  PRE-SQUAD
+                </span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-cyan-400/60 font-mono text-[10px] text-slate-200 group-hover:text-cyan-300 transition-colors">
+                  Click to zoom ↗
+                </span>
+              </button>
+              <div class="mt-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">01 · Check-In Open</span>
+                <h4 class="mt-1 font-display text-lg font-bold text-white">Branded Lobby Welcome &amp; Instant QR</h4>
+                <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                  Families walk in to a custom tournament welcome TV showing live check-in progress (<strong class="text-white">0 of 55 Bowlers</strong>) and a scannable QR code for lane assignments.
+                </p>
+              </div>
+            </article>
 
-          <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
-            <button
-              type="button"
-              data-proof-img="assets/proof-battle-desk.jpg?v=1"
-              data-proof-title="02 · Pre-Squad · Dual-Device Command Desk (MacBook + iPad)"
-              data-proof-caption="Running a 55-bowler, 24-lane scholarship tournament on just a MacBook (Squad Roster &amp; Check-In) and an iPad Pro right on the front counter—zero legacy PC hardware required."
-              class="group relative block w-full rounded-2xl overflow-hidden border border-slate-700/80 hover:border-cyan-400/70 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-zoom-in">
-              <img src="assets/proof-battle-desk.jpg?v=1" alt="Prism 2.0 running tournament check-in and squad roster live on a MacBook and iPad on the front counter at Forest Hill Lanes" class="w-full aspect-[16/10] object-cover object-center block" loading="lazy" />
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#070D16]/90 border border-cyan-400/40 font-mono text-[10px] font-bold text-cyan-300">
-                PRE-SQUAD
-              </span>
-              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-cyan-400/60 font-mono text-[10px] text-slate-200 group-hover:text-cyan-300 transition-colors">
-                Click to zoom ↗
-              </span>
-            </button>
-            <div class="mt-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">02 · Two-Device TD Desk</span>
-              <h4 class="mt-1 font-display text-lg font-bold text-white">MacBook + iPad — No Bulky Servers</h4>
-              <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
-                Check-ins, paid badges, lane moves, and roster edits stay synced instantaneously between the counter MacBook and roaming iPad over Safari.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <div class="mt-6 grid md:grid-cols-3 gap-6">
-          <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
-            <button
-              type="button"
-              data-proof-img="assets/proof-battle-heatmap.jpg?v=1"
-              data-proof-title="03 · 10:30 AM · Bird’s-Eye 24-Lane Live Heat Map"
-              data-proof-caption="Live Lane Heat Map across Lanes 3–26 (24/40 active) tracking pace, scored frames, field average (145), and lagging pairs at a glance from the MacBook desk."
-              class="group relative block w-full rounded-2xl overflow-hidden border border-slate-700/80 hover:border-cyan-400/70 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-zoom-in">
-              <img src="assets/proof-battle-heatmap.jpg?v=1" alt="Prism 2.0 Live Lane Heat Map on MacBook showing 24 of 40 active lanes across Forest Hill Lanes" class="w-full aspect-[16/10] object-cover object-center block" loading="lazy" />
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#070D16]/90 border border-cyan-400/40 font-mono text-[10px] font-bold text-cyan-300">
-                10:30 AM
-              </span>
-              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-cyan-400/60 font-mono text-[10px] text-slate-200 group-hover:text-cyan-300 transition-colors">
-                Click to zoom ↗
-              </span>
-            </button>
-            <div class="mt-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">03 · Live Pace Radar</span>
-              <h4 class="mt-1 font-display text-lg font-bold text-white">24-Lane Bird’s-Eye Heat Map</h4>
-              <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
-                See which pairs are on pace, who has finished (<strong class="text-white">L15–L16</strong>), and live field averages across all <strong class="text-white">24 active lanes</strong> in real time.
-              </p>
-            </div>
-          </article>
-
-          <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
-            <button
-              type="button"
-              data-proof-img="assets/proof-battle-stepladder.jpg?v=1"
-              data-proof-title="04 · 11:58 AM · Stepladder Championship Finals on Lobby TV"
-              data-proof-caption="11:58 AM Broadcast Finals view on the lobby TV: all 5 divisions seeded cleanly into Stepladder brackets (Match 1 → Final) with 100% (162/162) qualifying games scored and verified."
-              class="group relative block w-full rounded-2xl overflow-hidden border border-slate-700/80 hover:border-cyan-400/70 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-zoom-in">
-              <img src="assets/proof-battle-stepladder.jpg?v=1" alt="Lobby TV displaying Prism 2.0 Stepladder Championship Finals across all 5 youth divisions with SafeSport name blur" class="w-full aspect-[16/10] object-cover object-center block" loading="lazy" />
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#070D16]/90 border border-cyan-400/40 font-mono text-[10px] font-bold text-cyan-300">
-                11:58 AM
-              </span>
-              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-cyan-400/60 font-mono text-[10px] text-slate-200 group-hover:text-cyan-300 transition-colors">
-                Click to zoom ↗
-              </span>
-            </button>
-            <div class="mt-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">04 · Broadcast Finals</span>
-              <h4 class="mt-1 font-display text-lg font-bold text-white">Auto-Seeded 5-Division Stepladder</h4>
-              <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
-                With <strong class="text-white">162/162</strong> qualifying games verified, Prism switches straight into live <strong class="text-white">Stepladder Championship Finals</strong> across all 5 divisions on the wall TV.
-              </p>
-            </div>
-          </article>
-
-          <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
-            <button
-              type="button"
-              data-proof-img="assets/proof-battle-champions.jpg?v=1"
-              data-proof-title="05 · 1:09 PM · Final SMART Scholarship Champions Board"
-              data-proof-caption="1:09 PM Official Championship Awards screen on the lobby TV—displaying all 5 SMART Scholarship winners, runners-up, exact Finals match scores (210–126, 226–161, 188–221, 181–127, 165–133), and high scratch/handicap awards."
-              class="group relative block w-full rounded-2xl overflow-hidden border border-emerald-500/35 hover:border-emerald-400/80 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-zoom-in">
-              <img src="assets/proof-battle-champions.jpg?v=1" alt="Lobby TV displaying final Congratulations Champions board with SMART Scholarship payouts and Finals match scores with SafeSport name blur" class="w-full aspect-[16/10] object-cover object-center block" loading="lazy" />
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/60 font-mono text-[10px] font-bold text-emerald-300">
-                1:09 PM · FINAL
-              </span>
-              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-emerald-400/60 font-mono text-[10px] text-slate-200 group-hover:text-emerald-300 transition-colors">
-                Click to zoom ↗
-              </span>
-            </button>
-            <div class="mt-4">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">05 · SMART Payouts &amp; Awards</span>
-              <h4 class="mt-1 font-display text-lg font-bold text-white">5 SMART Champions Celebrated Live</h4>
-              <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
-                Automatically crowns all <strong class="text-white">5 SMART Scholarship</strong> champions, Finals match scores, and <strong class="text-white">High Scratch (270) / Series (729)</strong> honors right on the TV.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <!-- On the Lanes: 3-Column Mobile Floor Scorer Proof Strip -->
-        <div class="mt-12 pt-10 border-t border-slate-800/80">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-400">On the Lanes · Mobile Floor Scorer Proof</span>
-              <h3 class="mt-1 font-display text-xl sm:text-2xl font-bold text-white">How Every Phone Became a Lane-Side Scoring Station</h3>
-            </div>
-            <span class="font-mono text-xs text-slate-400">Zero paper recap sheets</span>
+            <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
+              <button
+                type="button"
+                data-proof-img="assets/proof-battle-desk.jpg?v=1"
+                data-proof-title="02 · Pre-Squad · Dual-Device Command Desk (MacBook + iPad)"
+                data-proof-caption="Running a 55-bowler, 24-lane scholarship tournament on just a MacBook (Squad Roster &amp; Check-In) and an iPad Pro right on the front counter—zero legacy PC hardware required."
+                class="group relative block w-full rounded-2xl overflow-hidden border border-slate-700/80 hover:border-cyan-400/70 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-zoom-in">
+                <img src="assets/proof-battle-desk.jpg?v=1" alt="Prism 2.0 running tournament check-in and squad roster live on a MacBook and iPad on the front counter at Forest Hill Lanes" class="w-full aspect-[16/10] object-cover object-center block" loading="lazy" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#070D16]/90 border border-cyan-400/40 font-mono text-[10px] font-bold text-cyan-300">
+                  PRE-SQUAD
+                </span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-cyan-400/60 font-mono text-[10px] text-slate-200 group-hover:text-cyan-300 transition-colors">
+                  Click to zoom ↗
+                </span>
+              </button>
+              <div class="mt-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">02 · Two-Device TD Desk</span>
+                <h4 class="mt-1 font-display text-lg font-bold text-white">MacBook + iPad — No Bulky Servers</h4>
+                <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                  Check-ins, paid badges, lane moves, and roster edits stay synced instantaneously between the counter MacBook and roaming iPad over Safari.
+                </p>
+              </div>
+            </article>
           </div>
 
-          <div class="mt-5 grid md:grid-cols-3 gap-6">
+          <div class="grid md:grid-cols-3 gap-6">
+            <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
+              <button
+                type="button"
+                data-proof-img="assets/proof-battle-heatmap.jpg?v=1"
+                data-proof-title="03 · 10:30 AM · Bird’s-Eye 24-Lane Live Heat Map"
+                data-proof-caption="Live Lane Heat Map across Lanes 3–26 (24/40 active) tracking pace, scored frames, field average (145), and lagging pairs at a glance from the MacBook desk."
+                class="group relative block w-full rounded-2xl overflow-hidden border border-slate-700/80 hover:border-cyan-400/70 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-zoom-in">
+                <img src="assets/proof-battle-heatmap.jpg?v=1" alt="Prism 2.0 Live Lane Heat Map on MacBook showing 24 of 40 active lanes across Forest Hill Lanes" class="w-full aspect-[16/10] object-cover object-center block" loading="lazy" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#070D16]/90 border border-cyan-400/40 font-mono text-[10px] font-bold text-cyan-300">
+                  10:30 AM
+                </span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-cyan-400/60 font-mono text-[10px] text-slate-200 group-hover:text-cyan-300 transition-colors">
+                  Click to zoom ↗
+                </span>
+              </button>
+              <div class="mt-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">03 · Live Pace Radar</span>
+                <h4 class="mt-1 font-display text-lg font-bold text-white">24-Lane Bird’s-Eye Heat Map</h4>
+                <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                  See which pairs are on pace, who has finished (<strong class="text-white">L15–L16</strong>), and live field averages across all <strong class="text-white">24 active lanes</strong> in real time.
+                </p>
+              </div>
+            </article>
+
+            <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
+              <button
+                type="button"
+                data-proof-img="assets/proof-battle-stepladder.jpg?v=1"
+                data-proof-title="04 · 11:58 AM · Stepladder Championship Finals on Lobby TV"
+                data-proof-caption="11:58 AM Broadcast Finals view on the lobby TV: all 5 divisions seeded cleanly into Stepladder brackets (Match 1 → Final) with 100% (162/162) qualifying games scored and verified."
+                class="group relative block w-full rounded-2xl overflow-hidden border border-slate-700/80 hover:border-cyan-400/70 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-zoom-in">
+                <img src="assets/proof-battle-stepladder.jpg?v=1" alt="Lobby TV displaying Prism 2.0 Stepladder Championship Finals across all 5 youth divisions with SafeSport name blur" class="w-full aspect-[16/10] object-cover object-center block" loading="lazy" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#070D16]/90 border border-cyan-400/40 font-mono text-[10px] font-bold text-cyan-300">
+                  11:58 AM
+                </span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-cyan-400/60 font-mono text-[10px] text-slate-200 group-hover:text-cyan-300 transition-colors">
+                  Click to zoom ↗
+                </span>
+              </button>
+              <div class="mt-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">04 · Broadcast Finals</span>
+                <h4 class="mt-1 font-display text-lg font-bold text-white">Auto-Seeded 5-Division Stepladder</h4>
+                <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                  With <strong class="text-white">162/162</strong> qualifying games verified, Prism switches straight into live <strong class="text-white">Stepladder Championship Finals</strong> across all 5 divisions on the wall TV.
+                </p>
+              </div>
+            </article>
+
+            <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
+              <button
+                type="button"
+                data-proof-img="assets/proof-battle-champions.jpg?v=1"
+                data-proof-title="05 · 1:09 PM · Final SMART Scholarship Champions Board"
+                data-proof-caption="1:09 PM Official Championship Awards screen on the lobby TV—displaying all 5 SMART Scholarship winners, runners-up, exact Finals match scores (210–126, 226–161, 188–221, 181–127, 165–133), and high scratch/handicap awards."
+                class="group relative block w-full rounded-2xl overflow-hidden border border-emerald-500/35 hover:border-emerald-400/80 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-zoom-in">
+                <img src="assets/proof-battle-champions.jpg?v=1" alt="Lobby TV displaying final Congratulations Champions board with SMART Scholarship payouts and Finals match scores with SafeSport name blur" class="w-full aspect-[16/10] object-cover object-center block" loading="lazy" />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/60 font-mono text-[10px] font-bold text-emerald-300">
+                  1:09 PM · FINAL
+                </span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-emerald-400/60 font-mono text-[10px] text-slate-200 group-hover:text-emerald-300 transition-colors">
+                  Click to zoom ↗
+                </span>
+              </button>
+              <div class="mt-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">05 · SMART Payouts &amp; Awards</span>
+                <h4 class="mt-1 font-display text-lg font-bold text-white">5 SMART Champions Celebrated Live</h4>
+                <p class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                  Automatically crowns all <strong class="text-white">5 SMART Scholarship</strong> champions, Finals match scores, and <strong class="text-white">High Scratch (270) / Series (729)</strong> honors right on the TV.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 2: MOBILE FLOOR SCORING (3) -->
+        <div id="proof-tab-floor" class="hidden mt-7">
+          <div class="grid md:grid-cols-3 gap-6">
             <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
               <button
                 type="button"
@@ -908,7 +507,7 @@
                 type="button"
                 data-proof-img="assets/proof-floor-chat.jpg?v=1"
                 data-proof-title="08 · Live TD &amp; Floor Team Chat"
-                data-proof-caption="See who is on duty and tap 1-click floor alerts (Need TD at Lane 3, Lane 3 scores are in, Pinsetter issue) directly from the scoring screen."
+                data-proof-caption="See who is on duty and tap 1-click floor alerts (Need TD at Lane 3, Lane 3 scores are in, Pinsetter issue) right from the scoring screen."
                 class="group relative block w-full rounded-2xl overflow-hidden border border-slate-700/80 hover:border-cyan-400/70 bg-[#070D16] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-zoom-in">
                 <img src="assets/proof-floor-chat.jpg?v=1" alt="Prism 2.0 TD and Floor Team live chat screen on mobile" class="w-full aspect-[4/5] object-cover object-top block" loading="lazy" />
                 <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#070D16]/90 border border-slate-700 group-hover:border-cyan-400/60 font-mono text-[10px] text-slate-200 group-hover:text-cyan-300 transition-colors">
@@ -926,17 +525,9 @@
           </div>
         </div>
 
-        <!-- Instant Print-Ready Awards Certificates -->
-        <div class="mt-12 pt-10 border-t border-slate-800/80">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">Instant Print-Ready Awards · 1-Click PDF Pack</span>
-              <h3 class="mt-1 font-display text-xl sm:text-2xl font-bold text-white">16 Custom Championship &amp; High-Score Certificates — Generated Automatically</h3>
-            </div>
-            <span class="font-mono text-xs text-slate-400">USBC SMART &amp; Special Awards</span>
-          </div>
-
-          <div class="mt-5 grid md:grid-cols-2 gap-6">
+        <!-- TAB 3: 1-CLICK CERTIFICATES (2) -->
+        <div id="proof-tab-certs" class="hidden mt-7">
+          <div class="grid md:grid-cols-2 gap-6">
             <article class="cyber-panel cyber-panel-hover rounded-3xl p-5 flex flex-col">
               <button
                 type="button"
@@ -981,128 +572,114 @@
           </div>
         </div>
 
-        <!-- From the Lanes: Parent & Floor Helper Feedback -->
-        <div class="mt-12 pt-10 border-t border-slate-800/80">
-          <div class="text-center max-w-2xl mx-auto">
-            <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">From the Lanes · Real Tournament-Day Feedback</span>
-            <h3 class="mt-1 font-display text-xl sm:text-2xl font-bold text-white">What Parents &amp; Floor Helpers Said</h3>
+        <!-- TAB 4: 90-SEC PROMO VIDEO & 7-SCREEN APP TOUR -->
+        <div id="proof-tab-media" class="hidden mt-7 space-y-8">
+          <div id="promo-video" class="cyber-panel rounded-3xl overflow-hidden border-cyan-500/40 shadow-cyber-cyan max-w-5xl mx-auto scroll-mt-24">
+            <div class="bg-[#070D16] p-2 sm:p-3">
+              <div class="relative aspect-video rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+                <video id="prismPromoVideo" controls playsinline webkit-playsinline x-webkit-airplay="allow" controlsList="nodownload" preload="metadata" poster="assets/screen-scoring.png?v=3" class="w-full h-full object-cover block">
+                  <source src="assets/Prism_2_Promo.mp4?v=6" type="video/mp4" />
+                </video>
+                <div id="prismPromoFallback" class="hidden absolute inset-0 bg-[#08101A]/95 flex flex-col items-center justify-center p-6 text-center gap-3">
+                  <img src="assets/screen-scoring.png?v=3" alt="Prism 2.0 Control Center Preview" class="max-h-44 rounded-xl border border-slate-700 opacity-90" />
+                  <p class="text-xs sm:text-sm text-slate-300">Inline playback isn’t available in this browser view — open or download the HD promo directly.</p>
+                  <a href="assets/Prism_2_Promo.mp4?v=6" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs">
+                    🎬 Watch / Download Promo Video (MP4)
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 sm:px-7 py-4 bg-[#0D1725] border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-slate-300">
+                <strong class="text-white">90-Second Product Story:</strong> Why Prism 2.0 was built for volunteer league officers, centers, and tournament directors.
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="assets/Prism_2.0_Board_Pitch_Sheet.pdf?v=12" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 font-bold text-xs transition-all">
+                  📄 1-Page Board Pitch PDF
+                </a>
+                <a href="assets/Prism_2_Promo.mp4?v=6" download="Prism_2.0_Promo.mp4" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs transition-all">
+                  ⬇ Download MP4
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div class="mt-6 grid md:grid-cols-2 gap-6">
-            <article class="cyber-panel rounded-3xl p-6 sm:p-7 border-cyan-500/30 flex flex-col justify-between">
-              <div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 font-mono text-[10.5px] uppercase tracking-[0.14em] text-cyan-300 font-semibold">
-                  Parents · Lobby TV &amp; QR Standings
+          <div id="preview" class="scroll-mt-24">
+            <details id="details-preview" open class="faq-item cyber-panel rounded-3xl p-5 sm:p-6 border-slate-700/70">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-400">Real Control Desk · Zero Mockups</span>
+                  <h3 class="mt-0.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+                    Browse 7 Live Control Desk Screenshots (Tournaments &amp; Leagues)
+                  </h3>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-bold text-xs">
+                  View Screens
+                  <svg class="faq-chev w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                 </span>
-                <blockquote class="mt-4 text-sm sm:text-base text-slate-100 leading-relaxed font-medium">
-                  “It was awesome seeing the standings on the TV so I could track where my son/daughter was at — the ability to also scan the code and track their scores was great too.”
-                </blockquote>
-              </div>
-              <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <strong class="text-white">Tournament Parents</strong>
-                <span class="text-slate-400">2nd Annual Rose Murphy Memorial · Forest Hill Lanes</span>
-              </div>
-            </article>
+              </summary>
 
-            <article class="cyber-panel rounded-3xl p-6 sm:p-7 border-emerald-500/35 flex flex-col justify-between">
-              <div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 font-mono text-[10.5px] uppercase tracking-[0.14em] text-emerald-300 font-semibold">
-                  Floor Helpers · Mobile Scoring
-                </span>
-                <blockquote class="mt-4 text-sm sm:text-base text-slate-100 leading-relaxed font-medium">
-                  “It was extremely easy to input the scores and move onto the next game — it sure beats paper.”
-                </blockquote>
+              <div role="tablist" aria-label="Prism Screen Previews" class="mt-7 flex flex-wrap justify-center gap-2">
+                <button type="button" role="tab" aria-selected="true" data-screen="setup" class="preview-tab px-4 py-2 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                  1. Setup &amp; Roster
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-screen="scoring" class="preview-tab px-4 py-2 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                  2. Fast Score Entry
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-screen="lanes" class="preview-tab px-4 py-2 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                  3. Live Lane Lights
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-screen="sideaction" class="preview-tab px-4 py-2 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                  4. Brackets &amp; Side Action
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-screen="finals" class="preview-tab px-4 py-2 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                  5. Stepladder &amp; Payouts
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-screen="league-standings" class="preview-tab px-4 py-2 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                  6. League Standings &amp; Highs
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-screen="league-treasurer" class="preview-tab px-4 py-2 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                  7. League Treasurer &amp; Sheets
+                </button>
               </div>
-              <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <strong class="text-white">Floor Scoring Helpers</strong>
-                <span class="text-slate-400">24 Active Lanes · 162/162 Games Scored</span>
+
+              <div class="mt-6 cyber-panel rounded-3xl overflow-hidden shadow-cyber-silver border-slate-600/40">
+                <div class="flex items-center justify-between px-4 sm:px-6 py-3 bg-[#09111B] border-b border-slate-800">
+                  <div class="flex items-center gap-2">
+                    <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+                    <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
+                    <span class="h-3 w-3 rounded-full bg-emerald-400/80"></span>
+                    <span id="previewUrlBar" class="ml-3 font-mono text-xs text-slate-400 truncate">prism.legacycomputingservices.com · Step 1: Setup &amp; Squad Roster</span>
+                  </div>
+                  <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-400">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span> LIVE DESK ENGINE
+                  </span>
+                </div>
+                <div class="bg-[#070D16] p-2 sm:p-4">
+                  <img id="previewImg" src="assets/screen-setup.png?v=3" alt="Prism Smart Assist Flyer Setup screen" class="w-full h-auto rounded-2xl border border-slate-800/90 shadow-2xl" />
+                </div>
+                <div class="px-5 sm:px-7 py-4 bg-[#0D1725] border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h4 id="previewTitle" class="font-display text-base sm:text-lg font-bold text-white">10-Second Flyer &amp; Event Auto-Setup</h4>
+                    <p id="previewDesc" class="text-sm text-slate-300 mt-0.5">Upload any PDF or phone photo of your tournament flyer — Smart Assist pre-fills divisions, handicap rules, entry fees, and squads in seconds for your manual review before anything locks.</p>
+                  </div>
+                  <a href="#demo" class="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 font-bold text-xs sm:text-sm transition-all">
+                    See This Live →
+                  </a>
+                </div>
               </div>
-            </article>
+            </details>
           </div>
         </div>
 
-        <p class="mt-6 text-center text-xs text-slate-400">
-          Real production photos from the 2nd Annual Rose Murphy Memorial Youth Scholarship Tournament at Forest Hill Lanes. Youth bowler names, jersey names, and identifiable faces are blurred to protect minors’ SafeSport privacy.
+        <p class="mt-7 text-center text-xs text-slate-400">
+          Real production photos &amp; certificates from the 2nd Annual Rose Murphy Memorial Youth Scholarship Tournament at Forest Hill Lanes. Youth bowler names, jersey names, and identifiable faces are blurred for SafeSport privacy.
         </p>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. INTERACTIVE LIVE SCREENSHOT SHOWCASE (COLLAPSIBLE)               -->
-    <!-- =================================================================== -->
-    <section id="preview" class="py-5 border-b border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <details id="details-preview" open class="faq-item cyber-panel rounded-3xl p-5 sm:p-6 border-slate-700/70">
-          <summary class="flex items-center justify-between gap-4 cursor-pointer">
-            <div>
-              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-400">Real Control Desk · Zero Mockups</span>
-              <h2 class="mt-0.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Browse 7 Live Control Desk Screenshots (Tournaments &amp; Leagues)
-              </h2>
-            </div>
-            <span class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-bold text-xs">
-              View Screens
-              <svg class="faq-chev w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-            </span>
-          </summary>
-
-        <!-- Tabs -->
-        <div role="tablist" aria-label="Prism Screen Previews" class="mt-8 flex flex-wrap justify-center gap-2.5">
-          <button type="button" role="tab" aria-selected="true" data-screen="setup" class="preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            1. Setup &amp; Roster
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-screen="scoring" class="preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            2. Fast Score Entry
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-screen="lanes" class="preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            3. Live Lane Lights
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-screen="sideaction" class="preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            4. Brackets &amp; Side Action
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-screen="finals" class="preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            5. Stepladder &amp; Payouts
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-screen="league-standings" class="preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            6. League Standings &amp; Highs
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-screen="league-treasurer" class="preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-            7. League Treasurer &amp; Sheets
-          </button>
-        </div>
-
-        <!-- Browser Frame -->
-        <div class="mt-7 cyber-panel rounded-3xl overflow-hidden shadow-cyber-silver border-slate-600/40">
-          <div class="flex items-center justify-between px-4 sm:px-6 py-3 bg-[#09111B] border-b border-slate-800">
-            <div class="flex items-center gap-2">
-              <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
-              <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
-              <span class="h-3 w-3 rounded-full bg-emerald-400/80"></span>
-              <span id="previewUrlBar" class="ml-3 font-mono text-xs text-slate-400 truncate">prism.legacycomputingservices.com · Step 1: Setup &amp; Squad Roster</span>
-            </div>
-            <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-400">
-              <span class="h-2 w-2 rounded-full bg-emerald-400"></span> LIVE DESK ENGINE
-            </span>
-          </div>
-          <div class="bg-[#070D16] p-2 sm:p-4">
-            <img id="previewImg" src="assets/screen-setup.png?v=3" alt="Prism Smart Assist Flyer Setup screen" class="w-full h-auto rounded-2xl border border-slate-800/90 shadow-2xl" />
-          </div>
-          <div class="px-5 sm:px-7 py-4 bg-[#0D1725] border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 id="previewTitle" class="font-display text-base sm:text-lg font-bold text-white">10-Second Flyer &amp; Event Auto-Setup</h3>
-              <p id="previewDesc" class="text-sm text-slate-300 mt-0.5">Upload any PDF or phone photo of your tournament flyer — Smart Assist pre-fills divisions, handicap rules, entry fees, and squads in seconds for your manual review before anything locks.</p>
-            </div>
-            <a href="#demo" class="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 font-bold text-xs sm:text-sm transition-all">
-              See This Live →
-            </a>
-          </div>
-        </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 4. CORE CAPABILITIES — TWO CLEAR PRODUCT LANES                      -->
+    <!-- 3. CORE CAPABILITIES — TWO CLEAR PRODUCT LANES                      -->
     <!-- =================================================================== -->
     <section id="features" class="py-12 lg:py-16 bg-[#0E1726] border-b border-slate-800/80 scroll-mt-20">
       <span id="leagues" class="block -mt-20 pt-20" aria-hidden="true"></span>
@@ -1337,56 +914,286 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 5. AUTHENTIC USBC LANES CREDIBILITY STRIP                           -->
+    <!-- HANDS-ON DEMO & 1990s SOFTWARE COMPARISON (COMPACT DRAWERS)         -->
     <!-- =================================================================== -->
-    <section class="py-12 border-b border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-8">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Built on Live Lanes · Bel Air, Maryland</span>
-          <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            Engineered by Tournament &amp; League Operators — Not Outside Consultants
-          </h2>
-        </div>
-        <div class="cyber-panel rounded-3xl p-6 sm:p-8 border-emerald-500/35 bg-gradient-to-br from-emerald-500/[0.06] via-cyan-500/[0.04] to-slate-900/90 mb-6">
-          <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-300 font-semibold">Why We Built Prism · From One Bowling Volunteer to Another</div>
-          <h3 class="mt-2 font-display text-xl sm:text-2xl font-bold text-white">
-            Built to Give League Officers &amp; Tournament Directors Their Weeknights and Weekends Back
-          </h3>
-          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Prism didn’t start in a corporate software office — it was built by a Maryland USBC volunteer and software engineer after watching dedicated weekly league secretaries, treasurers, local association boards, and tournament directors lose entire weeknights and weekends to 1990s desktop installs, fragile spreadsheets, manual standing sheets, late-night cash envelopes, and per-bowler fees that quietly drain prize funds.
-          </p>
-          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Whether you’re running a 32-week house league every Thursday night or a weekend Youth SMART or adult championship tournament, Prism brings both worlds together in one all-encompassing platform. Our mission is simple: cut the hours it takes to run your leagues and tournaments — and help you do it <strong class="text-white">better, faster, and safer</strong>, protecting every dollar in your prize fund while keeping your community 100% in control of its own records.
-          </p>
-        </div>
-        <div class="grid md:grid-cols-3 gap-5">
-          <div class="cyber-panel rounded-2xl p-6 border-cyan-500/30">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">🎳 Battle-Tested Live</div>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">Run in Real USBC Competition</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Built in Bel Air, MD by <strong class="text-white">Legacy Computing Services LLC</strong> and used across live USBC Youth SMART scholarship tournaments and Adult Championship squads — refined directly behind the tournament desk.
-            </p>
+    <section id="sandbox" class="py-10 bg-[#0B131E] border-b border-slate-800/80 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <details id="details-sandbox" class="faq-item cyber-panel rounded-3xl p-5 sm:p-6 border-emerald-500/35">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">Hands-On Interactive Demo · No Sign-Up Needed</span>
+              <h2 class="mt-0.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+                ▶ Test Drive Prism 2.0 Right Here (Scoring, Photo Scan, Flyer Auto-Setup, Brackets &amp; Treasurer)
+              </h2>
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-bold text-xs">
+              Try Demo
+              <svg class="faq-chev w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <div class="mt-6">
+            <div class="flex flex-wrap justify-center gap-2.5" role="tablist" aria-label="Interactive Practice Demos">
+              <button type="button" role="tab" aria-selected="true" data-sb="scoring" class="sb-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                ⚡ 1. Live Scoring &amp; Lobby Kiosk TV
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-sb="flyer" class="sb-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                📄 2. 10-Sec Flyer Auto-Setup
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-sb="bracket" class="sb-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                🌿 3. Zero-Self-Matchup Brackets
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-sb="league" class="sb-tab preview-tab px-4 py-2.5 rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                💵 4. League Treasurer &amp; BLS
+              </button>
+            </div>
+
+            <div class="mt-6 cyber-panel rounded-3xl p-5 sm:p-7 border-cyan-500/35 shadow-cyber-cyan">
+              <!-- PANEL 1: LIVE SCORING + OCR + KIOSK TV -->
+              <div id="sb-panel-scoring">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Live Handicap Engine · 90% of 220 · 3-Game Singles</span>
+                    <h3 class="font-display text-lg font-bold text-white">Type any score below (or simulate Phone Photo Score Scan)</h3>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" id="btnSimOcr" class="px-4 py-2 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer transition-all">
+                      📷 Simulate Phone Photo Score Scan
+                    </button>
+                    <button type="button" id="btnResetScores" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold text-xs sm:text-sm cursor-pointer">
+                      Reset
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6 items-start">
+                  <div class="lg:col-span-7 overflow-x-auto rounded-2xl border border-slate-800 bg-[#08101A]">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                      <thead class="bg-[#0E1929] text-slate-400 font-mono text-[11px] uppercase">
+                        <tr>
+                          <th class="px-3 py-2.5">Slot</th>
+                          <th class="px-3 py-2.5">Bowler (Avg)</th>
+                          <th class="px-2 py-2.5 text-center">Hdcp/G</th>
+                          <th class="px-2 py-2.5 text-center">G1</th>
+                          <th class="px-2 py-2.5 text-center">G2</th>
+                          <th class="px-2 py-2.5 text-center">G3</th>
+                        </tr>
+                      </thead>
+                      <tbody id="sbScoreBody" class="divide-y divide-slate-800/70"></tbody>
+                    </table>
+                    <div id="sbOcrToast" class="hidden px-4 py-2.5 bg-emerald-500/15 border-t border-emerald-500/35 text-emerald-300 text-xs font-semibold"></div>
+                  </div>
+
+                  <div class="lg:col-span-5 rounded-2xl border border-cyan-500/40 bg-gradient-to-b from-[#0E1D31] to-[#08101A] p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center gap-2">
+                        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-300">Live Lobby Kiosk TV</span>
+                      </div>
+                      <span class="font-mono text-[11px] text-slate-400">Prize Pool: $200</span>
+                    </div>
+                    <div id="sbKioskList" class="space-y-2"></div>
+                    <p class="mt-3 text-[11px] text-slate-400">
+                      Updates instantaneously on concourse TVs &amp; bowlers’ phones — zero paper sheets taped to the wall.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 2: A.I. FLYER IMPORT SIMULATOR -->
+              <div id="sb-panel-flyer" class="hidden">
+                <div class="grid lg:grid-cols-12 gap-6 items-start">
+                  <div class="lg:col-span-5 space-y-3">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Step 1 · Choose a Sample Tournament Flyer</span>
+                    <h3 class="font-display text-lg font-bold text-white">Drop a PDF or Photo — Done in 10 Seconds</h3>
+                    <div class="space-y-2">
+                      <button type="button" data-flyer="youth" class="sb-flyer-pick w-full text-left p-3.5 rounded-xl border border-cyan-400/60 bg-cyan-500/10 text-white cursor-pointer">
+                        <div class="font-bold text-sm">🏆 Youth SMART Championship Flyer (PDF)</div>
+                        <div class="text-xs text-slate-300 mt-0.5">4 Boys/Girls divisions · 90% of 210 · $35 SMART entry</div>
+                      </button>
+                      <button type="button" data-flyer="adult" class="sb-flyer-pick w-full text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-200 hover:border-cyan-400/50 cursor-pointer">
+                        <div class="font-bold text-sm">🎳 Memorial Handicap Singles Flyer (Photo)</div>
+                        <div class="text-xs text-slate-400 mt-0.5">3 games + Top-5 Stepladder · 80% of 225 · $50 cash</div>
+                      </button>
+                      <button type="button" data-flyer="doubles" class="sb-flyer-pick w-full text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-200 hover:border-cyan-400/50 cursor-pointer">
+                        <div class="font-bold text-sm">🔥 Scratch Doubles Marathon Sweeper (PDF)</div>
+                        <div class="text-xs text-slate-400 mt-0.5">6 games scratch · Auto A/B &amp; C/D lane pairing · $120/team</div>
+                      </button>
+                    </div>
+                    <button type="button" id="btnRunFlyerAi" class="w-full py-3 px-4 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-sm shadow-cyber-cyan cursor-pointer transition-all">
+                      ✨ Pre-Fill Flyer with Smart Assist
+                    </button>
+                  </div>
+
+                  <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#08101A] p-5">
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="font-mono text-xs text-cyan-300">SMART ASSIST PRE-FILLED DRAFT (EDIT BEFORE SAVING)</span>
+                      <span id="sbFlyerTime" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">Ready</span>
+                    </div>
+                    <div id="sbFlyerOut" class="space-y-3 text-sm text-slate-300"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 3: MULTI-ENTRY BRACKETS -->
+              <div id="sb-panel-bracket" class="hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Collision-Free Multi-Entry Engine</span>
+                    <h3 class="font-display text-lg font-bold text-white">8-Person Brackets — Guaranteed Zero Self-Matchups</h3>
+                  </div>
+                  <button type="button" id="btnGenBracket" class="px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer">
+                    🔀 Shuffle &amp; Generate Bracket
+                  </button>
+                </div>
+                <div id="sbBracketGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                <p class="mt-4 text-xs text-slate-400">
+                  Unlike manual spreadsheets or clunky add-on bracket programs, Prism runs multi-entry brackets, High Game Pots, Eliminator, and Mystery Score directly from your live lane scores.
+                </p>
+              </div>
+
+              <!-- PANEL 4: LEAGUE TREASURER & BLS -->
+              <div id="sb-panel-league" class="hidden">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Prism Leagues · Week 2 Treasurer &amp; Point Engine</span>
+                    <h3 class="font-display text-lg font-bold text-white">Edit Nightly Dues or Simulate a Google Sheet Import</h3>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btnSbLgSheet" class="px-3.5 py-2 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs cursor-pointer transition-all">
+                      📥 Simulate Google Sheet Import
+                    </button>
+                    <button type="button" id="btnSbLgExact" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-500/45 text-emerald-300 font-bold text-xs cursor-pointer">
+                      ✓ Fill Exact ($20)
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mb-5 grid md:grid-cols-2 gap-3 text-xs">
+                  <div class="p-3 rounded-xl bg-[#08101A] border border-slate-800 flex flex-wrap items-center gap-2.5">
+                    <span class="font-mono text-slate-400 uppercase">Split/Wk:</span>
+                    <label class="text-slate-300">Dues $<input type="number" id="sbLgDues" value="20" min="1" step="1" class="w-12 ml-1 px-1.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono text-center" /></label>
+                    <label class="text-slate-300">Lin $<input type="number" id="sbLgLin" value="12" min="0" step="1" class="w-12 ml-1 px-1.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono text-center" /></label>
+                    <label class="text-slate-300">Sec $<input type="number" id="sbLgSec" value="1" min="0" step="0.5" class="w-12 ml-1 px-1.5 py-1 rounded bg-slate-950 border border-slate-700 text-white font-mono text-center" /></label>
+                    <span id="sbLgPrzBadge" class="ml-auto font-mono font-bold text-amber-300">Prize: $7.00/wk</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[#08101A] border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <label for="sbLgPts" class="font-mono text-slate-400 uppercase">Point System:</label>
+                    <select id="sbLgPts" class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-semibold">
+                      <option value="7pt" selected>7-Point Standard (2/gm + 1 ser)</option>
+                      <option value="4pt">4-Point Streamlined (1/gm + 1 ser)</option>
+                      <option value="split_team">Split Match / Team (15-Pt Hybrid)</option>
+                      <option value="sport_multi">Sport Multi-Match (2 gms/match · 6 pts)</option>
+                    </select>
+                    <span id="sbLgPtsHint" class="font-mono text-cyan-300 font-semibold">7 pts/wk</span>
+                  </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-5 items-start">
+                  <div class="lg:col-span-8 overflow-x-auto rounded-2xl border border-slate-800 bg-[#08101A]">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                      <thead class="bg-[#0E1929] text-slate-400 font-mono text-[11px] uppercase">
+                        <tr>
+                          <th class="px-3 py-2.5">Bowler (Prior Paid)</th>
+                          <th class="px-2 py-2.5 text-center">Paid Wk 2 ($)</th>
+                          <th class="px-3 py-2.5">Live Split</th>
+                          <th class="px-3 py-2.5">YTD Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="sbLgBody" class="divide-y divide-slate-800/70"></tbody>
+                    </table>
+                    <div id="sbLgToast" class="hidden px-4 py-2.5 bg-emerald-500/15 border-t border-emerald-500/35 text-emerald-300 text-xs font-semibold"></div>
+                  </div>
+                  <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5">
+                    <div class="p-3.5 rounded-xl bg-[#08101A] border border-emerald-500/35">
+                      <div class="font-mono text-[10px] uppercase text-slate-400">Cash Collected (Wk 2)</div>
+                      <div id="sbLgCash" class="font-mono text-xl font-extrabold text-emerald-300 mt-0.5">$140.00</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#08101A] border border-cyan-500/35">
+                      <div class="font-mono text-[10px] uppercase text-slate-400">Alley Lineage Share</div>
+                      <div id="sbLgLinTot" class="font-mono text-xl font-extrabold text-cyan-300 mt-0.5">$84.00</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#08101A] border border-amber-500/35">
+                      <div class="font-mono text-[10px] uppercase text-slate-400">Prize Fund Share</div>
+                      <div id="sbLgPrzTot" class="font-mono text-xl font-extrabold text-amber-300 mt-0.5">$49.00</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#08101A] border border-slate-700">
+                      <div class="font-mono text-[10px] uppercase text-slate-400">Net Bank Deposit</div>
+                      <div id="sbLgDeposit" class="font-mono text-xl font-extrabold text-white mt-0.5">$92.00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="cyber-panel rounded-2xl p-6 border-emerald-500/30">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">🛡️ Board-Ready Controls</div>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">Separate Officer Logins &amp; Locked Privacy</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Enforces <strong class="text-white">USBC Officer Roles</strong> (Tournament/Financial Directors plus League President, VP, Secretary, Treasurer &amp; Read-Only Audit Committee), private Captain PINs, locked organization vaults, and Masked Youth SMART IDs on Lobby TVs.
-            </p>
-          </div>
-          <div class="cyber-panel rounded-2xl p-6 border-emerald-500/30">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">🤝 White-Glove Onboarding</div>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">1-on-1 Setup + Live Tech Help</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Every bowling center, league, and association gets a <strong class="text-white">1-on-1 setup walkthrough</strong>, guided roster migration from BLS or Excel, and built-in <strong class="text-white">1-Click Screen Sharing</strong> inside the desk on event mornings.
-            </p>
-          </div>
+        </details>
+
+        <div id="compare" class="scroll-mt-20">
+          <details id="details-compare" class="faq-item cyber-panel rounded-3xl p-5 sm:p-6 border-slate-700/70">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-400">Side-by-Side Comparison</span>
+                <h2 class="mt-0.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+                  Prism 2.0 vs. Legacy Desktop Software &amp; Excel
+                </h2>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-bold text-xs">
+                Compare
+                <svg class="faq-chev w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </span>
+            </summary>
+
+            <div class="mt-6 cyber-panel rounded-2xl overflow-hidden border-slate-700/70">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-[#09121E] border-b border-slate-800">
+                    <tr>
+                      <th class="px-5 py-4 font-mono text-xs uppercase tracking-wider text-slate-400">Workflow</th>
+                      <th class="px-5 py-4 font-mono text-xs uppercase tracking-wider text-rose-300">Legacy Desktop Software / Excel</th>
+                      <th class="px-5 py-4 font-mono text-xs uppercase tracking-wider text-emerald-300 bg-cyan-500/10">Prism 2.0 Control Center</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/80">
+                    <tr>
+                      <td class="px-5 py-4 font-bold text-white">Devices &amp; Collaboration</td>
+                      <td class="px-5 py-4 text-slate-400">✕ Tied to 1 Windows laptop · USB backups · single operator bottleneck</td>
+                      <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ 100% Browser &amp; Mobile + Built-In TD Team Chat</strong> — Windows, Mac, iPad, or phone with live multi-director sync &amp; instant staff chat</td>
+                    </tr>
+                    <tr>
+                      <td class="px-5 py-4 font-bold text-white">Tournament Setup &amp; Entry Fees</td>
+                      <td class="px-5 py-4 text-slate-400">✕ 30–45 minutes clicking dated menus &amp; manual Venmo checks</td>
+                      <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ 5-Step Guided Setup + 10-Sec Flyer Pre-Fill + 0%-Fee Payment Links</strong> — attach Venmo, PayPal, Square, or Stripe checkout links at zero Prism fee</td>
+                    </tr>
+                    <tr>
+                      <td class="px-5 py-4 font-bold text-white">Score Entry, Insights &amp; Floor Sync</td>
+                      <td class="px-5 py-4 text-slate-400">✕ Paper recap sheets walked to the desk; manual cut-line hunting</td>
+                      <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ Phone Photo Scoring + Live Insights Radar + Offline Queue</strong> — auto Projected Cut Line, Lane-Pair Radar, Typo Alerts &amp; Wi-Fi drop protection</td>
+                    </tr>
+                    <tr>
+                      <td class="px-5 py-4 font-bold text-white">Bowler &amp; Lobby Experience</td>
+                      <td class="px-5 py-4 text-slate-400">✕ Printouts taped to the concourse wall; crowded desk</td>
+                      <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ Live Lobby Kiosk TV + QR Phone Standings</strong> — PBA-style Stepladder TV &amp; sponsor banners</td>
+                    </tr>
+                    <tr>
+                      <td class="px-5 py-4 font-bold text-white">Brackets, Closeout &amp; USBC Export</td>
+                      <td class="px-5 py-4 text-slate-400">✕ Separate paid bracket software, manual envelopes &amp; extra exports</td>
+                      <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ All-In-One Side Action + 1-Click Closeout</strong> — Zero-self-matchup brackets, One-Envelope sheets, SMART Certificates, WinLABS &amp; Social cards</td>
+                    </tr>
+                    <tr>
+                      <td class="px-5 py-4 font-bold text-white">Governance, Roles &amp; Privacy</td>
+                      <td class="px-5 py-4 text-slate-400">✕ One shared PC password; fragile local drive; exposed youth IDs</td>
+                      <td class="px-5 py-4 text-slate-100 bg-cyan-500/[0.04]"><strong class="text-emerald-300">✓ USBC Officer Roles &amp; Locked Vaults</strong> — TD/FD, League Officers &amp; Audit logins, Captain PINs, cloud backups &amp; Masked Youth SMART IDs</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 6. PRICING                                                          -->
+    <!-- 4. PRICING & CONFIDENCE                                             -->
     <!-- =================================================================== -->
     <section id="pricing" class="py-16 lg:py-24 bg-[#0E1726] border-b border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1772,107 +1579,41 @@
             </div>
           </div>
         </details>
-      </div>
-    </section>
 
-    <!-- =================================================================== -->
-    <!-- 6B. PEACE OF MIND, RELIABILITY & BUYER GUARANTEES                   -->
-    <!-- =================================================================== -->
-    <section id="peace-of-mind" class="py-14 lg:py-20 bg-[#0E1726] border-b border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Built for Peace of Mind · Zero Surprises on Event Day</span>
-          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Buy With Complete Confidence — We Back Every Squad &amp; League Night
-          </h2>
-          <p class="mt-3 text-slate-300 text-base">
-            Switching tournament or league software shouldn’t feel like a gamble. Here is exactly how Prism 2.0 protects your center, your board, your bowlers, and your budget.
-          </p>
-        </div>
-
-        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Card 1: 24/7 Prism A.I. + Direct Founder Support -->
-          <div class="cyber-panel cyber-panel-hover rounded-2xl p-6 border-cyan-500/35">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-2xl">🤖</span>
-              <span class="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300">24/7 A.I. + Direct Help</span>
-            </div>
-            <h3 class="mt-3 font-display text-lg font-bold text-white">24/7 Prism A.I. Help Desk + Direct Founder Support</h3>
+        <!-- Compact 3-Card Buyer Confidence Strip + Promise Bar -->
+        <span id="peace-of-mind" class="block -mt-20 pt-20" aria-hidden="true"></span>
+        <div class="mt-10 grid md:grid-cols-3 gap-5">
+          <div class="cyber-panel rounded-2xl p-6 border-cyan-500/30">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">🎳 Built by Maryland USBC Operators</div>
+            <h3 class="mt-2 font-display text-lg font-bold text-white">White-Glove Setup &amp; Live Support</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Get instant, 0-credit step-by-step troubleshooting, Lobby TV guides, and USBC rule help right inside <strong class="text-white">❓ Help</strong> anytime. Still stuck? Send a direct support request for email follow-up (target 1 business day) — with <strong class="text-white">scheduled 1-click browser screen sharing</strong> when hands-on help is needed.
+              Engineered in Bel Air, MD and battle-tested behind live tournament desks. Includes 24/7 in-app <strong class="text-white">❓ Help Desk</strong>, 1-on-1 setup walkthrough, and 1-click browser screen sharing.
             </p>
           </div>
-
-          <!-- Card 2: No-Card Trial & 1-Click Cancel -->
-          <div class="cyber-panel cyber-panel-hover rounded-2xl p-6 border-emerald-500/35">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-2xl">🛡️</span>
-              <span class="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">Zero Surprise Bills</span>
-            </div>
-            <h3 class="mt-3 font-display text-lg font-bold text-white">No-Card 14-Day Trial &amp; 1-Click Cancel</h3>
+          <div class="cyber-panel rounded-2xl p-6 border-emerald-500/30">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">🛡️ Wi-Fi Drop Guard &amp; Zero Lock-In</div>
+            <h3 class="mt-2 font-display text-lg font-bold text-white">Offline Queue, Officer Roles &amp; Clean Exports</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Try Prism in 60 seconds with <strong class="text-emerald-300">no credit card needed</strong>. There is no automatic billing to fight, no per-bowler fees eating into your prize fund, no surprise overage charges, and you can cancel anytime in one click.
+              Live Offline Banner queues scores if alley Wi-Fi drops. Isolated org vaults, separate <strong class="text-white">USBC Officer logins</strong>, Masked Youth IDs, and 1-click BLS / Excel / WinLABS / SMART exports anytime.
             </p>
           </div>
-
-          <!-- Card 3: Strictly Isolated Vault -->
-          <div class="cyber-panel cyber-panel-hover rounded-2xl p-6 border-slate-700/80">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-2xl">🔒</span>
-              <span class="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-200">100% Private</span>
-            </div>
-            <h3 class="mt-3 font-display text-lg font-bold text-white">Private Org Vaults &amp; USBC Officer Roles</h3>
+          <div class="cyber-panel rounded-2xl p-6 border-emerald-500/30">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">🚀 No-Card 14-Day Trial &amp; Flat Billing</div>
+            <h3 class="mt-2 font-display text-lg font-bold text-white">Zero Per-Bowler Fees, Cancel Anytime</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Your rosters, finances, and standalone leagues stay 100% private and separate — with dedicated USBC League Officer logins (President, VP, Secretary, Treasurer &amp; Read-Only Auditor) and private Captain PINs.
-            </p>
-          </div>
-
-          <!-- Card 4: 24/7 Monitoring + Wi-Fi Protection -->
-          <div class="cyber-panel cyber-panel-hover rounded-2xl p-6 border-slate-700/80">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-2xl">📡</span>
-              <span class="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">Always Ready</span>
-            </div>
-            <h3 class="mt-3 font-display text-lg font-bold text-white">Live Offline Banner, Unsaved Guard &amp; Backups</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Built-in <strong class="text-white">Unsaved-Changes Guard</strong> prevents accidental tab loss, <strong class="text-white">Pre-Squad Check</strong> catches missing lanes before game 1, and if alley Wi-Fi flickers, a live Offline Banner queues scores and syncs automatically on reconnect.
-            </p>
-          </div>
-
-          <!-- Card 5: Easy Switch -->
-          <div class="cyber-panel cyber-panel-hover rounded-2xl p-6 border-slate-700/80">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-2xl">⚡</span>
-              <span class="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300">Easy Switch</span>
-            </div>
-            <h3 class="mt-3 font-display text-lg font-bold text-white">5-Step Setup Wizard &amp; Treasurer-Only Mode</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Follow a friendly <strong class="text-white">5-step guided setup</strong> on first login — drop in your <strong class="text-white">BLS sheet, Brunswick Sync, or Excel/Google Sheet</strong> ledger in minutes, or run <strong class="text-white">Treasurer-Only Mode</strong> alongside BLS while your league transitions.
-            </p>
-          </div>
-
-          <!-- Card 6: 100% Data Ownership -->
-          <div class="cyber-panel cyber-panel-hover rounded-2xl p-6 border-slate-700/80">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-2xl">📂</span>
-              <span class="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-200">Zero Lock-In Guarantee</span>
-            </div>
-            <h3 class="mt-3 font-display text-lg font-bold text-white">Zero Lock-In &amp; Season Continuity Guarantee</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Your bowler rosters, averages, dues ledgers, and official standings always belong 100% to your league or association — never held hostage. Export <strong class="text-white">BLS-compatible CSV &amp; Excel spreadsheets</strong>, full <strong class="text-white">JSON &amp; printable PDF closeout packets</strong>, and official WinLABS / Youth SMART files in one click anytime, backed by automated cloud snapshots so a 32-week season is never at risk.
+              Test Prism on a real practice squad with zero credit card required. No surprise A.I. bills, no contracts, and direct support from the engineers who built it.
             </p>
           </div>
         </div>
 
-        <!-- Straight-Talk Promise Bar -->
-        <div class="mt-8 cyber-panel rounded-3xl p-6 sm:p-7 border-emerald-500/40 bg-gradient-to-r from-emerald-500/[0.08] via-cyan-500/[0.06] to-slate-900/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
-          <div class="space-y-1.5 max-w-2xl">
+        <div class="mt-6 cyber-panel rounded-3xl p-6 sm:p-7 border-emerald-500/40 bg-gradient-to-r from-emerald-500/[0.08] via-cyan-500/[0.06] to-slate-900/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+          <div class="space-y-1 max-w-2xl">
             <div class="font-mono text-xs uppercase tracking-[0.16em] text-emerald-300 font-semibold">The Legacy Computing Services Promise</div>
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
               Try Prism 2.0 on a real practice squad before you spend a single dollar.
             </h3>
             <p class="text-sm text-slate-300">
-              No pushy sales calls, no long-term contracts, and direct support from our team in Bel Air, Maryland — the exact engineers who built the platform.
+              No pushy sales calls, no long-term contracts — direct support from Bel Air, Maryland.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -1888,99 +1629,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 6C. PRISM BOWLING COMMUNITY — COMING SOON (FACEBOOK + DISCORD)      -->
-    <!-- =================================================================== -->
-    <section id="community" class="py-14 lg:py-20 bg-[#0B131E] border-b border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto">
-          <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/35 text-indigo-300">
-            Community &amp; Roadmap Hub · Coming Soon
-          </span>
-          <h2 class="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Evolving Bowling Together — Across Every Generation
-          </h2>
-          <p class="mt-3 text-slate-300 text-base leading-relaxed">
-            Software alone doesn’t move bowling forward — <strong class="text-white">the community behind it does</strong>. We’re launching two dedicated spaces where bowlers, youth competitors, league officers, and tournament directors can talk bowling, swap event formats, and directly shape what Prism 2.0 builds next.
-          </p>
-        </div>
-
-        <div class="mt-10 grid md:grid-cols-2 gap-6">
-          <!-- Card 1: Facebook Group -->
-          <div class="cyber-panel cyber-panel-hover rounded-3xl p-6 sm:p-7 border-sky-500/35 flex flex-col justify-between gap-5">
-            <div>
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-2.5">
-                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/35 text-xl">📘</span>
-                  <div>
-                    <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-sky-300 font-semibold">For Secretaries, Treasurers &amp; Directors</div>
-                    <h3 class="font-display text-xl font-bold text-white leading-tight">Prism Directors &amp; League Officers (Facebook Group)</h3>
-                  </div>
-                </div>
-                <span class="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-bold">Coming Soon</span>
-              </div>
-
-              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                Built where league officers and USBC association volunteers already connect every day — a practical peer-to-peer home for sharing what works in leagues and tournaments across the country.
-              </p>
-
-              <div class="mt-4 pt-4 border-t border-slate-800/90 space-y-2.5 text-sm text-slate-300">
-                <div class="font-mono text-[11px] uppercase tracking-wider text-sky-300 font-semibold">What You’ll See Inside</div>
-                <ul class="space-y-2">
-                  <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span><strong class="text-white">Migration Playbooks:</strong> Step-by-step tips for moving off BLS or starting cleanly in Treasurer-Only Mode without missing a beat.</span></li>
-                  <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span><strong class="text-white">Format &amp; Prize Fund Swaps:</strong> Compare point systems, youth SMART setups, sweepers, and cash-ratio payouts with other directors.</span></li>
-                  <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span><strong class="text-white">Feature Voting &amp; Release Notes:</strong> See new Prism updates as they ship and tell us what would save you the most time on league night.</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2: Discord Server -->
-          <div class="cyber-panel cyber-panel-hover rounded-3xl p-6 sm:p-7 border-indigo-500/40 flex flex-col justify-between gap-5">
-            <div>
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-2.5">
-                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/35 text-xl">💬</span>
-                  <div>
-                    <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-indigo-300 font-semibold">For Next-Gen Bowlers, Youth &amp; Sweeper Hosts</div>
-                    <h3 class="font-display text-xl font-bold text-white leading-tight">Prism Bowling Lounge (Discord Server)</h3>
-                  </div>
-                </div>
-                <span class="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-bold">Coming Soon</span>
-              </div>
-
-              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                Meeting the younger generation of bowlers where they already hang out — connecting collegiate/youth athletes, competitive scratch bowlers, bracket players, and builders pushing the sport forward.
-              </p>
-
-              <div class="mt-4 pt-4 border-t border-slate-800/90 space-y-2.5 text-sm text-slate-300">
-                <div class="font-mono text-[11px] uppercase tracking-wider text-indigo-300 font-semibold">Channels Inside the Server</div>
-                <ul class="space-y-2">
-                  <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-mono text-xs font-bold mt-0.5">#</span><span><strong class="text-white">#bowling-talk:</strong> Talk oil patterns, ball reactions, tournament formats, growing youth &amp; adult participation, and weekend results.</span></li>
-                  <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-mono text-xs font-bold mt-0.5">#</span><span><strong class="text-white">#feature-ideas (Upvotable Forum):</strong> Propose improvements, vote on community priorities, and collaborate directly on Prism’s roadmap.</span></li>
-                  <li class="flex items-start gap-2.5"><span class="text-cyan-400 font-mono text-xs font-bold mt-0.5">#</span><span><strong class="text-white">#prism-updates &amp; #beta-testing:</strong> Follow rapid ship logs, preview mobile Bowler Terminal &amp; A.I. upgrades early, and stress-test new tools.</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Community + AI Support Clarity Bar -->
-        <div class="mt-7 cyber-panel rounded-3xl p-5 sm:p-6 border-indigo-400/35 bg-gradient-to-r from-indigo-500/[0.08] via-cyan-500/[0.06] to-slate-900/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-          <div class="space-y-1 max-w-2xl">
-            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-300 font-semibold">Community First · Instant Answers Inside the App</div>
-            <p class="text-sm text-slate-200 leading-relaxed">
-              Both spaces are built for <strong class="text-white">bowling conversation, idea-sharing, and product feedback</strong>. Need fast help during a live league or tournament? Open <strong class="text-cyan-300">Prism A.I. (❓ Help)</strong> right inside the app for 24/7 step-by-step guidance or email support directly.
-            </p>
-          </div>
-          <a href="#demo" data-select-plan="Community Launch Updates (Facebook & Discord)" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-sm whitespace-nowrap shadow-cyber-cyan transition-all shrink-0">
-            🔔 Notify Me When Community Opens →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 7. PLAIN-ENGLISH FAQ                                                -->
+    <!-- 5. PLAIN-ENGLISH FAQ                                                -->
     <!-- =================================================================== -->
     <section id="faq" class="py-12 lg:py-16 border-b border-slate-800/80">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2124,7 +1773,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 8. DEMO & ONBOARDING REQUEST FORM                                   -->
+    <!-- 6. DEMO & ONBOARDING REQUEST FORM                                   -->
     <!-- =================================================================== -->
     <section id="demo" class="py-16 lg:py-24 bg-[#0E1726]">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -2212,7 +1861,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- 9. FOOTER                                                             -->
+  <!-- FOOTER                                                             -->
   <!-- ===================================================================== -->
   <footer class="bg-[#0B131E] border-t border-slate-800 pt-12 pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2764,17 +2413,38 @@
       updateCalc();
     })();
 
-    // Auto-open collapsible deep-dive panels when jumped to via nav, hero buttons, or initial hash
-    function openCollapsibleTarget(id, scroll) {
-      const det = document.getElementById('details-' + id);
-      if (det) det.open = true;
+    <!-- Proof Hub 4-Tab Switcher -->
+    const PROOF_TAB_KEYS = ['timeline', 'floor', 'certs', 'media'];
+    function switchProofTab(tabKey) {
+      const target = PROOF_TAB_KEYS.includes(tabKey) ? tabKey : 'timeline';
+      document.querySelectorAll('.proof-hub-tab[data-proof-tab]').forEach((btn) => {
+        btn.setAttribute('aria-selected', String(btn.dataset.proofTab === target));
+      });
+      PROOF_TAB_KEYS.forEach((k) => {
+        document.getElementById('proof-tab-' + k)?.classList.toggle('hidden', k !== target);
+      });
+    }
+    document.querySelectorAll('.proof-hub-tab[data-proof-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchProofTab(btn.dataset.proofTab));
+    });
+
+    // Auto-open collapsible deep-dive panels or Proof Hub media tab when jumped to via nav, hero buttons, or initial hash
+    function openJumpTarget(id, scroll) {
+      if (id === 'promo-video' || id === 'preview') {
+        switchProofTab('media');
+        const det = document.getElementById('details-preview');
+        if (det && id === 'preview') det.open = true;
+      } else {
+        const det = document.getElementById('details-' + id);
+        if (det) det.open = true;
+      }
       if (scroll) {
         requestAnimationFrame(() => {
           document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       }
     }
-    document.querySelectorAll('a[href="#sandbox"], a[href="#compare"], a[href="#preview"]').forEach((a) => {
+    document.querySelectorAll('a[href="#sandbox"], a[href="#compare"], a[href="#preview"], a[href="#promo-video"]').forEach((a) => {
       a.addEventListener('click', (e) => {
         e.preventDefault();
         const id = a.getAttribute('href').slice(1);
@@ -2783,11 +2453,11 @@
         try {
           history.replaceState(null, '', '#' + id);
         } catch {}
-        openCollapsibleTarget(id, true);
+        openJumpTarget(id, true);
       });
     });
-    if (['#sandbox', '#compare', '#preview'].includes(window.location.hash)) {
-      openCollapsibleTarget(window.location.hash.slice(1), false);
+    if (['#sandbox', '#compare', '#preview', '#promo-video'].includes(window.location.hash)) {
+      openJumpTarget(window.location.hash.slice(1), false);
     }
 
     // Promo Video Fallback (shows clean preview card only if browser fails to decode/load MP4)
