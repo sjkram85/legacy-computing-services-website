@@ -317,11 +317,26 @@
         <div id="promo-video" class="mt-8 cyber-panel rounded-3xl overflow-hidden border-cyan-500/40 shadow-cyber-cyan max-w-5xl mx-auto scroll-mt-24">
           <div class="bg-[#070D16] p-2 sm:p-3">
             <div class="relative aspect-video rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
-              <video id="prismPromoVideo" controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata" poster="assets/proof-battle-lobby.jpg?v=1" class="w-full h-full object-cover block">
+              <video id="prismPromoVideo" controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata" poster="assets/screen-scoring.png?v=3" class="w-full h-full object-cover block">
                 <source src="assets/Prism_2_Promo.mp4?v=6" type="video/mp4" />
               </video>
+              <button
+                type="button"
+                id="prismPromoOverlay"
+                aria-label="Play 90-Second Product Walkthrough"
+                class="group absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-t from-[#070D16]/85 via-[#070D16]/35 to-[#070D16]/25 hover:via-[#070D16]/20 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                <span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#070D16]/90 border border-cyan-400/45 font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                  🎬 90-SECOND WALKTHROUGH
+                </span>
+                <span class="h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-gradient-to-r from-[#18A2D6] to-emerald-400 text-slate-950 flex items-center justify-center shadow-[0_0_38px_rgba(24,162,214,0.6)] group-hover:scale-105 transition-transform">
+                  <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <span class="mt-3 px-4 py-1.5 rounded-full bg-[#070D16]/85 border border-slate-700/90 text-white font-display font-bold text-xs sm:text-sm">
+                  Play 90-Second Product Tour
+                </span>
+              </button>
               <div id="prismPromoFallback" class="hidden absolute inset-0 bg-[#08101A]/95 flex flex-col items-center justify-center p-6 text-center gap-3">
-                <img src="assets/proof-battle-lobby.jpg?v=1" alt="Prism 2.0 Control Center Preview" class="max-h-44 rounded-xl border border-slate-700 opacity-90" />
+                <img src="assets/screen-scoring.png?v=3" alt="Prism 2.0 Control Center Preview" class="max-h-44 rounded-xl border border-slate-700 opacity-90" />
                 <p class="text-xs sm:text-sm text-slate-300">Inline playback isn’t available in this browser view — open the HD promo directly.</p>
                 <a href="assets/Prism_2_Promo.mp4?v=6" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs">
                   🎬 Watch Promo Video (MP4)
@@ -2336,12 +2351,19 @@
       openJumpTarget(window.location.hash.slice(1), false);
     }
 
-    // Promo Video Fallback (shows clean preview card only if browser fails to decode/load MP4)
+    // Promo Video Play Overlay & Fallback
     (function initPromoVideoFallback() {
       const vid = document.getElementById('prismPromoVideo');
       const fb = document.getElementById('prismPromoFallback');
+      const overlay = document.getElementById('prismPromoOverlay');
       if (!vid || !fb) return;
-      const showFb = () => fb.classList.remove('hidden');
+      const hideOverlay = () => overlay?.classList.add('hidden');
+      const showFb = () => { hideOverlay(); fb.classList.remove('hidden'); };
+      overlay?.addEventListener('click', () => {
+        hideOverlay();
+        vid.play().catch(() => {});
+      });
+      vid.addEventListener('play', hideOverlay);
       vid.addEventListener('error', showFb);
       vid.querySelector('source')?.addEventListener('error', showFb);
     })();
