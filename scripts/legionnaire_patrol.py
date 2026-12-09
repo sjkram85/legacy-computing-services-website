@@ -98,7 +98,7 @@ def main() -> int:
     # 2. Subpages
     subpage_checks = (
         ("/privacy.html", "Legacy Computing Services"),
-        ("/prism/", "Prism 2.0"),
+        ("/prism/", "Prism Bowling"),
         ("/prism/billing.html", "billing/config"),
         ("/prism/terms.html", "Prism"),
     )
@@ -122,7 +122,7 @@ def main() -> int:
         "/js/app.js",
         "/js/site-data.js",
         "/assets/legacy-umbrella-shield.png",
-        "/prism/assets/Prism_2.0_Board_Pitch_Sheet.pdf",
+        "/prism/assets/Prism_Bowling_Board_Pitch_Sheet.pdf",
     )
     assets_ok = True
     for ap in asset_paths:
