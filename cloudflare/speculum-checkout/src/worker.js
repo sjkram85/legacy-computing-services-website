@@ -1,6 +1,9 @@
 import { buildCenturionFinancialRecords } from './centurionFinance.js';
 import { signProLicenseKey } from './licenseSigner.js';
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const ORDER_ID_RE = /^[A-Z0-9]{10,40}$/i;
+
 const ALLOWED_ORIGINS = new Set([
   'https://legacycomputingservices.com',
   'https://www.legacycomputingservices.com',
@@ -113,6 +116,11 @@ function handleCheckoutConfig(request, env) {
 }
 
 async function handleCreateOrder(request, env) {
+  const origin = (request.headers.get('Origin') || '').trim();
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse(request, { ok: false, error: 'Origin not allowed.' }, 403);
+  }
+
   if (!isCheckoutEnabled(env)) {
     return jsonResponse(
       request,
@@ -140,7 +148,7 @@ async function handleCreateOrder(request, env) {
       400
     );
   }
-  if (!email.includes('@') || !email.includes('.')) {
+  if (!EMAIL_RE.test(email)) {
     return jsonResponse(
       request,
       { ok: false, error: 'Please enter a valid email address.' },
@@ -236,8 +244,8 @@ async function handleCaptureOrder(request, env) {
   const incomingName = clip(body?.name, 200);
   const incomingEmail = clip(body?.email, 200).toLowerCase();
 
-  if (!orderId) {
-    return jsonResponse(request, { ok: false, error: 'Missing order_id.' }, 400);
+  if (!orderId || !ORDER_ID_RE.test(orderId)) {
+    return jsonResponse(request, { ok: false, error: 'Invalid order_id.' }, 400);
   }
 
   const existing = await env.DB.prepare(
@@ -249,10 +257,17 @@ async function handleCaptureOrder(request, env) {
     .first();
 
   if (existing && existing.status === 'completed' && existing.license_key) {
+    const invRow = await env.DB.prepare(
+      'SELECT number FROM invoices WHERE id = ?'
+    )
+      .bind(`sf-inv-${orderId}`)
+      .first()
+      .catch(() => null);
     return jsonResponse(request, {
       ok: true,
       already_captured: true,
       order_id: existing.order_id,
+      invoice_number: invRow?.number || '',
       name: existing.buyer_name,
       email: existing.buyer_email || existing.payer_email,
       amount_usd: existing.amount_usd,
@@ -531,11 +546,11 @@ async function handleLookupOrder(request, env) {
   const orderId = clip(body?.order_id, 128);
   const email = clip(body?.email, 200).toLowerCase();
 
-  if (!orderId || !email || !email.includes('@')) {
+  if (!ORDER_ID_RE.test(orderId) || !EMAIL_RE.test(email)) {
     return jsonResponse(
       request,
-      { ok: false, error: 'Enter both your PayPal Order ID and email address.' },
-      400
+      { ok: false, error: 'No completed order found matching that order ID and email.' },
+      404
     );
   }
 

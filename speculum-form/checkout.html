@@ -326,9 +326,13 @@
       el.classList.toggle('text-amber-300', !isError);
     }
 
+    const DEEP_LINK_RE = /^speculumform:\/\/activate\?key=SFPRO-[A-Za-z0-9_%.-]+$/;
+
     function renderUnlockedOrder(order, { autoLaunch = false } = {}) {
-      if (!order || !order.license_key) return;
-      const deepLink = order.deep_link || ('speculumform://activate?key=' + encodeURIComponent(order.license_key));
+      if (!order || typeof order.license_key !== 'string') return;
+      const candidateLink = order.deep_link || ('speculumform://activate?key=' + encodeURIComponent(order.license_key));
+      const deepLink = DEEP_LINK_RE.test(candidateLink) ? candidateLink : '';
+      if (!deepLink) return;
 
       try {
         sessionStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify({
