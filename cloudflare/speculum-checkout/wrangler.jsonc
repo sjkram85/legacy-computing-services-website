@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "speculum-form-api",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-11",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "legacy-control-center-db",
+      "database_id": "78397cd9-4976-4050-8766-e7b28aee99ea"
+    }
+  ],
+  "vars": {
+    "PAYPAL_ENV": "live",
+    "PAYPAL_CLIENT_ID": "BAAQoep9Vj3SJvahSIs2VJhYp04hmvCu6uFT1ysY2yzACloFdTHtmPvWi08j2OwskMZzgEDiKgSzwqMX7A"
+  }
+}

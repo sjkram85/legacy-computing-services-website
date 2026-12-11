@@ -1,0 +1,511 @@
+import { signProLicenseKey } from './licenseSigner.js';
+
+const ALLOWED_ORIGINS = new Set([
+  'https://legacycomputingservices.com',
+  'https://www.legacycomputingservices.com',
+  'https://sjkram85.github.io',
+  'http://localhost:4173',
+  'http://127.0.0.1:4173',
+  'http://localhost:8000',
+  'http://127.0.0.1:8000',
+]);
+
+const CATALOG = {
+  speculum_pro: {
+    sku: 'speculum_pro',
+    name: 'Speculum Form Pro — Lifetime License',
+    amount: '44.99',
+    currency: 'USD',
+  },
+};
+
+function clip(value, max) {
+  const s = value == null ? '' : String(value).trim();
+  return s.length > max ? s.slice(0, max) : s;
+}
+
+function getPayPalBaseUrl(env) {
+  return env.PAYPAL_ENV === 'sandbox'
+    ? 'https://api-m.sandbox.paypal.com'
+    : 'https://api-m.paypal.com';
+}
+
+function isCheckoutEnabled(env) {
+  return Boolean(
+    (env.PAYPAL_CLIENT_ID || '').trim() &&
+      (env.PAYPAL_CLIENT_SECRET || '').trim() &&
+      (env.SF_LICENSE_PRIVATE_KEY_PEM || '').trim()
+  );
+}
+
+function corsHeaders(request) {
+  const origin = request.headers.get('Origin') || '';
+  const headers = {
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  };
+  if (ALLOWED_ORIGINS.has(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin;
+  }
+  return headers;
+}
+
+function jsonResponse(request, data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...corsHeaders(request),
+    },
+  });
+}
+
+function buildDeepLink(licenseKey) {
+  return `speculumform://activate?key=${encodeURIComponent(licenseKey)}`;
+}
+
+async function getPayPalAccessToken(env) {
+  const baseUrl = getPayPalBaseUrl(env);
+  const clientId = (env.PAYPAL_CLIENT_ID || '').trim();
+  const clientSecret = (env.PAYPAL_CLIENT_SECRET || '').trim();
+  const auth = btoa(`${clientId}:${clientSecret}`);
+
+  const res = await fetch(`${baseUrl}/v1/oauth2/token`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Basic ${auth}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: 'grant_type=client_credentials',
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.access_token) {
+    throw new Error(data.error_description || 'Could not authenticate with PayPal.');
+  }
+  return data.access_token;
+}
+
+async function handleHealth(request, env) {
+  await env.DB.prepare('SELECT 1 AS ok').first();
+  return jsonResponse(request, {
+    ok: true,
+    service: 'speculum-form-api',
+    checkout_ready: isCheckoutEnabled(env),
+    env: env.PAYPAL_ENV === 'sandbox' ? 'sandbox' : 'live',
+  });
+}
+
+function handleCheckoutConfig(request, env) {
+  const enabled = isCheckoutEnabled(env);
+  return jsonResponse(request, {
+    ok: true,
+    enabled,
+    client_id: enabled ? (env.PAYPAL_CLIENT_ID || '').trim() : '',
+    env: env.PAYPAL_ENV === 'sandbox' ? 'sandbox' : 'live',
+    currency: 'USD',
+    product: CATALOG.speculum_pro,
+  });
+}
+
+async function handleCreateOrder(request, env) {
+  if (!isCheckoutEnabled(env)) {
+    return jsonResponse(
+      request,
+      { ok: false, error: 'Automated checkout is not enabled yet.' },
+      503
+    );
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: 'Invalid JSON request.' }, 400);
+  }
+
+  const name = clip(body?.name, 200);
+  const email = clip(body?.email, 200).toLowerCase();
+  const skuKey = clip(body?.sku, 64);
+  const item = CATALOG[skuKey] || CATALOG.speculum_pro;
+
+  if (name.length < 2) {
+    return jsonResponse(
+      request,
+      { ok: false, error: 'Please enter your full name.' },
+      400
+    );
+  }
+  if (!email.includes('@') || !email.includes('.')) {
+    return jsonResponse(
+      request,
+      { ok: false, error: 'Please enter a valid email address.' },
+      400
+    );
+  }
+
+  const accessToken = await getPayPalAccessToken(env);
+  const baseUrl = getPayPalBaseUrl(env);
+
+  const orderRes = await fetch(`${baseUrl}/v2/checkout/orders`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      intent: 'CAPTURE',
+      purchase_units: [
+        {
+          reference_id: item.sku,
+          description: item.name,
+          custom_id: email.slice(0, 127),
+          amount: {
+            currency_code: item.currency,
+            value: item.amount,
+          },
+        },
+      ],
+      application_context: {
+        shipping_preference: 'NO_SHIPPING',
+        brand_name: 'Speculum Form',
+      },
+    }),
+  });
+
+  const orderData = await orderRes.json().catch(() => ({}));
+  if (!orderRes.ok || !orderData.id) {
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        step: 'paypal_create_order',
+        status: orderRes.status,
+        message: orderData?.message || orderData?.name || 'Create order failed',
+      })
+    );
+    return jsonResponse(
+      request,
+      { ok: false, error: 'Could not start PayPal checkout. Please try again.' },
+      502
+    );
+  }
+
+  await env.DB.prepare(
+    `INSERT INTO speculum_licenses
+     (order_id, sku, status, buyer_name, buyer_email, amount_usd, currency, created_at)
+     VALUES (?, ?, 'pending', ?, ?, ?, ?, ?)
+     ON CONFLICT(order_id) DO UPDATE SET
+       buyer_name = excluded.buyer_name,
+       buyer_email = excluded.buyer_email`
+  )
+    .bind(
+      orderData.id,
+      item.sku,
+      name,
+      email,
+      item.amount,
+      item.currency,
+      new Date().toISOString()
+    )
+    .run();
+
+  return jsonResponse(request, { ok: true, id: orderData.id });
+}
+
+async function handleCaptureOrder(request, env) {
+  if (!isCheckoutEnabled(env)) {
+    return jsonResponse(
+      request,
+      { ok: false, error: 'Automated checkout is not enabled yet.' },
+      503
+    );
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: 'Invalid JSON request.' }, 400);
+  }
+
+  const orderId = clip(body?.order_id, 128);
+  const incomingName = clip(body?.name, 200);
+  const incomingEmail = clip(body?.email, 200).toLowerCase();
+
+  if (!orderId) {
+    return jsonResponse(request, { ok: false, error: 'Missing order_id.' }, 400);
+  }
+
+  const existing = await env.DB.prepare(
+    `SELECT order_id, sku, status, buyer_name, buyer_email, payer_email, amount_usd, currency, capture_id, license_key
+     FROM speculum_licenses
+     WHERE order_id = ?`
+  )
+    .bind(orderId)
+    .first();
+
+  if (existing && existing.status === 'completed' && existing.license_key) {
+    return jsonResponse(request, {
+      ok: true,
+      already_captured: true,
+      order_id: existing.order_id,
+      name: existing.buyer_name,
+      email: existing.buyer_email || existing.payer_email,
+      amount_usd: existing.amount_usd,
+      license_key: existing.license_key,
+      deep_link: buildDeepLink(existing.license_key),
+    });
+  }
+
+  const accessToken = await getPayPalAccessToken(env);
+  const baseUrl = getPayPalBaseUrl(env);
+
+  const captureRes = await fetch(
+    `${baseUrl}/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: '{}',
+    }
+  );
+
+  const captureData = await captureRes.json().catch(() => ({}));
+  const details = Array.isArray(captureData?.details) ? captureData.details : [];
+  if (details.some((d) => d && d.issue === 'INSTRUMENT_DECLINED')) {
+    return jsonResponse(
+      request,
+      {
+        ok: false,
+        issue: 'INSTRUMENT_DECLINED',
+        error:
+          'Your card or funding source was declined — please choose another payment method.',
+      },
+      422
+    );
+  }
+
+  if (!captureRes.ok || captureData.status !== 'COMPLETED') {
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        step: 'paypal_capture_order',
+        orderId,
+        status: captureRes.status,
+        paypalStatus: captureData?.status || null,
+        message: captureData?.message || captureData?.name || 'Capture failed',
+      })
+    );
+    return jsonResponse(
+      request,
+      {
+        ok: false,
+        error: 'Payment could not be completed. No license was issued.',
+      },
+      400
+    );
+  }
+
+  const firstCapture =
+    captureData?.purchase_units?.[0]?.payments?.captures?.[0] || null;
+  const captureStatus = firstCapture?.status || '';
+  const paidAmountNum = Number(firstCapture?.amount?.value || 0);
+  const paidCurrency = firstCapture?.amount?.currency_code || '';
+  const expectedAmountNum = Number(CATALOG.speculum_pro.amount);
+
+  if (
+    captureStatus !== 'COMPLETED' ||
+    paidCurrency !== CATALOG.speculum_pro.currency ||
+    !Number.isFinite(paidAmountNum) ||
+    paidAmountNum < expectedAmountNum - 0.005
+  ) {
+    return jsonResponse(
+      request,
+      {
+        ok: false,
+        error: 'Captured payment amount or status did not match the product price.',
+      },
+      400
+    );
+  }
+
+  const payerEmail = clip(captureData?.payer?.email_address, 200).toLowerCase();
+  const licenseEmail = clip(
+    existing?.buyer_email || incomingEmail || payerEmail,
+    200
+  ).toLowerCase();
+
+  if (!licenseEmail || !licenseEmail.includes('@')) {
+    return jsonResponse(
+      request,
+      {
+        ok: false,
+        error: 'Payment succeeded, but no buyer email was available to generate the key.',
+      },
+      400
+    );
+  }
+
+  const payerGiven = clip(captureData?.payer?.name?.given_name, 100);
+  const payerSurname = clip(captureData?.payer?.name?.surname, 100);
+  const payerFullName = `${payerGiven} ${payerSurname}`.trim();
+  const buyerName = clip(
+    existing?.buyer_name || incomingName || payerFullName || 'Speculum Form Coach',
+    200
+  );
+
+  const licenseKey = await signProLicenseKey({
+    email: licenseEmail,
+    privateKeyPem: env.SF_LICENSE_PRIVATE_KEY_PEM,
+  });
+
+  const paidAmountStr = String(firstCapture?.amount?.value || CATALOG.speculum_pro.amount);
+  const captureId = clip(firstCapture?.id, 128);
+  const nowIso = new Date().toISOString();
+
+  await env.DB.prepare(
+    `INSERT INTO speculum_licenses
+     (order_id, sku, status, buyer_name, buyer_email, payer_email, amount_usd, currency, capture_id, license_key, created_at, completed_at)
+     VALUES (?, ?, 'completed', ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(order_id) DO UPDATE SET
+       status = 'completed',
+       buyer_name = excluded.buyer_name,
+       buyer_email = excluded.buyer_email,
+       payer_email = excluded.payer_email,
+       amount_usd = excluded.amount_usd,
+       currency = excluded.currency,
+       capture_id = excluded.capture_id,
+       license_key = excluded.license_key,
+       completed_at = excluded.completed_at`
+  )
+    .bind(
+      orderId,
+      existing?.sku || CATALOG.speculum_pro.sku,
+      buyerName,
+      licenseEmail,
+      payerEmail,
+      paidAmountStr,
+      paidCurrency,
+      captureId,
+      licenseKey,
+      nowIso,
+      nowIso
+    )
+    .run();
+
+  return jsonResponse(request, {
+    ok: true,
+    order_id: orderId,
+    name: buyerName,
+    email: licenseEmail,
+    amount_usd: paidAmountStr,
+    license_key: licenseKey,
+    deep_link: buildDeepLink(licenseKey),
+  });
+}
+
+async function handleLookupOrder(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse(request, { ok: false, error: 'Invalid JSON request.' }, 400);
+  }
+
+  const orderId = clip(body?.order_id, 128);
+  const email = clip(body?.email, 200).toLowerCase();
+
+  if (!orderId || !email || !email.includes('@')) {
+    return jsonResponse(
+      request,
+      { ok: false, error: 'Enter both your PayPal Order ID and email address.' },
+      400
+    );
+  }
+
+  const row = await env.DB.prepare(
+    `SELECT order_id, buyer_name, buyer_email, payer_email, amount_usd, license_key
+     FROM speculum_licenses
+     WHERE order_id = ?
+       AND status = 'completed'
+       AND (LOWER(buyer_email) = ? OR LOWER(payer_email) = ?)`
+  )
+    .bind(orderId, email, email)
+    .first();
+
+  if (!row || !row.license_key) {
+    return jsonResponse(
+      request,
+      { ok: false, error: 'No completed order found matching that order ID and email.' },
+      404
+    );
+  }
+
+  return jsonResponse(request, {
+    ok: true,
+    order_id: row.order_id,
+    name: row.buyer_name,
+    email: row.buyer_email || row.payer_email,
+    amount_usd: row.amount_usd,
+    license_key: row.license_key,
+    deep_link: buildDeepLink(row.license_key),
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: corsHeaders(request) });
+    }
+
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+
+    try {
+      if (request.method === 'GET' && (path === '/' || path === '/api/health')) {
+        return await handleHealth(request, env);
+      }
+      if (
+        request.method === 'GET' &&
+        path === '/api/public/speculum/checkout-config'
+      ) {
+        return handleCheckoutConfig(request, env);
+      }
+      if (
+        request.method === 'POST' &&
+        path === '/api/public/speculum/paypal/create-order'
+      ) {
+        return await handleCreateOrder(request, env);
+      }
+      if (
+        request.method === 'POST' &&
+        path === '/api/public/speculum/paypal/capture-order'
+      ) {
+        return await handleCaptureOrder(request, env);
+      }
+      if (
+        request.method === 'POST' &&
+        path === '/api/public/speculum/lookup-order'
+      ) {
+        return await handleLookupOrder(request, env);
+      }
+
+      return jsonResponse(request, { ok: false, error: 'Not found.' }, 404);
+    } catch (err) {
+      console.error(
+        JSON.stringify({
+          level: 'error',
+          method: request.method,
+          path,
+          message: err && err.message ? err.message : String(err),
+        })
+      );
+      return jsonResponse(request, { ok: false, error: 'Internal server error.' }, 500);
+    }
+  },
+};

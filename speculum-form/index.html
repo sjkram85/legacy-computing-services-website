@@ -97,7 +97,7 @@
       price: '$44.99',
       macDownloadUrl: '',
       winDownloadUrl: 'https://downloads.legacycomputingservices.com/speculum-form/Speculum%20Form%20Setup%201.4.3.exe',
-      checkoutUrl: ''
+      checkoutUrl: 'checkout.html'
     };
   </script>
 
@@ -1291,7 +1291,8 @@
 
     document.getElementById('buyProBtn')?.addEventListener('click', () => {
       const url = (window.SF_CONFIG?.checkoutUrl || '').trim();
-      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+      if (/^https?:\/\//i.test(url)) window.open(url, '_blank', 'noopener,noreferrer');
+      else if (url) window.location.href = url;
       else jumpToRequestPlan('Speculum Form Pro — $44.99 One-Time License');
     });
 
