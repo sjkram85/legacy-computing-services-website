@@ -1,3 +1,4 @@
+import { buildCenturionFinancialRecords } from './centurionFinance.js';
 import { signProLicenseKey } from './licenseSigner.js';
 
 const ALLOWED_ORIGINS = new Set([
@@ -368,22 +369,46 @@ async function handleCaptureOrder(request, env) {
   const captureId = clip(firstCapture?.id, 128);
   const nowIso = new Date().toISOString();
 
-  await env.DB.prepare(
-    `INSERT INTO speculum_licenses
-     (order_id, sku, status, buyer_name, buyer_email, payer_email, amount_usd, currency, capture_id, license_key, created_at, completed_at)
-     VALUES (?, ?, 'completed', ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(order_id) DO UPDATE SET
-       status = 'completed',
-       buyer_name = excluded.buyer_name,
-       buyer_email = excluded.buyer_email,
-       payer_email = excluded.payer_email,
-       amount_usd = excluded.amount_usd,
-       currency = excluded.currency,
-       capture_id = excluded.capture_id,
-       license_key = excluded.license_key,
-       completed_at = excluded.completed_at`
-  )
-    .bind(
+  const acctRow = await env.DB.prepare(
+    `SELECT id, name
+     FROM finance_accounts
+     WHERE id = 'acct-paypal' OR LOWER(institution) = 'paypal'
+     ORDER BY CASE WHEN id = 'acct-paypal' THEN 0 ELSE 1 END
+     LIMIT 1`
+  ).first();
+
+  const financeRecords = buildCenturionFinancialRecords({
+    orderId,
+    captureId,
+    buyerName,
+    licenseEmail,
+    payerEmail,
+    paidAmountStr,
+    productName: CATALOG.speculum_pro.name,
+    captureData,
+    nowIso,
+    accountId: acctRow?.id || 'acct-paypal',
+    accountName: acctRow?.name || 'PayPal Business',
+  });
+
+  const { invoice: inv, invoiceItem: item, transaction: tx } = financeRecords;
+
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO speculum_licenses
+       (order_id, sku, status, buyer_name, buyer_email, payer_email, amount_usd, currency, capture_id, license_key, created_at, completed_at)
+       VALUES (?, ?, 'completed', ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(order_id) DO UPDATE SET
+         status = 'completed',
+         buyer_name = excluded.buyer_name,
+         buyer_email = excluded.buyer_email,
+         payer_email = excluded.payer_email,
+         amount_usd = excluded.amount_usd,
+         currency = excluded.currency,
+         capture_id = excluded.capture_id,
+         license_key = excluded.license_key,
+         completed_at = excluded.completed_at`
+    ).bind(
       orderId,
       existing?.sku || CATALOG.speculum_pro.sku,
       buyerName,
@@ -395,12 +420,98 @@ async function handleCaptureOrder(request, env) {
       licenseKey,
       nowIso,
       nowIso
-    )
-    .run();
+    ),
+    env.DB.prepare(
+      `INSERT INTO invoices
+       (id, number, created, updated, customer, status, issuedOn, dueOn, quoteNumber, tax, notes, brand, paymentLink, sessionId, packageName, customerEmail, paymentMethod, paidOn, payToken, paypalOrderId, paypalCaptureId, paypalPayerEmail, reminderCount, lastReminderAt, remindersPaused)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         status = 'Paid',
+         updated = excluded.updated,
+         paidOn = excluded.paidOn,
+         paypalCaptureId = excluded.paypalCaptureId,
+         paypalPayerEmail = excluded.paypalPayerEmail,
+         notes = excluded.notes`
+    ).bind(
+      inv.id,
+      inv.number,
+      inv.created,
+      inv.updated,
+      inv.customer,
+      inv.status,
+      inv.issuedOn,
+      inv.dueOn,
+      inv.quoteNumber,
+      inv.tax,
+      inv.notes,
+      inv.brand,
+      inv.paymentLink,
+      inv.sessionId,
+      inv.packageName,
+      inv.customerEmail,
+      inv.paymentMethod,
+      inv.paidOn,
+      inv.payToken,
+      inv.paypalOrderId,
+      inv.paypalCaptureId,
+      inv.paypalPayerEmail,
+      inv.reminderCount,
+      inv.lastReminderAt,
+      inv.remindersPaused
+    ),
+    env.DB.prepare(
+      `INSERT INTO invoice_items
+       (id, invoiceId, invoiceNumber, description, qty, unitPrice)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         unitPrice = excluded.unitPrice,
+         description = excluded.description`
+    ).bind(
+      item.id,
+      item.invoiceId,
+      item.invoiceNumber,
+      item.description,
+      item.qty,
+      item.unitPrice
+    ),
+    env.DB.prepare(
+      `INSERT INTO finance_transactions
+       (id, created, updated, date, accountId, accountName, brand, type, payee, category, memo, amount, paymentMethod, status, reference, invoiceId, invoiceNumber, taxDeductible, receipts, externalId)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         updated = excluded.updated,
+         amount = excluded.amount,
+         status = 'Cleared',
+         reference = excluded.reference,
+         memo = excluded.memo`
+    ).bind(
+      tx.id,
+      tx.created,
+      tx.updated,
+      tx.date,
+      tx.accountId,
+      tx.accountName,
+      tx.brand,
+      tx.type,
+      tx.payee,
+      tx.category,
+      tx.memo,
+      tx.amount,
+      tx.paymentMethod,
+      tx.status,
+      tx.reference,
+      tx.invoiceId,
+      tx.invoiceNumber,
+      tx.taxDeductible,
+      tx.receipts,
+      tx.externalId
+    ),
+  ]);
 
   return jsonResponse(request, {
     ok: true,
     order_id: orderId,
+    invoice_number: inv.number,
     name: buyerName,
     email: licenseEmail,
     amount_usd: paidAmountStr,
