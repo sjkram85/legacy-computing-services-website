@@ -506,20 +506,28 @@
 
           <!-- Tab 4: Bridge -->
           <div id="preview-panel-bridge" class="hidden p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-              <div class="rounded-2xl border border-sky-400/35 bg-[#0A101A] p-4 text-center space-y-2">
-                <span class="font-mono text-[10px] font-bold uppercase text-sky-300">Back Camera QR</span>
-                <div class="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-white p-2 text-[#0B131E] font-mono text-[10px] font-bold">
-                  [ Token QR Back ]
+            <div class="lg:col-span-6 space-y-3">
+              <div class="group cursor-pointer overflow-hidden rounded-2xl border border-sky-400/30 bg-[#0A101A]"
+                   data-lightbox-src="assets/studio-qr-bridge-live.jpg"
+                   data-lightbox-caption="Wireless QR Bridge — Back &amp; Side Camera Pairing Codes">
+                <img src="assets/studio-qr-bridge-live.jpg"
+                     alt="Speculum Form Wireless QR Bridge showing Back Camera and Side Camera QR pairing codes"
+                     class="w-full h-56 sm:h-64 object-cover object-center transition duration-300 group-hover:scale-[1.01]" loading="lazy" />
+                <div class="flex items-center justify-between border-t border-white/10 bg-[#070B12] px-3.5 py-2 text-[11px] font-mono text-slate-300">
+                  <span class="text-sky-300 font-semibold">Wireless QR Bridge — Back &amp; Side Camera Pairing Codes</span>
+                  <span class="text-slate-400">Click to zoom</span>
                 </div>
-                <span class="inline-block rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">iPhone Connected</span>
               </div>
-              <div class="rounded-2xl border border-emerald-400/35 bg-[#0A101A] p-4 text-center space-y-2">
-                <span class="font-mono text-[10px] font-bold uppercase text-emerald-300">Side Camera QR</span>
-                <div class="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-white p-2 text-[#0B131E] font-mono text-[10px] font-bold">
-                  [ Token QR Side ]
+              <div class="group cursor-pointer overflow-hidden rounded-2xl border border-emerald-400/30 bg-[#0A101A]"
+                   data-lightbox-src="assets/studio-watch-folder-live.jpg"
+                   data-lightbox-caption="Instant Watch Folder — Auto-Alternate Back → Side Import">
+                <img src="assets/studio-watch-folder-live.jpg"
+                     alt="Speculum Form Instant Watch Folder Auto-Import modal with alternating Back View to Side View placement"
+                     class="w-full h-44 sm:h-48 object-cover object-center transition duration-300 group-hover:scale-[1.01]" loading="lazy" />
+                <div class="flex items-center justify-between border-t border-white/10 bg-[#070B12] px-3.5 py-2 text-[11px] font-mono text-slate-300">
+                  <span class="text-emerald-300 font-semibold">Instant Watch Folder — Auto-Alternate Back &rarr; Side Import</span>
+                  <span class="text-slate-400">Click to zoom</span>
                 </div>
-                <span class="inline-block rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">iPad Connected</span>
               </div>
             </div>
 
@@ -649,12 +657,26 @@
             </button>
           </article>
 
-          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300">04 // Multi-Device Capture</span>
-            <h3 class="font-display text-lg font-bold text-white">Wireless Phone Bridge &amp; Watch Folder</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Use one or two iPhones/iPads as wireless cameras over Personal Hotspot or lane Wi-Fi with remote record triggers—or enable AirDrop Watch Folder auto-import with alternating Back/Side placement.
-            </p>
+          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300">04 // Multi-Device Capture</span>
+              <h3 class="font-display text-lg font-bold text-white">Wireless Phone Bridge &amp; Watch Folder</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Use one or two iPhones/iPads as wireless cameras over Personal Hotspot or lane Wi-Fi with remote record triggers—or enable AirDrop Watch Folder auto-import with alternating Back/Side placement.
+              </p>
+            </div>
+            <button type="button"
+                    data-lightbox-src="assets/studio-qr-bridge-live.jpg"
+                    data-lightbox-caption="Wireless Phone Bridge — Back &amp; Side Camera QR Pairing"
+                    class="group relative overflow-hidden rounded-xl border border-amber-400/25 bg-[#070B12] text-left">
+              <img src="assets/studio-qr-bridge-live.jpg"
+                   alt="Speculum Form Wireless QR Bridge modal"
+                   class="w-full h-36 object-cover object-center transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
+              <div class="flex items-center justify-between px-3 py-1.5 text-[10px] font-mono text-amber-300 bg-[#070B12]/90">
+                <span>View QR Bridge</span>
+                <span>Click to zoom</span>
+              </div>
+            </button>
           </article>
 
           <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 flex flex-col justify-between space-y-4">
