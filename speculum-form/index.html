@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speculum Form — Bowling Video &amp; 2D Form Analysis | Legacy Computing Services LLC</title>
+  <meta name="description" content="Offline dual-angle bowling video analysis, 2D skeletal tracking, plain-English coaching diagnostics, wireless iPhone/iPad QR bridge, and Social Studio by Legacy Computing Services LLC. Free 3-video preview, then $44.99 once forever." />
+  <link rel="canonical" href="https://legacycomputingservices.com/speculum-form/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+
+  <meta property="og:title" content="Speculum Form — Bowling Video &amp; 2D Form Analysis | Legacy Computing Services LLC" />
+  <meta property="og:description" content="Test on 3 videos free from your own phone or iPad. Unlock 2D skeletal tracking, plain-English diagnostics, unlimited exports &amp; Social Studio once for $44.99 — no monthly subscription." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://legacycomputingservices.com/speculum-form/" />
+  <meta property="og:image" content="https://legacycomputingservices.com/speculum-form/assets/icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Speculum Form — Bowling Video &amp; 2D Form Analysis | Legacy Computing Services LLC" />
+  <meta name="twitter:description" content="Offline dual-angle bowling video &amp; 2D form analysis for coaches and serious bowlers. Free 3-clip preview, then $44.99 once." />
+  <meta name="twitter:image" content="https://legacycomputingservices.com/speculum-form/assets/icon-512.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              obsidian: '#0B131E',
+              slate: '#111B29',
+              card: '#131E2D',
+              elevated: '#182538',
+              cyan: '#18A2D6',
+              teal: '#00B4D8',
+              silver: '#CBD5E1',
+              emerald: '#10B981',
+            }
+          },
+          boxShadow: {
+            'cyber-cyan': '0 0 34px -6px rgba(24, 162, 214, 0.36)',
+            'cyber-silver': '0 14px 34px -12px rgba(2, 6, 23, 0.75)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Speculum Form Release & Checkout Config
+       Leave URLs blank until the installers are uploaded to Cloudflare R2
+       bucket "speculum-form-downloads" (downloads.legacycomputingservices.com):
+         macDownloadUrl: 'https://downloads.legacycomputingservices.com/speculum-form/Speculum-Form-1.4.2-arm64.dmg'
+         winDownloadUrl: 'https://downloads.legacycomputingservices.com/speculum-form/Speculum%20Form%20Setup%201.4.2.exe'
+         checkoutUrl:    'https://your-store.lemonsqueezy.com/checkout/buy/...'
+  -->
+  <script>
+    window.SF_CONFIG = {
+      version: '1.4.2',
+      price: '$44.99',
+      macDownloadUrl: '',
+      winDownloadUrl: 'https://downloads.legacycomputingservices.com/speculum-form/Speculum%20Form%20Setup%201.4.2.exe',
+      checkoutUrl: ''
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B131E;
+      color: #F1F5F9;
+      overflow-x: clip;
+    }
+    .bg-cyber-matrix {
+      background-color: #0B131E;
+      background-image:
+        radial-gradient(circle at 78% 18%, rgba(24, 162, 214, 0.18), transparent 44%),
+        radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.10), transparent 45%),
+        linear-gradient(145deg, rgba(19, 30, 45, 0.92) 0%, rgba(11, 19, 30, 0.98) 100%),
+        linear-gradient(to right, rgba(24, 162, 214, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 162, 214, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+    .cyber-panel {
+      background: linear-gradient(155deg, rgba(24, 37, 56, 0.9), rgba(13, 22, 34, 0.96));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(203, 213, 225, 0.18);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+    }
+    .cyber-panel-hover {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .cyber-panel-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(24, 162, 214, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(24, 162, 214, 0.26), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+    .preview-tab[aria-selected="true"] {
+      background: #18A2D6;
+      color: #020617;
+      border-color: #18A2D6;
+      box-shadow: 0 0 24px -6px rgba(24, 162, 214, 0.55);
+    }
+    details.faq-item summary {
+      list-style: none;
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item[open] .faq-chev {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY HEADER                                                      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0B131E]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 sm:h-20 items-center justify-between gap-4">
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="#top" class="flex items-center gap-3 group shrink-0">
+            <img src="assets/icon-192.png" alt="Speculum Form Logo" class="h-10 w-10 sm:h-11 sm:w-11 rounded-xl object-cover shadow-cyber-cyan shrink-0 ring-1 ring-white/15" />
+            <div class="leading-tight">
+              <span class="block font-display text-base sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">
+                SPECULUM <span class="text-cyan-400">FORM</span>
+              </span>
+              <span class="block font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400 whitespace-nowrap">
+                by Legacy Computing Services
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <nav aria-label="Speculum Form Navigation" class="hidden xl:flex items-center gap-5 text-[13px] font-medium text-slate-300">
+          <a href="#preview" class="whitespace-nowrap text-cyan-300 hover:text-cyan-200 font-semibold transition-colors">Studio Preview</a>
+          <a href="#features" class="whitespace-nowrap hover:text-cyan-400 transition-colors">Features</a>
+          <a href="#how-it-works" class="whitespace-nowrap hover:text-cyan-400 transition-colors">How It Works</a>
+          <a href="#pricing" class="whitespace-nowrap hover:text-cyan-400 transition-colors">Pricing</a>
+          <a href="#faq" class="whitespace-nowrap hover:text-cyan-400 transition-colors">FAQ</a>
+          <a href="../" class="whitespace-nowrap text-slate-400 hover:text-white transition-colors font-mono text-xs">← Main Site</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="#download" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 hover:border-cyan-400/60 bg-slate-900/80 text-slate-200 hover:text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+            Download Free
+          </a>
+          <a href="#pricing" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm whitespace-nowrap shadow-cyber-cyan transition-all">
+            Unlock Pro — $44.99
+          </a>
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+            class="xl:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden border-t border-slate-800 bg-[#070B12]/95 px-4 pt-3 pb-5 space-y-2">
+      <a href="#preview" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-cyan-300 hover:bg-slate-900 font-semibold">Studio Preview</a>
+      <a href="#features" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">Features</a>
+      <a href="#how-it-works" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">How It Works</a>
+      <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">Pricing ($44.99 Once)</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium">FAQ</a>
+      <a href="../" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-900 hover:text-white font-mono text-xs">← Back to Legacy Computing Services</a>
+      <div class="pt-2 grid grid-cols-2 gap-2">
+        <a href="#download" class="mobile-nav-link py-2.5 px-3 rounded-xl border border-slate-700 text-slate-200 font-semibold text-center text-sm">Download Free</a>
+        <a href="#pricing" class="mobile-nav-link py-2.5 px-3 rounded-xl bg-[#18A2D6] text-slate-950 font-bold text-center text-sm">Unlock Pro</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO SECTION                                                     -->
+    <!-- =================================================================== -->
+    <section class="relative bg-cyber-matrix border-b border-slate-800/80 overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20 text-center space-y-6">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold uppercase tracking-[0.12em]">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span>100% Offline at the Lanes</span>
+          <span aria-hidden="true">·</span>
+          <span class="text-white">Mac &amp; Windows Desktop</span>
+          <span aria-hidden="true">·</span>
+          <span>Zero Subscriptions</span>
+        </div>
+
+        <div class="flex justify-center">
+          <img src="assets/icon-512.png" alt="Speculum Form Bowling Video &amp; Form Analysis" class="h-20 w-20 rounded-2xl object-cover shadow-cyber-cyan ring-1 ring-cyan-400/30" />
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.08]">
+          Bowling Video &amp; 2D Form Analysis — <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-emerald-300">Without Monthly Subscriptions.</span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed">
+          Download free and test dual-angle slow-motion playback on <strong class="text-white">3 videos from your own iPhone or iPad</strong> before paying a dime. When you’re ready, unlock <strong class="text-white">2D skeletal tracking, plain-English coaching diagnostics, unlimited exports &amp; Social Studio forever for $44.99 once.</strong>
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a href="#download" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base shadow-cyber-cyan transition-all">
+            Download Free Preview (3 Clips)
+          </a>
+          <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 font-bold text-sm sm:text-base transition-all">
+            Unlock Pro — $44.99 Once
+          </a>
+          <a href="#preview" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm transition-all">
+            Explore Studio Preview
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-400 pt-1">
+          <span>Free 3-video test</span>
+          <span aria-hidden="true">·</span>
+          <span>No credit card required</span>
+          <span aria-hidden="true">·</span>
+          <span>Works with zero alley Wi-Fi</span>
+          <span aria-hidden="true">·</span>
+          <span>Videos stay 100% on your computer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. INTERACTIVE WORKSPACE PREVIEW                                    -->
+    <!-- =================================================================== -->
+    <section id="preview" class="py-16 lg:py-24 border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="max-w-3xl mx-auto text-center">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Inside Speculum Form v1.4.2</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white">
+            Every workflow built for the lanes—from camera capture to coaching breakdown.
+          </h2>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base">
+            Switch tabs below to inspect the dual-angle tracking workspace, plain-English bowler diagnostics, wireless phone bridge, and built-in Social Studio.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Speculum Form Preview Tabs">
+          <button type="button" role="tab" aria-selected="true" data-preview-tab="skeleton" class="preview-tab px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            Dual-Angle + 2D Skeleton
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-preview-tab="breakdown" class="preview-tab px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            Plain-English Breakdown
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-preview-tab="bridge" class="preview-tab px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            Phone QR Bridge
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-preview-tab="social" class="preview-tab px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            Social Studio
+          </button>
+        </div>
+
+        <!-- Preview Stage Frame -->
+        <div class="cyber-panel rounded-3xl overflow-hidden border-cyan-500/35 shadow-cyber-cyan">
+          <div class="flex items-center justify-between px-4 sm:px-6 py-3 bg-[#09111B] border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+              <span id="previewTitleLabel" class="ml-2 font-mono text-xs text-slate-300">Speculum Form — Dual-Angle 2D Tracking</span>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+              Offline Ready
+            </span>
+          </div>
+
+          <!-- Tab 1: Skeleton -->
+          <div id="preview-panel-skeleton" class="p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-sky-400/35 bg-[#080C14] p-4 space-y-3">
+                <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
+                  <span class="text-sky-300 font-bold">Back View · 0.25x</span>
+                  <span class="text-slate-400">Release Synced</span>
+                </div>
+                <svg viewBox="0 0 220 180" class="w-full h-44 rounded-xl bg-[#0D1422] border border-slate-800">
+                  <line x1="25" y1="42" x2="195" y2="42" stroke="#FBBF24" stroke-dasharray="4 4" stroke-width="1.5" />
+                  <line x1="25" y1="88" x2="195" y2="88" stroke="#38BDF8" stroke-dasharray="3 3" stroke-width="1.2" opacity="0.6" />
+                  <circle cx="110" cy="40" r="10" fill="#0B131E" stroke="#FBBF24" stroke-width="2.5" />
+                  <line x1="86" y1="68" x2="134" y2="66" stroke="#38BDF8" stroke-width="3" />
+                  <line x1="110" y1="50" x2="110" y2="110" stroke="#34D399" stroke-width="3" />
+                  <line x1="134" y1="66" x2="146" y2="105" stroke="#38BDF8" stroke-width="3" />
+                  <line x1="146" y1="105" x2="138" y2="138" stroke="#38BDF8" stroke-width="3" />
+                  <circle cx="138" cy="138" r="9" fill="#18A2D6" opacity="0.9" />
+                  <line x1="94" y1="110" x2="88" y2="152" stroke="#38BDF8" stroke-width="3" />
+                  <line x1="126" y1="110" x2="130" y2="152" stroke="#38BDF8" stroke-width="3" />
+                  <text x="148" y="36" fill="#FBBF24" font-size="9" font-family="monospace">Eye Line</text>
+                </svg>
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                  <span>Spine Tilt: <strong class="text-white">12°</strong></span>
+                  <span>Shoulder Lvl: <strong class="text-emerald-300">+1.8°</strong></span>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-emerald-400/35 bg-[#080C14] p-4 space-y-3">
+                <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
+                  <span class="text-emerald-300 font-bold">Side View · Sync +0.18s</span>
+                  <span class="text-slate-400">At the Line</span>
+                </div>
+                <svg viewBox="0 0 220 180" class="w-full h-44 rounded-xl bg-[#0D1422] border border-slate-800">
+                  <path d="M40 55 Q95 45 148 56" fill="none" stroke="#FBBF24" stroke-width="2" />
+                  <path d="M55 92 Q105 148 158 108" fill="none" stroke="#A78BFA" stroke-width="2.2" />
+                  <circle cx="132" cy="54" r="9" fill="#0B131E" stroke="#34D399" stroke-width="2.5" />
+                  <line x1="130" y1="63" x2="112" y2="104" stroke="#34D399" stroke-width="3" />
+                  <line x1="112" y1="104" x2="142" y2="132" stroke="#38BDF8" stroke-width="3" />
+                  <line x1="142" y1="132" x2="132" y2="162" stroke="#38BDF8" stroke-width="3" />
+                  <line x1="112" y1="104" x2="72" y2="148" stroke="#38BDF8" stroke-width="3" />
+                  <text x="20" y="168" fill="#A78BFA" font-size="9" font-family="monospace">Swing Path + Head Ribbon</text>
+                </svg>
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                  <span>Knee Bend: <strong class="text-white">128°</strong></span>
+                  <span>Timing: <strong class="text-emerald-300">On Time</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Bundled MediaPipe Pose Landmarker</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Dual-Angle Sync + Instant 2D Biomechanics</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Load Back View and Side View (or Before/After comparison clips), stamp your 4 bowling phases (Start, Backswing, At the Line, Follow-Through), and click <strong>Align Release</strong> so both cameras step frame-by-frame together.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Freehand pen, lines, arrows, circles, angle protractor &amp; text callouts</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Vertical reference lines, eye-level baseline &amp; head/hand motion ribbons</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Speeds from 0.1x ultra-slow-mo to 1x + A/B loop markers</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tab 2: Breakdown -->
+          <div id="preview-panel-breakdown" class="hidden p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 rounded-2xl border border-white/10 bg-[#0A101A] p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400">Auto-Analyze Shot Output</span>
+                  <h4 class="font-display text-base font-bold text-white">Stay Quiet Through the Foul Line</h4>
+                </div>
+                <span class="rounded-full bg-sky-500/20 px-2.5 py-1 font-mono text-[10px] font-bold text-sky-300">Auto-Stamped</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5">
+                  <div class="text-[10px] text-slate-400">Head Stability</div>
+                  <div class="font-bold text-emerald-300 text-sm">3.2% rise</div>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5">
+                  <div class="text-[10px] text-slate-400">Release Knee</div>
+                  <div class="font-bold text-white text-sm">124° bend</div>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-2.5">
+                  <div class="text-[10px] text-slate-400">Hand Timing</div>
+                  <div class="font-bold text-sky-300 text-sm">On Time (-18ms)</div>
+                </div>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-emerald-100">
+                  <strong>What’s Clicking:</strong> Solid forward knee brace helps hold your spine angle calmly through release.
+                </div>
+                <div class="rounded-xl border border-amber-400/25 bg-amber-400/10 p-3 text-amber-100">
+                  <strong>1-Step Next Drill:</strong> 1-Step Balance Drill — count “1-1000, 2-1000” at the foul line before lifting your trail foot.
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Plain-English Coaching Reports</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Built for Bowlers, Not PhD Biomechanists</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                <strong>Auto-Analyze Shot</strong> scans your clip offline, detects the 4 approach phases automatically, syncs Back &amp; Side angles at release, and drafts plain-English strengths, cues, and a single focused drill you can customize with 1-tap Quick Picks.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Export crisp Report Card PNGs, printable handouts, or 4-Frame Strips</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Record Voice-Over Lesson Recaps with live telestrator markings</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Send Student Take-Home packs straight to their phone via local QR</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tab 3: Bridge -->
+          <div id="preview-panel-bridge" class="hidden p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-sky-400/35 bg-[#0A101A] p-4 text-center space-y-2">
+                <span class="font-mono text-[10px] font-bold uppercase text-sky-300">Back Camera QR</span>
+                <div class="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-white p-2 text-[#0B131E] font-mono text-[10px] font-bold">
+                  [ Token QR Back ]
+                </div>
+                <span class="inline-block rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">iPhone Connected</span>
+              </div>
+              <div class="rounded-2xl border border-emerald-400/35 bg-[#0A101A] p-4 text-center space-y-2">
+                <span class="font-mono text-[10px] font-bold uppercase text-emerald-300">Side Camera QR</span>
+                <div class="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-white p-2 text-[#0B131E] font-mono text-[10px] font-bold">
+                  [ Token QR Side ]
+                </div>
+                <span class="inline-block rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">iPad Connected</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Zero File Juggling at the Lanes</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Wireless Phone Camera Bridge &amp; AirDrop Watch</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Point two phones or iPads at the pairing QR codes over local Wi-Fi or your iPhone’s Personal Hotspot. Film from Back View and Side View—clips land automatically inside the active shot slot with one-click remote Record Start/Stop.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 128-bit per-session pairing tokens &amp; loopback localhost locking</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Or point the AirDrop / Watch Folder at any Downloads folder for auto-import</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Included free so you can test with your own hardware before unlocking</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tab 4: Social -->
+          <div id="preview-panel-social" class="hidden p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 rounded-2xl border border-white/10 bg-[#0A101A] p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-300">Social Studio Output</span>
+                <div class="flex gap-1.5 font-mono text-[10px]">
+                  <span class="rounded-md bg-sky-500 text-slate-950 font-bold px-2 py-0.5">4:5 Carousel</span>
+                  <span class="rounded-md bg-slate-800 text-slate-300 px-2 py-0.5">9:16 Reel MP4</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-1.5">
+                  <div class="font-bold text-white">Privacy Controls</div>
+                  <div class="text-slate-300">✓ Auto Bowler Face Blur</div>
+                  <div class="text-slate-300">✓ Hide Student Name</div>
+                  <div class="text-slate-300">✓ Custom Academy Watermark</div>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-1.5">
+                  <div class="font-bold text-white">1-Click Publishing</div>
+                  <div class="text-emerald-300">✓ Direct Facebook Page API</div>
+                  <div class="text-sky-300">✓ Send Pack to Phone (QR)</div>
+                  <div class="text-slate-300">✓ Auto-Drafted Captions &amp; Tags</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Built for Bowling Coaches &amp; Academies</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Turn Lesson Breakdowns Into Branded Reels &amp; Carousels</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Keep social posting cleanly separated from your coaching screen. Bookmark any shot, toggle bowler face blur and anonymous naming, brand slides with your own logo and @handle, and publish straight to your Facebook Page or Phone QR.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> First-run Setup Wizard walks coaches through brand &amp; Meta Page setup</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Delete individual shots or students directly from the Social library</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Meta Page tokens protected in macOS Keychain / Windows DPAPI</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. CORE CAPABILITIES GRID                                           -->
+    <!-- =================================================================== -->
+    <section id="features" class="py-16 lg:py-24 bg-[#0D1624] border-b border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Purpose-Built for Ten-Pin Bowling</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white">
+            Everything coaches and bowlers actually need on the approach.
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">01 // Synchronized Video</span>
+            <h3 class="font-display text-lg font-bold text-white">Dual-Angle Slow-Mo &amp; Before/After</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Step at 0.1x, 0.25x, 0.5x, or frame-by-frame across Back View + Side View or Before vs. After comparisons with pinch/drag zoom, brightness/contrast, flip toggle, and A/B loop markers.
+            </p>
+          </article>
+
+          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">02 // Offline AI Tracking</span>
+            <h3 class="font-display text-lg font-bold text-white">Local 2D Skeleton &amp; Trails</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Bundled MediaPipe Pose Landmarker runs 100% locally on your Mac or PC—zero cloud uploads, zero per-minute credits—drawing skeleton overlays, eye-level guides, degree numbers, and swing/head ribbons.
+            </p>
+          </article>
+
+          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">03 // Instant Diagnostics</span>
+            <h3 class="font-display text-lg font-bold text-white">Auto-Analyze &amp; Coaching Reports</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Automatically stamps Start, Backswing, At the Line, and Follow-Through markers, measures spine tilt, knee bend &amp; head stability, and builds plain-English report cards bowlers actually remember.
+            </p>
+          </article>
+
+          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300">04 // Multi-Device Capture</span>
+            <h3 class="font-display text-lg font-bold text-white">Wireless Phone Bridge &amp; Watch Folder</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Use one or two iPhones/iPads as wireless cameras over Personal Hotspot or lane Wi-Fi with remote record triggers—or enable AirDrop Watch Folder auto-import with alternating Back/Side placement.
+            </p>
+          </article>
+
+          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">05 // Coaching Growth</span>
+            <h3 class="font-display text-lg font-bold text-white">Social Studio + Student QR Packs</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Render 4:5 carousels, 1:1 posts, and 9:16 Reels with optional automatic face blur, your custom coaching logo, and captions—or send a lesson pack QR code directly to your student’s phone.
+            </p>
+          </article>
+
+          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">06 // Hardened Desktop App</span>
+            <h3 class="font-display text-lg font-bold text-white">Local-First Privacy &amp; Keychain Security</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Student videos stay locally in IndexedDB on your device. Electron sandboxing, strict Content Security Policy, cryptographic LAN pairing tokens, and OS Keychain / DPAPI storage protect your data.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. HOW FREEMIUM -> PRO WORKS                                        -->
+    <!-- =================================================================== -->
+    <section id="how-it-works" class="py-16 lg:py-20 border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-2xl mx-auto text-center">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Try Real Footage First</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white">
+            Verify it works with your clips before paying a dime.
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="cyber-panel rounded-3xl p-6 space-y-2.5">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300 font-mono text-sm font-bold border border-sky-400/35">1</span>
+            <h3 class="font-display text-lg font-bold text-white">Download Free</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Install Speculum Form on Mac or Windows—no email gate, no credit card, and no expiring countdown clock.
+            </p>
+          </div>
+          <div class="cyber-panel rounded-3xl p-6 space-y-2.5">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300 font-mono text-sm font-bold border border-cyan-400/35">2</span>
+            <h3 class="font-display text-lg font-bold text-white">Test Up to 3 Clips</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Drop in your own iPhone, Android, or iPad bowling clips (or connect via Wireless QR) to verify smooth frame-by-frame sync and telestrator drawing.
+            </p>
+          </div>
+          <div class="cyber-panel rounded-3xl p-6 space-y-2.5">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 font-mono text-sm font-bold border border-emerald-400/35">3</span>
+            <h3 class="font-display text-lg font-bold text-white">Unlock Once Forever</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Purchase once for $44.99, paste your signed <code class="font-mono text-xs text-cyan-300">SFPRO-...</code> license key inside the app, and unlock unlimited clips, 2D tracking &amp; exports permanently.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. PRICING                                                          -->
+    <!-- =================================================================== -->
+    <section id="pricing" class="py-16 lg:py-24 bg-[#0D1624] border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl mx-auto text-center space-y-3">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Honest One-Time Pricing</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            Own Speculum Form Pro forever for $44.99—instead of $240–$600/year.
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base">
+            Start with the Free Starter preview to confirm hardware compatibility, then unlock everything permanently with a single one-time payment.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 items-stretch">
+          <!-- Free Tier -->
+          <div class="cyber-panel rounded-3xl p-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-slate-300 font-bold">Free Starter</span>
+                <span class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1 font-mono text-[11px] text-slate-300">No Credit Card</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="font-display text-4xl font-extrabold text-white">$0</span>
+                <span class="text-sm text-slate-400">to test with your own footage</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-300 pt-2">
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Load &amp; test up to 3 uploaded video clips</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Dual-angle Back + Side &amp; Before/After slow-mo playback</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Frame stepping, zoom/pan, brightness &amp; A/B loop markers</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> All telestrator drawing tools &amp; 4 phase markers</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Wireless iPhone/iPad QR Bridge &amp; Watch Folder</li>
+              </ul>
+            </div>
+
+            <a href="#download" class="block w-full text-center py-3 rounded-xl border border-slate-600 hover:border-cyan-400 text-white font-bold text-sm transition-all">
+              Download Free Preview
+            </a>
+          </div>
+
+          <!-- Pro Tier -->
+          <div class="cyber-panel rounded-3xl p-7 border-cyan-400/50 shadow-cyber-cyan flex flex-col justify-between space-y-6 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#18A2D6] to-emerald-400"></div>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-cyan-300 font-bold">Speculum Form Pro</span>
+                <span class="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 font-mono text-[11px] font-bold text-emerald-300">Permanent Unlock</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span class="font-display text-4xl font-extrabold text-white">$44.99</span>
+                <span class="text-sm text-slate-300">one-time · zero subscriptions</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-100 pt-2">
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <strong>Unlimited</strong> students, shot sessions &amp; video clips</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <strong>Full Offline 2D Skeletal Tracking</strong>, guides, numbers &amp; motion ribbons</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <strong>Auto-Analyze Shot</strong> + plain-English diagnostics &amp; Quick Picks</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <strong>Coaching Report Cards</strong> &amp; 4-Frame Snapshot Strip exports</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <strong>Voice-Over Lesson Recaps</strong> + Student Take-Home QR Packs</li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <strong>Social Studio</strong> (9:16 Reels, carousels, face blur &amp; direct FB publish)</li>
+              </ul>
+            </div>
+
+            <button type="button" id="buyProBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-cyber-cyan transition-all cursor-pointer">
+              Get Speculum Form Pro — $44.99 Once
+            </button>
+          </div>
+        </div>
+
+        <!-- Team / Academy 5-Pack -->
+        <div class="cyber-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-slate-700">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-amber-300 font-bold">High Schools · Collegiate Programs · Pro Shops</span>
+            <h3 class="font-display text-lg font-bold text-white mt-0.5">Team / Academy 5-License Pack — $149 One-Time</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Outfit up to 5 coaching laptops (Mac or Windows) with permanent Pro licenses.</p>
+          </div>
+          <a href="#get-access" data-select-plan="Team / Academy 5-Pack — $149 One-Time" class="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-amber-400/40 bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 font-bold text-xs sm:text-sm transition-all">
+            Request 5-Pack Keys →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. DOWNLOAD SECTION                                                 -->
+    <!-- =================================================================== -->
+    <section id="download" class="py-16 lg:py-20 border-b border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Release v1.4.2 · Standalone Installers</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white">Download Speculum Form</h2>
+          <p class="mt-2 text-sm text-slate-300">Starts in Free Starter mode (3 test video clips included). Enter your Pro key anytime inside the app to unlock forever.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-wider text-cyan-300 font-bold">macOS Desktop</span>
+              <span class="font-mono text-[11px] text-slate-400">Apple Silicon &amp; Intel .dmg</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">Speculum Form for Mac</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Includes local HTTP Wi-Fi QR bridge, Continuity Camera &amp; iPhone AirDrop Watch Folder, offline 2D pose landmarker, and macOS Keychain storage.
+            </p>
+            <button type="button" id="downloadMacBtn" class="w-full py-3 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all cursor-pointer">
+              Download for macOS (.dmg)
+            </button>
+            <p class="text-[11px] leading-relaxed text-slate-400">
+              Early-access build: if macOS Gatekeeper warns on first launch, right-click <strong>Speculum Form</strong> in Applications → <strong>Open</strong> → <strong>Open</strong> (or <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>).
+            </p>
+          </div>
+
+          <div class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-wider text-emerald-300 font-bold">Windows 10 / 11</span>
+              <span class="font-mono text-[11px] text-slate-400">64-Bit Installer .exe</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">Speculum Form for Windows</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Full Electron desktop studio with local Wi-Fi QR bridge, Watch Folder auto-import, offline MediaPipe tracking, and Windows DPAPI credential encryption.
+            </p>
+            <button type="button" id="downloadWinBtn" class="w-full py-3 rounded-xl border border-slate-600 hover:border-emerald-400 bg-slate-900/80 text-white font-bold text-sm transition-all cursor-pointer">
+              Download for Windows (.exe)
+            </button>
+            <p class="text-[11px] leading-relaxed text-slate-400">
+              Early-access build: if Windows SmartScreen appears before code signing is applied, click <strong>More info</strong> → <strong>Run anyway</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="cyber-panel rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-slate-700/80 text-xs text-slate-300">
+          <span>
+            <strong class="text-white">Need help?</strong> Speculum Form is published &amp; supported by <strong class="text-cyan-300">Legacy Computing Services LLC</strong> (Bel Air, MD).
+          </span>
+          <div class="flex flex-wrap items-center gap-4 shrink-0 font-mono">
+            <a href="mailto:scott@legacycomputingservices.com?subject=Speculum%20Form%20Support" class="text-cyan-300 hover:text-cyan-200 underline underline-offset-2">scott@legacycomputingservices.com</a>
+            <a href="https://legacycomputingservices.com/privacy.html" class="text-slate-300 hover:text-white underline underline-offset-2">Terms &amp; EULA</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. FAQ                                                              -->
+    <!-- =================================================================== -->
+    <section id="faq" class="py-16 lg:py-20 bg-[#0D1624] border-b border-slate-800/80">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Questions &amp; Honest Answers</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="faq-item cyber-panel rounded-2xl p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-sm sm:text-base">
+              <span>Does 2D skeletal tracking really work offline with bad bowling-alley Wi-Fi?</span>
+              <span class="faq-chev text-cyan-400 transition-transform">▾</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Yes. The MediaPipe Pose Landmarker model and WASM runtime are bundled directly inside the Speculum Form desktop app. Auto-Analyze Shot, skeleton overlays, and report card generation run 100% locally on your CPU/GPU—zero internet required. For wireless iPhone/iPad transfers inside a dead-zone center, turn on your iPhone’s Personal Hotspot and connect your laptop to it.
+            </p>
+          </details>
+
+          <details class="faq-item cyber-panel rounded-2xl p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-sm sm:text-base">
+              <span>What happens when I use my 3 free video clips?</span>
+              <span class="faq-chev text-cyan-400 transition-transform">▾</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Your existing clips and annotations remain viewable, and you can delete a shot at any time or enter a Speculum Form Pro key ($44.99 one-time) to immediately unlock unlimited students, unlimited clips, 2D skeletal tracking, Auto-Analyze diagnostics, exports, and Social Studio without reinstalling.
+            </p>
+          </details>
+
+          <details class="faq-item cyber-panel rounded-2xl p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-sm sm:text-base">
+              <span>Is $44.99 truly a one-time payment—not an annual renewal?</span>
+              <span class="faq-chev text-cyan-400 transition-transform">▾</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Yes. Speculum Form runs locally on your own computer without expensive cloud video servers, so there is no monthly subscription fee. You buy Pro once ($44.99) and own the unlock permanently.
+            </p>
+          </details>
+
+          <details class="faq-item cyber-panel rounded-2xl p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-sm sm:text-base">
+              <span>Are student videos or Youth SMART bowler footage uploaded anywhere?</span>
+              <span class="faq-chev text-cyan-400 transition-transform">▾</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              No. All videos, coaching breakdowns, and student profiles live locally on your computer inside IndexedDB and local app storage. When using Social Studio, built-in toggles let you hide student names and automatically blur faces before exporting or posting.
+            </p>
+          </details>
+
+          <details class="faq-item cyber-panel rounded-2xl p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-sm sm:text-base">
+              <span>Do I need to be online to activate my license key?</span>
+              <span class="faq-chev text-cyan-400 transition-transform">▾</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Standard <code class="font-mono text-xs text-cyan-300">SFPRO-...</code> keys are cryptographically signed with Ed25519 and verify offline right inside the app in milliseconds, then stay encrypted inside macOS Keychain or Windows DPAPI.
+            </p>
+          </details>
+
+          <details class="faq-item cyber-panel rounded-2xl p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-sm sm:text-base">
+              <span>Can I buy multiple seats for a high school team, college squad, or pro shop?</span>
+              <span class="faq-chev text-cyan-400 transition-transform">▾</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Yes—our Team / Academy 5-License Pack ($149 one-time) covers up to 5 Mac or Windows coaching laptops. Request a 5-Pack below and we will issue keys directly to your coaching email.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. GET ACCESS / LICENSE INQUIRY FORM                                -->
+    <!-- =================================================================== -->
+    <section id="get-access" class="py-16 lg:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="cyber-panel rounded-3xl p-6 sm:p-10 border-cyan-500/35 shadow-cyber-cyan">
+          <div class="text-center max-w-xl mx-auto">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Direct From Bel Air, Maryland</span>
+            <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">
+              Download Link, Pro License, or Coach Demo
+            </h2>
+            <p class="mt-2 text-sm text-slate-300">
+              Need the Mac/Windows installer, a Pro license key, or a 5-pack for your bowling program? Send a quick note directly to Scott at Legacy Computing Services.
+            </p>
+          </div>
+
+          <form id="sfLeadForm" class="mt-8 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sfName" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Your Name <span class="text-emerald-400">*</span></label>
+                <input id="sfName" type="text" required placeholder="Alex Morgan" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
+              </div>
+              <div>
+                <label for="sfEmail" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Email Address <span class="text-emerald-400">*</span></label>
+                <input id="sfEmail" type="email" required placeholder="coach@example.com" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sfPlatform" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Computer / Setup <span class="text-emerald-400">*</span></label>
+                <input id="sfPlatform" type="text" required placeholder="MacBook Air M2 + iPhone 15" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
+              </div>
+              <div>
+                <label for="sfPlan" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">What Do You Need?</label>
+                <select id="sfPlan" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white outline-none">
+                  <option value="Free Mac Download (.dmg)">Free Mac Download (.dmg)</option>
+                  <option value="Windows Build (.exe)">Windows Build (.exe)</option>
+                  <option value="Speculum Form Pro — $44.99 One-Time License">Speculum Form Pro — $44.99 One-Time License</option>
+                  <option value="Team / Academy 5-Pack — $149 One-Time">Team / Academy 5-Pack — $149 One-Time</option>
+                  <option value="USBC Coach / Reviewer Copy">USBC Coach / Reviewer Copy</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="sfNotes" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Notes / Coaching Setup</label>
+              <textarea id="sfNotes" rows="3" placeholder="Tell us if you coach youth/adult bowlers, run a pro shop, or want to test before buying..." class="w-full rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base shadow-cyber-cyan transition-all cursor-pointer">
+              Send Request →
+            </button>
+
+            <p class="text-xs text-slate-400 text-center">
+              Or email us directly anytime at <a href="mailto:scott@legacycomputingservices.com?subject=Speculum%20Form%20Inquiry" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">scott@legacycomputingservices.com</a>.
+              <a href="../privacy.html" class="ml-2 text-slate-400 hover:text-cyan-300 underline underline-offset-2">Privacy Policy</a>
+            </p>
+          </form>
+
+          <div id="sfLeadSuccess" class="hidden mt-6 rounded-2xl border border-emerald-400/40 bg-emerald-500/10 p-6 text-center space-y-3">
+            <h3 class="font-display text-lg font-bold text-white">Request Ready — Thanks <span id="sfConfirmName"></span>!</h3>
+            <p class="text-sm text-slate-300">
+              Setup: <strong id="sfConfirmPlatform" class="text-white"></strong> · Request: <strong id="sfConfirmPlan" class="text-cyan-300"></strong>
+            </p>
+            <p id="sfSheetNote" class="text-xs text-emerald-300"></p>
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <a id="sfMailtoBtn" href="mailto:scott@legacycomputingservices.com" class="px-6 py-3 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-sm">
+                Open in Email App →
+              </a>
+              <button type="button" onclick="resetSpeculumForm()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium cursor-pointer">
+                Submit Another
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#0B131E] border-t border-slate-800 pt-12 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800/80">
+        <div class="flex items-center gap-3">
+          <img src="assets/icon-192.png" alt="Speculum Form" class="h-10 w-10 rounded-xl object-cover ring-1 ring-white/15" />
+          <div>
+            <span class="block font-display text-sm font-extrabold text-white">SPECULUM FORM</span>
+            <span class="block font-mono text-[11px] text-slate-400">Built by Legacy Computing Services LLC · Bel Air, MD</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 text-xs font-mono text-slate-400">
+          <a href="../" class="hover:text-cyan-400">Legacy Computing Services</a>
+          <a href="../prism/" class="hover:text-cyan-400">Prism Bowling</a>
+          <a href="https://legacycomputingservices.com/privacy.html" class="hover:text-cyan-400">Terms &amp; EULA</a>
+          <a href="../privacy.html" class="hover:text-cyan-400">Privacy Policy</a>
+          <a href="mailto:scott@legacycomputingservices.com" class="text-cyan-400 hover:text-cyan-300">scott@legacycomputingservices.com</a>
+        </div>
+      </div>
+      <div class="pt-6 text-center text-xs text-slate-500">
+        © <span id="yearSpan">2026</span> Legacy Computing Services LLC. All rights reserved. Speculum Form is an independent product and is not affiliated with USBC.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reuse Legacy Computing Services Inquiry Sheet Handoff -->
+  <script src="../assets/inquiry-handoff.js"></script>
+  <script>
+    document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
+
+    // Mobile drawer toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn?.addEventListener('click', () => {
+      const hidden = mobileMenu?.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!hidden));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu?.classList.add('hidden');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Interactive Preview Tabs
+    const PREVIEW_TITLES = {
+      skeleton: 'Speculum Form — Dual-Angle 2D Tracking',
+      breakdown: 'Speculum Form — Auto-Analyze & Coaching Breakdown',
+      bridge: 'Speculum Form — Wireless Phone & iPad QR Bridge',
+      social: 'Speculum Form — Built-In Social Studio',
+    };
+    const previewTabs = document.querySelectorAll('[data-preview-tab]');
+    previewTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-preview-tab');
+        previewTabs.forEach((t) => {
+          t.setAttribute('aria-selected', String(t === btn));
+        });
+        Object.keys(PREVIEW_TITLES).forEach((key) => {
+          document.getElementById('preview-panel-' + key)?.classList.toggle('hidden', key !== target);
+        });
+        const label = document.getElementById('previewTitleLabel');
+        if (label && target && PREVIEW_TITLES[target]) {
+          label.textContent = PREVIEW_TITLES[target];
+        }
+      });
+    });
+
+    function jumpToRequestPlan(planValue) {
+      const sel = document.getElementById('sfPlan');
+      if (sel && planValue) sel.value = planValue;
+      document.getElementById('get-access')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('sfName')?.focus(), 420);
+    }
+
+    document.querySelectorAll('[data-select-plan]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        jumpToRequestPlan(el.getAttribute('data-select-plan'));
+      });
+    });
+
+    // Download & Checkout buttons (open hosted URL if configured, otherwise pre-fill inquiry form)
+    document.getElementById('downloadMacBtn')?.addEventListener('click', () => {
+      const url = (window.SF_CONFIG?.macDownloadUrl || '').trim();
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+      else jumpToRequestPlan('Free Mac Download (.dmg)');
+    });
+
+    document.getElementById('downloadWinBtn')?.addEventListener('click', () => {
+      const url = (window.SF_CONFIG?.winDownloadUrl || '').trim();
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+      else jumpToRequestPlan('Windows Build (.exe)');
+    });
+
+    document.getElementById('buyProBtn')?.addEventListener('click', () => {
+      const url = (window.SF_CONFIG?.checkoutUrl || '').trim();
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+      else jumpToRequestPlan('Speculum Form Pro — $44.99 One-Time License');
+    });
+
+    // Inquiry handoff (same pattern as prism/index.html)
+    function handSpeculumInquiry(payload) {
+      try {
+        var note = document.getElementById('sfSheetNote');
+        if (!window.LCSPortal || typeof LCSPortal.inquiryEndpoint !== 'function') return;
+        var result = LCSPortal.inquiryEndpoint(window.LCS_PORTAL || {});
+        if (!result.url) return;
+        if (note) note.textContent = 'A copy of this request was sent to our Legacy Computing Services inquiry inbox.';
+        var frame = document.getElementById('lcs-inquiry-frame');
+        if (!frame) {
+          frame = document.createElement('iframe');
+          frame.id = 'lcs-inquiry-frame';
+          frame.name = 'lcs-inquiry-frame';
+          frame.hidden = true;
+          frame.style.display = 'none';
+          document.body.appendChild(frame);
+        }
+        var hop = document.createElement('form');
+        hop.method = 'POST';
+        hop.action = result.url;
+        hop.target = 'lcs-inquiry-frame';
+        hop.acceptCharset = 'UTF-8';
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'payload';
+        input.value = JSON.stringify(payload);
+        hop.appendChild(input);
+        document.body.appendChild(hop);
+        hop.submit();
+        hop.remove();
+      } catch (err) {}
+    }
+
+    document.getElementById('sfLeadForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sfName').value.trim();
+      const email = document.getElementById('sfEmail').value.trim();
+      const platform = document.getElementById('sfPlatform').value.trim();
+      const plan = document.getElementById('sfPlan').value;
+      const notes = document.getElementById('sfNotes').value.trim();
+      if (!name || !email || !platform) return;
+
+      handSpeculumInquiry({
+        name: name,
+        email: email,
+        service: 'Speculum Form — ' + plan,
+        timelineBudget: platform,
+        goal: notes || ('Interested in ' + plan + ' (' + platform + ')'),
+        source: 'legacycomputingservices.com/speculum-form'
+      });
+
+      const subj = encodeURIComponent(`Speculum Form Request: ${plan} (${name})`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nSetup / Computer: ${platform}\nRequest: ${plan}\n\nNotes:\n${notes || 'Please send download instructions or licensing details.'}`
+      );
+      document.getElementById('sfMailtoBtn').href = `mailto:scott@legacycomputingservices.com?subject=${subj}&body=${body}`;
+      document.getElementById('sfConfirmName').textContent = name;
+      document.getElementById('sfConfirmPlatform').textContent = platform;
+      document.getElementById('sfConfirmPlan').textContent = plan;
+      document.getElementById('sfLeadForm').classList.add('hidden');
+      document.getElementById('sfLeadSuccess').classList.remove('hidden');
+    });
+
+    function resetSpeculumForm() {
+      document.getElementById('sfLeadForm').reset();
+      document.getElementById('sfLeadSuccess').classList.add('hidden');
+      document.getElementById('sfLeadForm').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
