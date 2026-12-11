@@ -107,15 +107,15 @@
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3" id="planPickerGrid">
         <button type="button" class="plan-btn text-left rounded-2xl p-4 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/60 transition-all cursor-pointer" data-plan="league" aria-pressed="false">
-          <div class="text-[10.5px] font-mono uppercase text-emerald-300">1–2 Leagues</div>
+          <div class="text-[10.5px] font-mono uppercase text-emerald-300">1 Active League</div>
           <div class="mt-1 font-display font-bold text-white text-sm">Independent League</div>
           <div class="mt-2 text-lg font-extrabold text-white">$149<span class="text-xs font-normal text-slate-400">/yr</span></div>
-          <div class="text-[11px] text-emerald-300 font-semibold">Unlimited bowlers</div>
+          <div class="text-[11px] text-emerald-300 font-semibold">Free rollover · $0/bowler</div>
         </button>
 
         <button type="button" class="plan-btn text-left rounded-2xl p-4 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/60 transition-all cursor-pointer" data-plan="center" aria-pressed="false">
-          <div class="text-[10.5px] font-mono uppercase text-slate-400">1 Center / TD Tour</div>
-          <div class="mt-1 font-display font-bold text-white text-sm">Center &amp; Tour Standard</div>
+          <div class="text-[10.5px] font-mono uppercase text-slate-400">1 Bowling Center</div>
+          <div class="mt-1 font-display font-bold text-white text-sm">Center Standard</div>
           <div class="mt-2 text-lg font-extrabold text-white">$299<span class="text-xs font-normal text-slate-400">/yr</span></div>
           <div class="text-[11px] text-slate-400">Unlimited events &amp; leagues</div>
         </button>
@@ -138,7 +138,7 @@
           <div class="text-[10.5px] font-mono uppercase text-slate-400">Single Event</div>
           <div class="mt-1 font-display font-bold text-white text-sm">Single-Event Pass</div>
           <div class="mt-2 text-lg font-extrabold text-white">$49<span class="text-xs font-normal text-slate-400">/event</span></div>
-          <div class="text-[11px] text-slate-400">One weekend tourney</div>
+          <div class="text-[11px] text-slate-400">1 full event + Online Entry</div>
         </button>
       </div>
 
@@ -415,7 +415,7 @@
             <label for="bPlan" class="block text-xs font-semibold text-slate-300 mb-1.5">Plan</label>
             <select id="bPlan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white">
               <option value="Independent League ($149 / year)">Independent League ($149 / year)</option>
-              <option value="Center & Tour Standard ($299 / year)">Center &amp; Tour Standard ($299 / year)</option>
+              <option value="Center Standard ($299 / year)">Center Standard ($299 / year)</option>
               <option value="Association Pro A.I. ($599 / year)" selected>Association Pro A.I. ($599 / year)</option>
               <option value="State & Enterprise ($1,199 / year)">State &amp; Enterprise ($1,199 / year)</option>
               <option value="Single-Event Pass ($49 / event)">Single-Event Pass ($49 / event)</option>
@@ -475,11 +475,11 @@
       },
       center: {
         sku: 'center_standard',
-        name: 'Center & Tour Standard',
+        name: 'Center Standard',
         amount: 299,
         unit: '/ year',
-        badge: 'Center & Tour Standard — $299 / year',
-        label: 'Center & Tour Standard ($299 / year)',
+        badge: 'Center Standard — $299 / year',
+        label: 'Center Standard ($299 / year)',
         price: '$299 / year'
       },
       association: {
