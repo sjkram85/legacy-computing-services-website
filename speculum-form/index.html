@@ -321,6 +321,9 @@
           <button type="button" role="tab" aria-selected="false" data-preview-tab="breakdown" class="preview-tab px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
             Plain-English Breakdown
           </button>
+          <button type="button" role="tab" aria-selected="false" data-preview-tab="strip" class="preview-tab px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            4-Frame Snapshot Strip
+          </button>
           <button type="button" role="tab" aria-selected="false" data-preview-tab="bridge" class="preview-tab px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/80 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
             Phone QR Bridge
           </button>
@@ -441,7 +444,67 @@
             </div>
           </div>
 
-          <!-- Tab 3: Bridge -->
+          <!-- Tab 3: 4-Frame Strip -->
+          <div id="preview-panel-strip" class="hidden p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <div class="rounded-2xl border border-cyan-400/35 bg-[#080C14] overflow-hidden">
+                <div class="flex items-center justify-between px-3.5 py-2 border-b border-slate-800 bg-[#0D1422] font-mono text-[10px] uppercase tracking-wider">
+                  <span class="text-cyan-300 font-bold">4-Frame Strip · Start → Finish</span>
+                  <span class="text-emerald-300">Auto-Captured + QR Ready</span>
+                </div>
+                <button
+                  type="button"
+                  data-lightbox-src="assets/studio-4frame-strip-live.jpg"
+                  data-lightbox-caption="4-Frame Snapshot Strip — Start (5.14s), Backswing (6.02s), At the Line (7.17s) & Follow-Through (7.56s) with 1-Click PNG Export & Phone QR"
+                  class="group relative block w-full overflow-hidden focus:outline-none cursor-zoom-in"
+                >
+                  <img
+                    src="assets/studio-4frame-strip-live.jpg"
+                    alt="Speculum Form 4-Frame Snapshot Strip capturing Start, Backswing, At the Line, and Follow-Through with one-click Social save, Phone QR, and PNG download"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.015]"
+                  />
+                  <span class="pointer-events-none absolute right-2.5 bottom-2.5 rounded-full border border-white/20 bg-[#09111B]/85 px-2.5 py-1 font-mono text-[10px] text-slate-200">
+                    Click to zoom
+                  </span>
+                </button>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 text-center font-mono text-[10px]">
+                <div class="rounded-lg border border-slate-800 bg-slate-900/70 px-1.5 py-1.5">
+                  <div class="text-slate-400">Start</div>
+                  <div class="font-bold text-white">5.14s</div>
+                </div>
+                <div class="rounded-lg border border-slate-800 bg-slate-900/70 px-1.5 py-1.5">
+                  <div class="text-slate-400">Backswing</div>
+                  <div class="font-bold text-white">6.02s</div>
+                </div>
+                <div class="rounded-lg border border-slate-800 bg-slate-900/70 px-1.5 py-1.5">
+                  <div class="text-slate-400">At the Line</div>
+                  <div class="font-bold text-emerald-300">7.17s</div>
+                </div>
+                <div class="rounded-lg border border-slate-800 bg-slate-900/70 px-1.5 py-1.5">
+                  <div class="text-slate-400">Finish</div>
+                  <div class="font-bold text-sky-300">7.56s</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">1-Click Visual Take-Home</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Key-Frame Snapshot Strips + Student Phone QR</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Freeze the four moments that matter most—<strong>Start, Backswing, At the Line, and Follow-Through</strong>—complete with your skeleton overlays and telestrator drawings baked in, ready to save or scan.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> One-click Re-Detect Phases re-scans any shot right inside the strip</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Export crisp labeled PNGs or send directly to a student’s phone via QR</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Save frames straight into your Social Studio carousel queue</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tab 4: Bridge -->
           <div id="preview-panel-bridge" class="hidden p-5 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-6 grid grid-cols-2 gap-4">
               <div class="rounded-2xl border border-sky-400/35 bg-[#0A101A] p-4 text-center space-y-2">
@@ -538,20 +601,52 @@
             </p>
           </article>
 
-          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">02 // Offline AI Tracking</span>
-            <h3 class="font-display text-lg font-bold text-white">Local 2D Skeleton &amp; Trails</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Bundled MediaPipe Pose Landmarker runs 100% locally on your Mac or PC—zero cloud uploads, zero per-minute credits—drawing skeleton overlays, eye-level guides, degree numbers, and swing/head ribbons.
-            </p>
+          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">02 // Offline AI Tracking</span>
+              <h3 class="font-display text-lg font-bold text-white">Local 2D Skeleton &amp; Trails</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Bundled MediaPipe Pose Landmarker runs 100% locally on your Mac or PC—zero cloud uploads, zero per-minute credits—drawing skeleton overlays, eye-level guides, degree numbers, and swing/head ribbons.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-lightbox-src="assets/studio-dual-angle-live.jpg"
+              data-lightbox-caption="Dual-Angle Back & Side 2D Skeleton + Eye Line Guide"
+              class="block w-full overflow-hidden rounded-xl border border-emerald-400/25 bg-[#080C14] cursor-zoom-in group focus:outline-none"
+            >
+              <img
+                src="assets/studio-dual-angle-live.jpg"
+                alt="Dual-angle Back and Side View 2D skeleton and eye line overlay"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-36 object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
           </article>
 
-          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">03 // Instant Diagnostics</span>
-            <h3 class="font-display text-lg font-bold text-white">Auto-Analyze &amp; Coaching Reports</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Automatically stamps Start, Backswing, At the Line, and Follow-Through markers, measures spine tilt, knee bend &amp; head stability, and builds plain-English report cards bowlers actually remember.
-            </p>
+          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">03 // Instant Diagnostics</span>
+              <h3 class="font-display text-lg font-bold text-white">Auto-Analyze &amp; Coaching Reports</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Automatically stamps Start, Backswing, At the Line, and Follow-Through markers, measures spine tilt, knee bend &amp; head stability, and builds plain-English report cards bowlers actually remember.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-lightbox-src="assets/studio-auto-analyze-live.jpg"
+              data-lightbox-caption="Auto-Analyze Shot Coaching Breakdown + Biomechanical Metrics"
+              class="block w-full overflow-hidden rounded-xl border border-cyan-400/25 bg-[#080C14] cursor-zoom-in group focus:outline-none"
+            >
+              <img
+                src="assets/studio-auto-analyze-live.jpg"
+                alt="Auto-Analyze Shot metrics and plain-English coaching breakdown"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-36 object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
           </article>
 
           <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
@@ -562,12 +657,28 @@
             </p>
           </article>
 
-          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">05 // Coaching Growth</span>
-            <h3 class="font-display text-lg font-bold text-white">Social Studio + Student QR Packs</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              Render 4:5 carousels, 1:1 posts, and 9:16 Reels with optional automatic face blur, your custom coaching logo, and captions—or send a lesson pack QR code directly to your student’s phone.
-            </p>
+          <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">05 // Coaching Growth</span>
+              <h3 class="font-display text-lg font-bold text-white">4-Frame Strips, Social Studio &amp; QR Packs</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Capture Start-to-Finish 4-frame strips, render 4:5 carousels and 9:16 Reels with optional face blur and your academy logo, or send a lesson pack QR code directly to your student’s phone.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-lightbox-src="assets/studio-4frame-strip-live.jpg"
+              data-lightbox-caption="4-Frame Snapshot Strip — Start, Backswing, At the Line & Follow-Through Export"
+              class="block w-full overflow-hidden rounded-xl border border-sky-400/25 bg-[#080C14] cursor-zoom-in group focus:outline-none"
+            >
+              <img
+                src="assets/studio-4frame-strip-live.jpg"
+                alt="Speculum Form 4-Frame Snapshot Strip with Start, Backswing, At the Line, and Follow-Through"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-36 object-cover object-center transition duration-300 group-hover:scale-[1.03]"
+              />
+            </button>
           </article>
 
           <article class="cyber-panel cyber-panel-hover rounded-3xl p-6 space-y-3">
@@ -1108,6 +1219,7 @@
     const PREVIEW_TITLES = {
       skeleton: 'Speculum Form — Dual-Angle 2D Tracking',
       breakdown: 'Speculum Form — Auto-Analyze & Coaching Breakdown',
+      strip: 'Speculum Form — 4-Frame Snapshot Strip & Exports',
       bridge: 'Speculum Form — Wireless Phone & iPad QR Bridge',
       social: 'Speculum Form — Built-In Social Studio',
     };
