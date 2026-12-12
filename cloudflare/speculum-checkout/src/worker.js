@@ -18,7 +18,7 @@ const CATALOG = {
   speculum_pro: {
     sku: 'speculum_pro',
     name: 'Speculum Form Pro — Lifetime License',
-    amount: '44.99',
+    amount: '59.99',
     currency: 'USD',
   },
 };

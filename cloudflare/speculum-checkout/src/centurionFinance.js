@@ -26,7 +26,7 @@ export function buildCenturionFinancialRecords({
   buyerName = 'Speculum Form Coach',
   licenseEmail = '',
   payerEmail = '',
-  paidAmountStr = '44.99',
+  paidAmountStr = '59.99',
   productName = 'Speculum Form Pro — Lifetime License',
   captureData = null,
   nowIso = new Date().toISOString(),

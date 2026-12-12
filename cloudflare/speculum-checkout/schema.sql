@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS speculum_licenses (
   buyer_name TEXT NOT NULL DEFAULT '',
   buyer_email TEXT NOT NULL DEFAULT '',
   payer_email TEXT NOT NULL DEFAULT '',
-  amount_usd TEXT NOT NULL DEFAULT '44.99',
+  amount_usd TEXT NOT NULL DEFAULT '59.99',
   currency TEXT NOT NULL DEFAULT 'USD',
   capture_id TEXT NOT NULL DEFAULT '',
   license_key TEXT NOT NULL DEFAULT '',
