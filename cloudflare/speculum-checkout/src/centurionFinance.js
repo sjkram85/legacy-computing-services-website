@@ -32,11 +32,17 @@ export function buildCenturionFinancialRecords({
   nowIso = new Date().toISOString(),
   accountId = 'acct-paypal',
   accountName = 'PayPal Business',
+  provider = 'paypal',
+  paymentMethodOverride = '',
+  stripeSessionId = '',
+  stripePaymentIntentId = '',
 }) {
   const today = nowIso.slice(0, 10)
   const dateStamp = today.replace(/-/g, '')
   const suffix = buildOrderSuffix(orderId)
-  const paymentMethod = detectPaymentMethod(captureData)
+  const isStripe = provider === 'stripe'
+  const paymentMethod =
+    paymentMethodOverride || (isStripe ? 'Stripe' : detectPaymentMethod(captureData))
 
   const invoiceId = `sf-inv-${orderId}`
   const invoiceNumber = `SF-${dateStamp}-${suffix}`
@@ -48,11 +54,13 @@ export function buildCenturionFinancialRecords({
   const feeValue = firstCapture?.seller_receivable_breakdown?.paypal_fee?.value
   const netValue = firstCapture?.seller_receivable_breakdown?.net_amount?.value
 
-  let notes = `PayPal Order ${orderId}`
-  if (captureId) {
+  let notes = isStripe
+    ? `Stripe Session ${orderId}${stripePaymentIntentId ? ` | PaymentIntent ${stripePaymentIntentId}` : ''}`
+    : `PayPal Order ${orderId}`
+  if (!isStripe && captureId) {
     notes += ` | Capture ${captureId}`
   }
-  if (feeValue && netValue) {
+  if (!isStripe && feeValue && netValue) {
     notes += ` | PayPal fee: $${feeValue} | Net: $${netValue}`
   }
 
@@ -77,9 +85,11 @@ export function buildCenturionFinancialRecords({
       paymentMethod,
       paidOn: today,
       payToken: '',
-      paypalOrderId: orderId,
-      paypalCaptureId: captureId,
-      paypalPayerEmail: payerEmail,
+      paypalOrderId: isStripe ? '' : orderId,
+      paypalCaptureId: isStripe ? '' : captureId,
+      paypalPayerEmail: isStripe ? '' : payerEmail,
+      stripeSessionId: isStripe ? (stripeSessionId || orderId) : '',
+      stripePaymentIntentId: isStripe ? (stripePaymentIntentId || captureId) : '',
       reminderCount: 0,
       lastReminderAt: '',
       remindersPaused: 0,
@@ -107,12 +117,12 @@ export function buildCenturionFinancialRecords({
       amount: paidAmountStr,
       paymentMethod,
       status: 'Cleared',
-      reference: captureId || orderId,
+      reference: isStripe ? (stripePaymentIntentId || captureId || orderId) : (captureId || orderId),
       invoiceId,
       invoiceNumber,
       taxDeductible: '',
       receipts: '',
-      externalId: `speculum:paypal-${orderId}`,
+      externalId: isStripe ? `speculum:stripe-${orderId}` : `speculum:paypal-${orderId}`,
     },
   }
 }

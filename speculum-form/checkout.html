@@ -217,12 +217,23 @@
         </div>
 
         <div class="grid md:grid-cols-[minmax(0,420px)_1fr] gap-5 items-start">
-          <div class="bg-white rounded-2xl p-4 shadow-md">
-            <div id="sfPaypalButtons" class="min-h-[46px]"></div>
+          <div class="space-y-3">
+            <div id="sfStripeWrap" class="hidden space-y-2">
+              <button type="button" id="sfStripeBtn" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-cyber-cyan transition-all cursor-pointer">
+                Pay $59.99 with Card, Apple Pay, or Google Pay
+              </button>
+              <div class="text-[11px] font-mono text-slate-400 text-center">Powered by Stripe &middot; Instant Pro unlock key</div>
+            </div>
+            <div id="sfDivider" class="hidden text-[11px] font-mono uppercase tracking-wider text-slate-400 text-center">
+              Or pay with PayPal / Venmo
+            </div>
+            <div id="sfPaypalCard" class="hidden bg-white rounded-2xl p-4 shadow-md">
+              <div id="sfPaypalButtons" class="min-h-[46px]"></div>
+            </div>
           </div>
           <div class="rounded-2xl p-4 sm:p-5 bg-slate-950/70 border border-slate-700/80 space-y-2.5 text-xs text-slate-300 leading-relaxed">
             <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-300 font-bold">How Instant Unlock Works</div>
-            <p><strong class="text-white">1.</strong> Click PayPal, Venmo, or Debit/Credit Card to finish checkout.</p>
+            <p><strong class="text-white">1.</strong> Click Card / Apple Pay / Google Pay (Stripe), PayPal, or Venmo to finish checkout.</p>
             <p><strong class="text-white">2.</strong> Your Pro unlock key is created immediately right on this page.</p>
             <p><strong class="text-white">3.</strong> Click the big blue button (or let it open automatically) to unlock Speculum Form on your computer.</p>
           </div>
@@ -285,7 +296,7 @@
         </summary>
         <form id="sfLookupForm" class="px-5 pb-5 pt-3 border-t border-slate-800/80 space-y-3">
           <div class="grid sm:grid-cols-2 gap-3">
-            <input id="sfLookupOrderId" type="text" placeholder="PayPal Order ID" class="rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
+            <input id="sfLookupOrderId" type="text" placeholder="Order or Stripe Session ID" class="rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
             <input id="sfLookupEmail" type="email" placeholder="Purchase email address" class="rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
           </div>
           <div class="flex flex-wrap items-center gap-3">
@@ -440,94 +451,171 @@
       }
     } catch {}
 
-    // Initialize PayPal + Venmo + Card Smart Checkout when Worker secret is configured
-    (async function initSpeculumPayPalCheckout() {
+    // Initialize Stripe + PayPal + Venmo Smart Checkout when configured
+    (async function initSpeculumCheckout() {
       const loadingEl = document.getElementById('sfCheckoutLoading');
       const instantBox = document.getElementById('sfInstantBox');
+      const stripeWrap = document.getElementById('sfStripeWrap');
+      const stripeBtn = document.getElementById('sfStripeBtn');
+      const dividerEl = document.getElementById('sfDivider');
+      const paypalCard = document.getElementById('sfPaypalCard');
+
+      const params = new URLSearchParams(window.location.search);
+      const stripeFlag = params.get('stripe');
+      const stripeSessionId = params.get('session_id');
+      if (stripeFlag === 'success' && stripeSessionId) {
+        if (loadingEl) loadingEl.textContent = 'Confirming Stripe payment and generating your Pro unlock key…';
+        try {
+          const confirmRes = await fetch(`${SPECULUM_API_BASE}/api/public/speculum/stripe/confirm-session`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ session_id: stripeSessionId }),
+          });
+          const confirmJson = await confirmRes.json().catch(() => ({}));
+          window.history.replaceState({}, '', window.location.pathname);
+          if (confirmRes.ok && confirmJson.ok && confirmJson.license_key) {
+            if (loadingEl) loadingEl.classList.add('hidden');
+            renderUnlockedOrder(confirmJson, { autoLaunch: true });
+            return;
+          }
+          showCheckoutStatus(confirmJson.error || 'Could not verify Stripe payment yet.', true);
+        } catch {
+          showCheckoutStatus('Could not verify Stripe payment yet.', true);
+        }
+      } else if (stripeFlag === 'cancelled') {
+        window.history.replaceState({}, '', window.location.pathname);
+        showCheckoutStatus('Stripe checkout was cancelled — nothing was charged.', false);
+      }
+
       try {
         const res = await fetch(`${SPECULUM_API_BASE}/api/public/speculum/checkout-config`);
         const cfg = await res.json().catch(() => ({}));
         if (loadingEl) loadingEl.classList.add('hidden');
-        if (!res.ok || !cfg.enabled || !cfg.client_id) {
+        const stripeReady = Boolean(res.ok && cfg.stripe_enabled);
+        const paypalReady = Boolean(res.ok && cfg.enabled && cfg.client_id);
+        if (!stripeReady && !paypalReady) {
           return;
         }
-
-        await new Promise((resolve, reject) => {
-          if (window.paypal && typeof window.paypal.Buttons === 'function') return resolve();
-          const s = document.createElement('script');
-          s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.client_id)}&currency=USD&intent=capture&enable-funding=venmo,card`;
-          s.async = true;
-          s.onload = () => resolve();
-          s.onerror = () => reject(new Error('PayPal SDK unavailable'));
-          document.head.appendChild(s);
-        });
-
-        if (!window.paypal || typeof window.paypal.Buttons !== 'function') return;
 
         instantBox?.classList.remove('hidden');
         const fallbackDetails = document.getElementById('sfManualFallback');
         if (fallbackDetails) fallbackDetails.open = false;
 
-        window.paypal.Buttons({
-          style: { layout: 'vertical', shape: 'rect', label: 'pay', height: 46 },
-          async createOrder() {
+        if (stripeReady && stripeWrap && stripeBtn) {
+          stripeWrap.classList.remove('hidden');
+          stripeBtn.addEventListener('click', async () => {
             showCheckoutStatus('', false);
             const name = (document.getElementById('sfBuyerName')?.value || '').trim();
             const email = (document.getElementById('sfBuyerEmail')?.value || '').trim();
             if (name.length < 2) {
               showCheckoutStatus('Please enter your name above before clicking Pay.', true);
               document.getElementById('sfBuyerName')?.focus();
-              throw new Error('Name required');
+              return;
             }
             if (!email.includes('@') || !email.includes('.')) {
               showCheckoutStatus('Please enter a valid email address above before clicking Pay.', true);
               document.getElementById('sfBuyerEmail')?.focus();
-              throw new Error('Email required');
+              return;
             }
+            const origText = stripeBtn.textContent;
+            stripeBtn.disabled = true;
+            stripeBtn.textContent = 'Redirecting to Stripe Checkout…';
+            try {
+              const sr = await fetch(`${SPECULUM_API_BASE}/api/public/speculum/stripe/create-session`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, sku: 'speculum_pro' }),
+              });
+              const sj = await sr.json().catch(() => ({}));
+              if (!sr.ok || !sj.url) {
+                throw new Error(sj.error || 'Could not start Stripe checkout.');
+              }
+              window.location.href = sj.url;
+            } catch (err) {
+              stripeBtn.disabled = false;
+              stripeBtn.textContent = origText;
+              showCheckoutStatus((err && err.message) || 'Could not start Stripe checkout.', true);
+            }
+          });
+        }
 
-            const cr = await fetch(`${SPECULUM_API_BASE}/api/public/speculum/paypal/create-order`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ name, email, sku: 'speculum_pro' }),
-            });
-            const cj = await cr.json().catch(() => ({}));
-            if (!cr.ok || !cj.id) {
-              const msg = cj.error || 'Could not start PayPal checkout.';
-              showCheckoutStatus(msg, true);
-              throw new Error(msg);
-            }
-            return cj.id;
-          },
-          async onApprove(data, actions) {
-            showCheckoutStatus('Confirming payment and creating your Pro unlock key…', false);
-            const name = (document.getElementById('sfBuyerName')?.value || '').trim();
-            const email = (document.getElementById('sfBuyerEmail')?.value || '').trim();
-            const capRes = await fetch(`${SPECULUM_API_BASE}/api/public/speculum/paypal/capture-order`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ order_id: data.orderID, name, email }),
-            });
-            const cj = await capRes.json().catch(() => ({}));
-            if (capRes.status === 422 && cj.issue === 'INSTRUMENT_DECLINED') {
-              showCheckoutStatus(cj.error || 'Payment method was declined — please try another card.', true);
-              return actions.restart();
-            }
-            if (!capRes.ok || !cj.ok || !cj.license_key) {
-              const msg = cj.error || 'Payment could not be confirmed.';
-              showCheckoutStatus(msg, true);
-              throw new Error(msg);
-            }
-            showCheckoutStatus('', false);
-            renderUnlockedOrder(cj, { autoLaunch: true });
-          },
-          onCancel() {
-            showCheckoutStatus('Checkout canceled — nothing was charged.', false);
-          },
-          onError(err) {
-            if (err && (err.message === 'Name required' || err.message === 'Email required')) return;
-            showCheckoutStatus((err && err.message) || 'Checkout could not be completed. You can also pay via PayPal or Venmo below.', true);
-          },
-        }).render('#sfPaypalButtons');
+        if (paypalReady) {
+          if (stripeReady && dividerEl) dividerEl.classList.remove('hidden');
+          if (paypalCard) paypalCard.classList.remove('hidden');
+
+          await new Promise((resolve, reject) => {
+            if (window.paypal && typeof window.paypal.Buttons === 'function') return resolve();
+            const s = document.createElement('script');
+            s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.client_id)}&currency=USD&intent=capture&enable-funding=venmo,card`;
+            s.async = true;
+            s.onload = () => resolve();
+            s.onerror = () => reject(new Error('PayPal SDK unavailable'));
+            document.head.appendChild(s);
+          });
+
+          if (!window.paypal || typeof window.paypal.Buttons !== 'function') return;
+
+          window.paypal.Buttons({
+            style: { layout: 'vertical', shape: 'rect', label: 'pay', height: 46 },
+            async createOrder() {
+              showCheckoutStatus('', false);
+              const name = (document.getElementById('sfBuyerName')?.value || '').trim();
+              const email = (document.getElementById('sfBuyerEmail')?.value || '').trim();
+              if (name.length < 2) {
+                showCheckoutStatus('Please enter your name above before clicking Pay.', true);
+                document.getElementById('sfBuyerName')?.focus();
+                throw new Error('Name required');
+              }
+              if (!email.includes('@') || !email.includes('.')) {
+                showCheckoutStatus('Please enter a valid email address above before clicking Pay.', true);
+                document.getElementById('sfBuyerEmail')?.focus();
+                throw new Error('Email required');
+              }
+
+              const cr = await fetch(`${SPECULUM_API_BASE}/api/public/speculum/paypal/create-order`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, sku: 'speculum_pro' }),
+              });
+              const cj = await cr.json().catch(() => ({}));
+              if (!cr.ok || !cj.id) {
+                const msg = cj.error || 'Could not start PayPal checkout.';
+                showCheckoutStatus(msg, true);
+                throw new Error(msg);
+              }
+              return cj.id;
+            },
+            async onApprove(data, actions) {
+              showCheckoutStatus('Confirming payment and creating your Pro unlock key…', false);
+              const name = (document.getElementById('sfBuyerName')?.value || '').trim();
+              const email = (document.getElementById('sfBuyerEmail')?.value || '').trim();
+              const capRes = await fetch(`${SPECULUM_API_BASE}/api/public/speculum/paypal/capture-order`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ order_id: data.orderID, name, email }),
+              });
+              const cj = await capRes.json().catch(() => ({}));
+              if (capRes.status === 422 && cj.issue === 'INSTRUMENT_DECLINED') {
+                showCheckoutStatus(cj.error || 'Payment method was declined — please try another card.', true);
+                return actions.restart();
+              }
+              if (!capRes.ok || !cj.ok || !cj.license_key) {
+                const msg = cj.error || 'Payment could not be confirmed.';
+                showCheckoutStatus(msg, true);
+                throw new Error(msg);
+              }
+              showCheckoutStatus('', false);
+              renderUnlockedOrder(cj, { autoLaunch: true });
+            },
+            onCancel() {
+              showCheckoutStatus('Checkout canceled — nothing was charged.', false);
+            },
+            onError(err) {
+              if (err && (err.message === 'Name required' || err.message === 'Email required')) return;
+              showCheckoutStatus((err && err.message) || 'Checkout could not be completed. You can also pay via PayPal or Venmo below.', true);
+            },
+          }).render('#sfPaypalButtons');
+        }
       } catch {
         if (loadingEl) loadingEl.classList.add('hidden');
       }
