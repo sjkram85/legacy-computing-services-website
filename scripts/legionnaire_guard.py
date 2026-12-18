@@ -37,12 +37,15 @@ _HTML_PAGES = (
     "prism/index.html",
     "prism/billing.html",
     "prism/terms.html",
+    "sera/index.html",
 )
 
 _FRONTEND_JS = (
     "js/app.js",
     "js/site-data.js",
     "assets/inquiry-handoff.js",
+    "sera/data/site-data.js",
+    "sera/script.js",
 )
 
 _ALL_JS = _FRONTEND_JS + (
