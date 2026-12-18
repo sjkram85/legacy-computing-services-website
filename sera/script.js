@@ -60,7 +60,7 @@
     }
     if (footerBadge) {
       footerBadge.hidden = !SITE_CONFIG.stagingMode;
-      footerBadge.textContent = `In Active Development · Core Build v${SITE_CONFIG.buildVersion}`;
+      footerBadge.textContent = "In Active Development · Preview";
     }
     if (footerCopy) {
       footerCopy.textContent = `© ${SITE_CONFIG.copyrightYear} ${SITE_CONFIG.companyName}. All rights reserved.`;
@@ -76,7 +76,7 @@
       footerLocation.textContent = SITE_CONFIG.companyLocation;
     }
     if (footerVersion) {
-      footerVersion.textContent = `Core Vault v${SITE_CONFIG.buildVersion}`;
+      footerVersion.textContent = `Preview Build v${SITE_CONFIG.buildVersion}`;
     }
     if (footerEtymology) {
       footerEtymology.textContent = SITE_CONFIG.etymology;
@@ -243,7 +243,7 @@
     function renderTotpDrawer(account) {
       const drawer = el("div", "totp-drawer");
       const left = el("div");
-      left.appendChild(el("div", "totp-meta", "6-Digit Login Code · RFC 6238 sample"));
+      left.appendChild(el("div", "totp-meta", "6-Digit Login Code · Live sample"));
       const code = el("div", "totp-code", computeMockTotp(account.totpBaseSeed));
       code.dataset.totpSeed = String(account.totpBaseSeed);
       left.appendChild(code);
@@ -484,7 +484,7 @@
         primary.appendChild(el("span", "space-badge space-badge-family", AUTOFILL_DEMO.spaceName));
         primary.addEventListener("click", () => {
           filledEmail = true;
-          triggerClipboardToast("Email filled (username_only)", AUTOFILL_DEMO.email);
+          triggerClipboardToast("Email filled", AUTOFILL_DEMO.email);
           render();
         });
         dd.appendChild(primary);
@@ -516,7 +516,7 @@
           el(
             "p",
             "ipc-note",
-            "Least-privilege IPC: Step 1 requests fields: \"username_only\". The password stays AES-256-GCM encrypted in worker RAM and is not decrypted or transmitted."
+            "Step 1 fills your email address only. Your password stays locked until the next screen appears."
           )
         );
       } else {
@@ -543,12 +543,12 @@
         match.id = "autofill-fill-password";
         const mLeft = el("div");
         mLeft.appendChild(el("div", "vault-row-title", AUTOFILL_DEMO.accountTitle));
-        mLeft.appendChild(el("div", "vault-row-sub", "Matches typed email · 3-min RAM hint"));
+        mLeft.appendChild(el("div", "vault-row-sub", "Matches typed email"));
         match.appendChild(mLeft);
         match.appendChild(el("span", "mini-btn mini-btn-primary", filledPassword ? "Filled" : "Fill Password"));
         match.addEventListener("click", () => {
           filledPassword = true;
-          triggerClipboardToast("Password filled (password_only)", "");
+          triggerClipboardToast("Password filled", "");
           render();
         });
         dd.appendChild(match);
@@ -558,7 +558,7 @@
           el(
             "p",
             "ipc-note",
-            "Origin check passed: sender.url matches https://accounts.google.com and sender is not a cross-origin iframe. Unencrypted http:// pages are blocked outright."
+            "Verified HTTPS website match. SERA blocks autofill on unencrypted HTTP pages and hidden cross-site frames."
           )
         );
       }
@@ -678,7 +678,7 @@
       const title = (titleInput && titleInput.value.trim()) || "Shared secret";
       const ttl = (ttlSelect && ttlSelect.value) || "24 hours";
       if (statusNote) {
-        statusNote.textContent = `Sample drop "${title}" · expires in ${ttl} or after 1 view. Opening /drop scrubs #k= from window.history immediately and bypasses Service Worker caches.`;
+        statusNote.textContent = `Sample link for "${title}" · expires in ${ttl} or after 1 view. Once opened, the unlock code is scrubbed from browser history immediately.`;
       }
     }
 
@@ -699,7 +699,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Security Architecture Interactive Explorer (Plain English vs Tech Spec)
+     Security Architecture Interactive Explorer (Plain English vs Technical Details)
      ------------------------------------------------------------------------ */
   function initSecurityExplorer() {
     const grid = document.getElementById("security-stage-grid");
@@ -712,8 +712,9 @@
     let mode = "plain";
 
     function render() {
-      plainBtn.setAttribute("aria-pressed", String(mode === "plain"));
-      techBtn.setAttribute("aria-pressed", String(mode === "tech"));
+      const isTech = mode === "tech";
+      plainBtn.setAttribute("aria-pressed", String(!isTech));
+      techBtn.setAttribute("aria-pressed", String(isTech));
 
       grid.textContent = "";
       SECURITY_STAGES.forEach((stage, index) => {
@@ -721,8 +722,10 @@
         card.type = "button";
         card.id = `security-card-${stage.id}`;
         card.setAttribute("aria-pressed", String(index === activeIndex));
-        card.appendChild(el("div", "sec-stage-num", `STAGE ${stage.numeral}`));
-        card.appendChild(el("div", "sec-stage-label", stage.shortTitle));
+        card.appendChild(el("div", "sec-stage-num", `STEP ${stage.numeral}`));
+        card.appendChild(
+          el("div", "sec-stage-label", isTech ? stage.techShortTitle : stage.plainShortTitle)
+        );
         card.addEventListener("click", () => {
           activeIndex = index;
           render();
@@ -731,25 +734,28 @@
       });
 
       const current = SECURITY_STAGES[activeIndex];
+      const guaranteeText = isTech ? current.techGuarantee : current.plainGuarantee;
+      const metrics = isTech ? current.techMetrics : current.plainMetrics;
+
       detail.textContent = "";
       detail.appendChild(
         el(
           "p",
           "sec-detail-eyebrow",
-          `Stage ${current.numeral} · ${current.guarantee}`
+          `Step ${current.numeral} · ${guaranteeText}`
         )
       );
       detail.appendChild(el("h3", "sec-detail-title", current.title));
       detail.appendChild(
         el(
           "p",
-          mode === "tech" ? "sec-detail-body is-tech" : "sec-detail-body",
-          mode === "tech" ? current.technicalSpec : current.plainEnglish
+          isTech ? "sec-detail-body is-tech" : "sec-detail-body",
+          isTech ? current.technicalSpec : current.plainEnglish
         )
       );
 
       const metricsRow = el("div", "sec-metrics");
-      current.metrics.forEach((m) => {
+      metrics.forEach((m) => {
         const cell = el("div");
         cell.appendChild(el("p", "sec-metric-label", m.label));
         cell.appendChild(el("p", "sec-metric-val", m.value));

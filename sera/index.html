@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SERA — Zero-Knowledge Password Manager | Legacy Computing Services LLC</title>
+  <title>SERA — Private Family Password Manager | Legacy Computing Services LLC</title>
   <meta
     name="description"
-    content="SERA is a zero-knowledge, multi-tenant password manager by Legacy Computing Services LLC — built with Spaces, Backup Cards, closed Shadow DOM autofill, QR phone sign-in, and Sera Legacy protection."
+    content="SERA is a private password manager by Legacy Computing Services LLC — built with simple Spaces, printable Backup Cards, safe browser autofill, phone QR sign-in, and Sera Legacy for your family."
   />
   <link rel="canonical" href="https://legacycomputingservices.com/sera/" />
-  <meta property="og:title" content="SERA — Zero-Knowledge Password Manager | Legacy Computing Services LLC" />
+  <meta property="og:title" content="SERA — Private Family Password Manager | Legacy Computing Services LLC" />
   <meta
     property="og:description"
-    content="One private vault for your passwords, your family, and your legacy. Zero-knowledge password manager in active development by Legacy Computing Services LLC."
+    content="One private vault for your passwords, your family, and your legacy. Built by Legacy Computing Services LLC."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://legacycomputingservices.com/sera/" />
   <meta property="og:image" content="https://legacycomputingservices.com/sera/assets/icon-512.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="SERA — Zero-Knowledge Password Manager | Legacy Computing Services LLC" />
+  <meta name="twitter:title" content="SERA — Private Family Password Manager | Legacy Computing Services LLC" />
   <meta
     name="twitter:description"
-    content="One private vault for your passwords, your family, and your legacy. Zero-knowledge password manager in active development by Legacy Computing Services LLC."
+    content="One private vault for your passwords, your family, and your legacy. Built by Legacy Computing Services LLC."
   />
   <meta name="twitter:image" content="https://legacycomputingservices.com/sera/assets/icon-512.png" />
   <meta name="theme-color" content="#0B132B" />
@@ -117,30 +117,30 @@
             One private vault for your passwords, your family, and your legacy.
           </h1>
           <p class="hero-lead">
-            SERA is a zero-knowledge password manager built around plain-English Spaces, offline
-            Backup Cards, closed Shadow DOM autofill, and dignified family estate access — designed
-            to stay effortless on ordinary days and unbreakable when it matters most.
+            SERA is a private password manager built around simple Spaces, printable Backup Cards,
+            safe browser autofill, and thoughtful family access — designed to stay effortless on
+            ordinary days and dependable when it matters most.
           </p>
           <p class="hero-note" id="hero-staging-note">
-            Currently in active development (core build v1.0.1) — early product preview by Legacy Computing Services LLC.
+            Currently in active development — early preview by Legacy Computing Services LLC.
           </p>
           <div class="hero-ctas">
             <a href="#features" class="btn btn-primary" id="hero-cta-features">Explore Features</a>
-            <a href="#security" class="btn btn-secondary" id="hero-cta-security">Security Architecture</a>
+            <a href="#security" class="btn btn-secondary" id="hero-cta-security">How It Protects You</a>
           </div>
 
           <div class="trust-strip" aria-label="Core security foundations">
             <div>
-              <p class="trust-item-label">2SKD Encryption</p>
-              <p class="trust-item-text">Argon2id + HKDF-SHA256 + AES-256-GCM derived locally.</p>
+              <p class="trust-item-label">Two-Key Protection</p>
+              <p class="trust-item-text">Protected by your password and your personal Backup Card — neither is ever sent to us.</p>
             </div>
             <div>
-              <p class="trust-item-label">Volatile RAM Only</p>
-              <p class="trust-item-text">Keys never hit persistent storage; clipboard clears in 30s.</p>
+              <p class="trust-item-label">Nothing Left Behind</p>
+              <p class="trust-item-text">Passwords stay locked until you open them, and copied passwords clear in 30 seconds.</p>
             </div>
             <div>
-              <p class="trust-item-label">Yours to Run</p>
-              <p class="trust-item-text">Offline IndexedDB out of the box, or self-host via Docker.</p>
+              <p class="trust-item-label">Works Offline Too</p>
+              <p class="trust-item-text">Use it privately right on your device, or sync across devices when you're ready.</p>
             </div>
           </div>
         </div>
@@ -179,7 +179,7 @@
               aria-controls="panel-autofill"
               tabindex="-1"
             >
-              Inline Autofill
+              Browser Autofill
             </button>
             <button
               type="button"
@@ -219,16 +219,16 @@
               <div class="account-list" id="spaces-demo-list"></div>
             </div>
 
-            <!-- Tab 2: MV3 Extension 2-Step Autofill -->
+            <!-- Tab 2: Browser Extension 2-Step Autofill -->
             <div id="panel-autofill" class="stage-panel" role="tabpanel" aria-labelledby="tab-autofill" hidden>
               <div class="stage-hint">
-                <span>MV3 Extension · closed Shadow DOM isolation</span>
-                <span class="shadow-badge">mode: "closed"</span>
+                <span>Browser Extension · Protected fill menu</span>
+                <span class="shadow-badge">Private Overlay</span>
               </div>
               <div class="browser-frame">
                 <div class="browser-url-bar">
                   <span id="autofill-origin-label">https://accounts.google.com</span>
-                  <span class="browser-origin-pill">Exact HTTPS Match</span>
+                  <span class="browser-origin-pill">Verified Website</span>
                 </div>
                 <div class="browser-content">
                   <div class="step-toggle" role="group" aria-label="Two-step sign-in preview">
@@ -248,7 +248,7 @@
             <div id="panel-legacy" class="stage-panel" role="tabpanel" aria-labelledby="tab-legacy" hidden>
               <div class="stage-hint">
                 <span>Guided Legacy Mode · In Case I'm Gone</span>
-                <span class="shadow-badge">PrivateVaultKey Wall</span>
+                <span class="shadow-badge">Private Items Stay Locked</span>
               </div>
               <div id="legacy-stage-content"></div>
             </div>
@@ -256,8 +256,8 @@
             <!-- Tab 4: Sera Drops -->
             <div id="panel-drops" class="stage-panel" role="tabpanel" aria-labelledby="tab-drops" hidden>
               <div class="stage-hint">
-                <span>Self-destructing encrypted link</span>
-                <span class="shadow-badge">Max 7-day TTL</span>
+                <span>Self-destructing private link</span>
+                <span class="shadow-badge">Up to 7 days</span>
               </div>
               <div class="drop-controls">
                 <div>
@@ -281,7 +281,7 @@
               </div>
               <div class="hero-ctas" style="margin-bottom: 12px;">
                 <button type="button" class="btn btn-primary btn-sm" id="drop-generate-btn">
-                  Generate New Drop Key
+                  Create New Sample Link
                 </button>
                 <button type="button" class="btn btn-secondary btn-sm" id="drop-copy-btn">
                   Copy Sample Link
@@ -289,12 +289,12 @@
               </div>
               <div class="drop-link-box">
                 <div class="drop-legend">
-                  <span>Server receives ciphertext ID only</span>
-                  <span style="color: var(--accent-cyan-bright);">#k= stays in browser fragment</span>
+                  <span>Message stays scrambled on our servers</span>
+                  <span style="color: var(--accent-cyan-bright);">Unlock code stays inside the link only</span>
                 </div>
                 <p class="drop-url" id="drop-url-preview"></p>
                 <p class="ipc-note" id="drop-status-note">
-                  Opening /drop scrubs the #k= key fragment from window.history immediately and bypasses Service Worker caches.
+                  Once opened, the link clears the unlock code from your browser history and deletes itself after the view limit.
                 </p>
               </div>
             </div>
@@ -317,11 +317,11 @@
     <section class="section-band band-alt" id="features" aria-labelledby="features-heading">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Built Into Core v1.0.1</p>
+          <p class="eyebrow">What SERA Does</p>
           <h2 class="section-heading" id="features-heading">Simple every day. Serious underneath.</h2>
           <p class="section-lead">
-            Instead of burying households under enterprise jargon, SERA wraps modern zero-knowledge
-            cryptography inside a spacious, plain-English workflow ready for daily life.
+            Instead of burying households under confusing security jargon, SERA puts strong privacy
+            behind a clean, plain-English design built for everyday life.
           </p>
         </div>
 
@@ -330,57 +330,56 @@
             <span class="feature-numeral">I</span>
             <h3 class="feature-title">Spaces &amp; Family Sharing</h3>
             <p class="feature-copy">
-              Organize logins cleanly across <strong>All</strong>, <strong>My Space</strong>,
-              <strong>Family Space</strong>, or custom workspaces — with repeated services folded
-              into tidy A–Z collapsible stacks so every household account stays easy to find.
+              Keep logins neatly organized across <strong>All</strong>, <strong>My Space</strong>,
+              <strong>Family Space</strong>, or custom spaces — with multiple accounts for the same
+              site grouped together alphabetically so everyone finds what they need fast.
             </p>
             <ul class="feature-points">
-              <li>Dedicated 256-bit OrgKey generated per Space</li>
-              <li>Member keys wrapped individually with RSA-OAEP-256</li>
-              <li>One-toggle "Share with Family Space" inside the editor</li>
+              <li>Every shared Space gets its own private lock</li>
+              <li>Only the family members you invite can open shared logins</li>
+              <li>Move an account into Family Space with a single switch</li>
             </ul>
           </article>
 
           <article class="feature-entry surface reveal">
             <span class="feature-numeral">II</span>
-            <h3 class="feature-title">4-Step Setup &amp; Offline Backup Cards</h3>
+            <h3 class="feature-title">Simple 4-Step Setup &amp; Backup Cards</h3>
             <p class="feature-copy">
-              A single-question-per-screen onboarding wizard guides newcomers from creating one
-              memorable passphrase to printing an offline Backup Card and bringing existing
-              passwords over without friction.
+              A step-by-step setup walks you through creating one memorable password, printing a
+              paper Backup Card for safekeeping, and bringing your existing logins over in minutes.
             </p>
             <ul class="feature-points">
-              <li>Step-by-step CSV import from Chrome, Apple Passwords &amp; 1Password</li>
-              <li>Printable SR-XXXXX-... Backup Card (never stored in cloud caches)</li>
-              <li>Replayable onboarding walkthrough anytime from Settings</li>
+              <li>Guided import from Chrome, Apple Passwords &amp; 1Password</li>
+              <li>Printable Backup Card to keep in a home safe or folder</li>
+              <li>Replay the setup guide anytime from Settings</li>
             </ul>
           </article>
 
           <article class="feature-entry surface reveal">
             <span class="feature-numeral">III</span>
-            <h3 class="feature-title">Phone QR Sign-In (X25519)</h3>
+            <h3 class="feature-title">Sign In With Your Phone</h3>
             <p class="feature-copy">
-              Unlock a new computer using your phone with Face ID or Touch ID — no typing your
-              long passphrase or hunting for your Backup Card in public.
+              Unlock SERA on a new computer by scanning a QR code with your phone using Face ID or
+              Touch ID — no typing a long password or pulling out your Backup Card in public.
             </p>
             <ul class="feature-points">
-              <li>Fresh non-extractable ephemeral X25519 key pair per session</li>
-              <li>4-digit anti-phishing Match Code (XX-YY) bound in AES-GCM AAD</li>
-              <li>Strict 90-second TTL with single-use encrypted payload wipe</li>
+              <li>Fresh one-time handshake created for every sign-in</li>
+              <li>4-digit Match Code on both screens stops fake QR tricks</li>
+              <li>Automatically expires in 90 seconds and clears after one use</li>
             </ul>
           </article>
 
           <article class="feature-entry surface reveal">
             <span class="feature-numeral">IV</span>
-            <h3 class="feature-title">Built-In Everyday Guards</h3>
+            <h3 class="feature-title">Everyday Security Built In</h3>
             <p class="feature-copy">
-              Keep every login resilient from one unified workspace — without paying extra for
-              authenticator apps, password health checks, or emergency recovery tooling.
+              Everything you need to keep accounts safe lives in one place — without paying extra
+              for separate authenticator apps, password checkups, or recovery tools.
             </p>
             <ul class="feature-points">
-              <li>Live RFC 6238 6-Digit Login Codes &amp; QR code scanner</li>
-              <li>Client-side Safety Check audit &amp; border-ready Travel Mode (RLS-enforced)</li>
-              <li>Zero-knowledge reset via 256-bit Recovery Key or Family Transfer Code</li>
+              <li>Built-in 6-digit login codes with a camera QR scanner</li>
+              <li>Private Safety Checkup &amp; Travel Mode to hide sensitive folders on the road</li>
+              <li>Safe password recovery using a paper Recovery Key or a trusted family member</li>
             </ul>
           </article>
         </div>
@@ -403,15 +402,15 @@
           <div class="legacy-facts">
             <div>
               <p class="legacy-fact-value">7 / 14 / 30</p>
-              <p class="legacy-fact-label">Day wait window enforced in SQL</p>
+              <p class="legacy-fact-label">Day waiting period you control</p>
             </div>
             <div>
-              <p class="legacy-fact-value">PrivateVaultKey</p>
-              <p class="legacy-fact-label">Separate key for private records</p>
+              <p class="legacy-fact-value">Separate Lock</p>
+              <p class="legacy-fact-label">Private items stay sealed forever</p>
             </div>
             <div>
               <p class="legacy-fact-value">15 min</p>
-              <p class="legacy-fact-label">One-time Family Reset Transfer TTL</p>
+              <p class="legacy-fact-label">One-time family recovery code window</p>
             </div>
           </div>
         </div>
@@ -420,49 +419,50 @@
           <article class="directive-row surface">
             <div class="directive-head">
               <span class="directive-name">Pass on to Family</span>
-              <span class="directive-key">VaultKey · Eligible</span>
+              <span class="directive-key">Shared When Needed</span>
             </div>
             <p class="directive-desc">
-              Surface joint banking, home utilities, insurance policies, and your dedicated Family
-              Instructions note inside the guided Legacy dashboard after the wait period clears.
+              Surface joint banking, home utilities, insurance policies, and your personal Family
+              Instructions note in a guided view once the waiting period clears.
             </p>
           </article>
 
           <article class="directive-row surface">
             <div class="directive-head">
               <span class="directive-name">Close or Cancel</span>
-              <span class="directive-key">Checklist · Tracked</span>
+              <span class="directive-key">Guided Checklist</span>
             </div>
             <p class="directive-desc">
-              Group recurring subscriptions and unused accounts into an actionable checklist so
-              loved ones know exactly what can be safely canceled right away.
+              Group recurring subscriptions and unused accounts into a simple checklist so loved
+              ones know what can be canceled right away.
             </p>
           </article>
 
           <article class="directive-row surface">
             <div class="directive-head">
               <span class="directive-name">Keep Private</span>
-              <span class="directive-key">PrivateVaultKey · Excluded</span>
+              <span class="directive-key">Always Sealed</span>
             </div>
             <p class="directive-desc">
-              Encrypted under a dedicated personal key that is never wrapped for Legacy Contacts or
-              included in Family Reset Transfers — excluded both cryptographically and in SQL.
+              Locked with a separate personal key that is never shared with Legacy Contacts — even
+              after emergency access is approved.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Zero-Knowledge Security Architecture (#security) -->
+    <!-- Security Section (#security) -->
     <section class="section-band band-deep" id="security" aria-labelledby="security-heading">
       <div class="container">
         <div class="security-top reveal">
           <div>
-            <p class="eyebrow">Zero-Knowledge Architecture</p>
-            <h2 class="section-heading" id="security-heading">How SERA locks your data.</h2>
+            <p class="eyebrow">Built for Real Privacy</p>
+            <h2 class="section-heading" id="security-heading">How SERA keeps your passwords private.</h2>
             <p class="section-lead">
-              Toggle between a plain-English explanation and the exact cryptographic specification
-              implemented inside the core vault.
+              Everything is locked on your device before it ever leaves — not even we can see your
+              passwords. Read the plain-English overview below, or switch to Technical Details if
+              you want the exact specs.
             </p>
           </div>
 
@@ -471,7 +471,7 @@
               Plain English
             </button>
             <button type="button" class="mode-btn" id="security-mode-tech" aria-pressed="false">
-              Technical Spec
+              Technical Details
             </button>
           </div>
         </div>
@@ -493,7 +493,7 @@
             </div>
 
             <div class="specimen-field">
-              <div class="specimen-label">Backup Card · Offline Secret Key (128-bit)</div>
+              <div class="specimen-label">Backup Card · Personal Secret Key</div>
               <div class="specimen-key">SR-K9M2P-7XQ4R-B8N5T-2W6VJ-H3F9C8</div>
             </div>
 
@@ -508,9 +508,9 @@
             </div>
 
             <p class="specimen-foot">
-              Because neither your password nor this key is ever sent to the server, an attacker who
-              obtains a database backup sees only authenticated AES-256-GCM ciphertext. Keep real
-              cards printed offline in a safe or trusted binder.
+              Because neither your password nor this card is ever sent to us, even a server breach
+              would expose nothing readable. Keep real cards printed offline in a safe or trusted
+              binder.
             </p>
           </aside>
         </div>
@@ -521,12 +521,11 @@
     <section class="section-band band-alt" id="platforms" aria-labelledby="platforms-heading">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Platforms &amp; Deployment</p>
-          <h2 class="section-heading" id="platforms-heading">Built to run everywhere you trust.</h2>
+          <p class="eyebrow">Where It Runs</p>
+          <h2 class="section-heading" id="platforms-heading">Designed for the devices you use every day.</h2>
           <p class="section-lead">
-            Every target shares the same byte-for-byte wire format and zero-knowledge key
-            derivation — from local-first browser storage to self-hosted PostgreSQL and future
-            native Apple clients.
+            Your vault works smoothly across your browser, computer, and future mobile apps — with
+            the option to stay completely offline or host it yourself.
           </p>
         </div>
 
@@ -534,15 +533,15 @@
       </div>
     </section>
 
-    <!-- Development Roadmap & Staging Updates (#roadmap) -->
+    <!-- Development Roadmap & Early Access (#roadmap) -->
     <section class="section-band band-navy" id="roadmap" aria-labelledby="roadmap-heading">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Development Status</p>
           <h2 class="section-heading" id="roadmap-heading">From working core vault to public launch.</h2>
           <p class="section-lead">
-            Core vault build v1.0.1 is complete and hardened internally. We are sharing this public
-            preview while preparing signed desktop installers and general onboarding.
+            The core app is built and being tested internally. We are sharing this preview while
+            finishing signed desktop installers and early-access onboarding.
           </p>
         </div>
 
@@ -595,8 +594,8 @@
                 <label class="form-label" for="interest-use">Primary Interest</label>
                 <select class="form-select" id="interest-use" name="interest">
                   <option value="Personal &amp; Family">Personal &amp; Family Vault</option>
-                  <option value="Self-Hosting">Self-Hosted Docker / PostgreSQL</option>
-                  <option value="Team / SMB">Team / Small Business Workspaces</option>
+                  <option value="Self-Hosting">Self-Hosting on My Own Server</option>
+                  <option value="Team / SMB">Team / Small Business</option>
                 </select>
               </div>
 
@@ -663,9 +662,9 @@
             </span>
           </a>
           <p class="footer-desc">
-            Zero-knowledge, multi-tenant password manager designed by
+            Private password manager for individuals and families, designed by
             <span id="footer-company-inline">Legacy Computing Services LLC</span> in Bel Air,
-            Maryland — protecting personal logins, families, and digital legacies.
+            Maryland — protecting everyday logins, shared family accounts, and digital legacies.
           </p>
         </div>
 
@@ -702,7 +701,7 @@
               <a href="mailto:scott@legacycomputingservices.com">scott@legacycomputingservices.com</a>
             </li>
             <li id="footer-location">Bel Air, Maryland</li>
-            <li id="footer-version" class="mono">Core Vault v1.0.1</li>
+            <li id="footer-version" class="mono">Preview Build v1.0.1</li>
           </ul>
         </div>
       </div>
@@ -710,7 +709,7 @@
       <div class="footer-bottom">
         <span id="footer-copyright">© 2026 Legacy Computing Services LLC. All rights reserved.</span>
         <span class="footer-staging-badge" id="footer-staging-badge">
-          In Active Development · Core Build v1.0.1
+          In Active Development · Preview
         </span>
       </div>
     </div>
