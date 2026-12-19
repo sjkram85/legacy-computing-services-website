@@ -13,7 +13,7 @@
     DEMO_ACCOUNTS,
     AUTOFILL_DEMO,
     LEGACY_DEMO,
-    SECURITY_STAGES,
+    PRIVACY_PROMISES,
     PLATFORMS,
     ROADMAP_PHASES,
     FAQS,
@@ -699,81 +699,19 @@
   }
 
   /* ------------------------------------------------------------------------
-     Security Architecture Interactive Explorer (Plain English vs Technical Details)
+     Privacy Overview List (Plain-English Promises)
      ------------------------------------------------------------------------ */
-  function initSecurityExplorer() {
-    const grid = document.getElementById("security-stage-grid");
-    const detail = document.getElementById("security-detail");
-    const plainBtn = document.getElementById("security-mode-plain");
-    const techBtn = document.getElementById("security-mode-tech");
-    if (!grid || !detail || !plainBtn || !techBtn) return;
+  function initPrivacyPromises() {
+    const list = document.getElementById("privacy-promises-list");
+    if (!list || !Array.isArray(PRIVACY_PROMISES)) return;
 
-    let activeIndex = 0;
-    let mode = "plain";
-
-    function render() {
-      const isTech = mode === "tech";
-      plainBtn.setAttribute("aria-pressed", String(!isTech));
-      techBtn.setAttribute("aria-pressed", String(isTech));
-
-      grid.textContent = "";
-      SECURITY_STAGES.forEach((stage, index) => {
-        const card = el("button", "sec-stage-card");
-        card.type = "button";
-        card.id = `security-card-${stage.id}`;
-        card.setAttribute("aria-pressed", String(index === activeIndex));
-        card.appendChild(el("div", "sec-stage-num", `STEP ${stage.numeral}`));
-        card.appendChild(
-          el("div", "sec-stage-label", isTech ? stage.techShortTitle : stage.plainShortTitle)
-        );
-        card.addEventListener("click", () => {
-          activeIndex = index;
-          render();
-        });
-        grid.appendChild(card);
-      });
-
-      const current = SECURITY_STAGES[activeIndex];
-      const guaranteeText = isTech ? current.techGuarantee : current.plainGuarantee;
-      const metrics = isTech ? current.techMetrics : current.plainMetrics;
-
-      detail.textContent = "";
-      detail.appendChild(
-        el(
-          "p",
-          "sec-detail-eyebrow",
-          `Step ${current.numeral} · ${guaranteeText}`
-        )
-      );
-      detail.appendChild(el("h3", "sec-detail-title", current.title));
-      detail.appendChild(
-        el(
-          "p",
-          isTech ? "sec-detail-body is-tech" : "sec-detail-body",
-          isTech ? current.technicalSpec : current.plainEnglish
-        )
-      );
-
-      const metricsRow = el("div", "sec-metrics");
-      metrics.forEach((m) => {
-        const cell = el("div");
-        cell.appendChild(el("p", "sec-metric-label", m.label));
-        cell.appendChild(el("p", "sec-metric-val", m.value));
-        metricsRow.appendChild(cell);
-      });
-      detail.appendChild(metricsRow);
-    }
-
-    plainBtn.addEventListener("click", () => {
-      mode = "plain";
-      render();
+    list.textContent = "";
+    PRIVACY_PROMISES.forEach((item) => {
+      const article = el("article", "privacy-promise-item");
+      article.appendChild(el("h3", "privacy-promise-title", item.title));
+      article.appendChild(el("p", "privacy-promise-body", item.body));
+      list.appendChild(article);
     });
-    techBtn.addEventListener("click", () => {
-      mode = "tech";
-      render();
-    });
-
-    render();
   }
 
   /* ------------------------------------------------------------------------
@@ -1088,7 +1026,7 @@
   initAutofillDemo();
   initLegacyDemo();
   initDropsDemo();
-  initSecurityExplorer();
+  initPrivacyPromises();
   initPlatforms();
   initRoadmap();
   initFaq();

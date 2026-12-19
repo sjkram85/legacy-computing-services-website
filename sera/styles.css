@@ -1353,151 +1353,47 @@ button {
 }
 
 /* ==========================================================================
-   Security Architecture Interactive Section
+   Privacy Overview Section
    ========================================================================== */
 .security-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 40px;
-}
-
-.mode-toggle {
-  display: inline-flex;
-  background: var(--bg-void);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  padding: 4px;
-  gap: 4px;
-}
-
-.mode-btn {
-  border: 0;
-  background: transparent;
-  padding: 9px 18px;
-  border-radius: var(--radius-xs);
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  transition: all var(--transition-fast);
-}
-
-.mode-btn[aria-pressed="true"] {
-  background: var(--accent-cyan);
-  color: var(--text-ink-dark);
+  margin-bottom: 44px;
 }
 
 .security-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 32px;
+  gap: 48px;
   align-items: start;
 }
 
-.stage-selector-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.sec-stage-card {
-  text-align: left;
-  padding: 18px 20px;
-  border-radius: var(--radius-sm);
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid var(--line-subtle);
-  transition: all var(--transition-fast);
-}
-
-.sec-stage-card:hover {
-  border-color: var(--line-strong);
-  background: rgba(19, 29, 54, 0.88);
-}
-
-.sec-stage-card[aria-pressed="true"] {
-  background: rgba(19, 29, 54, 0.98);
-  border-color: var(--accent-cyan);
-}
-
-.sec-stage-num {
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  color: var(--accent-cyan-bright);
-  margin-bottom: 6px;
-}
-
-.sec-stage-label {
-  font-size: 0.96rem;
-  font-weight: 650;
-  color: var(--text-primary);
-}
-
-.sec-detail-panel {
-  padding: 28px;
-  border-radius: var(--radius-md);
-}
-
-.sec-detail-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-cyan-bright);
-  margin: 0 0 8px;
-}
-
-.sec-detail-title {
-  margin: 0 0 12px;
-  font-size: 1.24rem;
-  font-weight: 650;
-  color: var(--text-primary);
-}
-
-.sec-detail-body {
-  margin: 0 0 22px;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-
-.sec-detail-body.is-tech {
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  line-height: 1.7;
-  padding: 14px 16px;
-  border-radius: var(--radius-xs);
-  background: #070d1d;
-  border: 1px solid var(--line-subtle);
-  color: #e2e8f0;
-}
-
-.sec-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  padding-top: 18px;
+.privacy-promises {
+  display: flex;
+  flex-direction: column;
   border-top: 1px solid var(--line-subtle);
 }
 
-.sec-metric-label {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin: 0 0 3px;
+.privacy-promise-item {
+  padding: 24px 4px;
+  border-bottom: 1px solid var(--line-subtle);
 }
 
-.sec-metric-val {
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 600;
+.privacy-promise-title {
+  margin: 0 0 8px;
+  font-size: 1.14rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
-  margin: 0;
 }
 
-/* Backup Card Specimen */
+.privacy-promise-body {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  max-width: 58ch;
+}
+
+/* Example Paper Backup Card */
 .backup-specimen {
   padding: 28px;
   border-radius: var(--radius-md);
@@ -1514,7 +1410,7 @@ button {
   gap: 12px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line-subtle);
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .specimen-brand {
@@ -1537,55 +1433,50 @@ button {
   color: var(--text-primary);
 }
 
-.specimen-stamp {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 4px 8px;
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  color: var(--tone-amber);
-  background: var(--tone-amber-soft);
-  border-radius: 4px;
+.specimen-badge {
+  font-size: 0.75rem;
+  font-weight: 550;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(203, 213, 225, 0.08);
 }
 
 .specimen-field {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .specimen-label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 550;
   color: var(--text-muted);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .specimen-key {
   font-family: var(--font-mono);
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--accent-cyan-bright);
-  padding: 11px 12px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  padding: 12px 14px;
   border-radius: var(--radius-xs);
-  background: #070d1d;
+  background: rgba(7, 13, 29, 0.82);
   border: 1px solid var(--line-subtle);
   word-break: break-all;
 }
 
 .specimen-val {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
 .specimen-foot {
-  margin-top: 18px;
-  padding-top: 14px;
+  margin-top: 20px;
+  padding-top: 16px;
   border-top: 1px solid var(--line-subtle);
-  font-size: 0.8rem;
-  line-height: 1.55;
+  font-size: 0.84rem;
+  line-height: 1.6;
   color: var(--text-muted);
 }
 
@@ -2070,12 +1961,6 @@ button {
   .stage-body {
     padding: 14px;
     min-height: auto;
-  }
-  .stage-selector-grid {
-    grid-template-columns: 1fr;
-  }
-  .sec-metrics {
-    grid-template-columns: 1fr;
   }
   .drop-controls {
     grid-template-columns: 1fr;

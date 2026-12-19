@@ -2,7 +2,7 @@
  * SERA — Editable Site Configuration & Staged Product Data
  * Maintained by Legacy Computing Services LLC (Bel Air, Maryland)
  *
- * All copy, demo stage accounts, security architecture stages, platform
+ * All copy, demo stage accounts, privacy promises, platform
  * readiness statuses, roadmap milestones, FAQs, and launch toggles live here.
  * Edit this file to update the website without modifying index.html or script.js.
  */
@@ -164,98 +164,26 @@ window.SERA_SITE_DATA = {
       "Items marked Keep Private use a separate personal lock that is never shared with Legacy Contacts — not even after emergency access is approved.",
   },
 
-  SECURITY_STAGES: [
+  PRIVACY_PROMISES: [
     {
-      numeral: "I",
-      id: "stage-2skd",
-      plainShortTitle: "Two-Key Lock",
-      techShortTitle: "Dual-Secret 2SKD",
-      title: "Two keys unlock your vault — neither ever leaves your device",
-      plainEnglish:
-        "SERA pairs Your Sera Password with your printable Backup Card right on your device. Even if someone guesses or steals your password somewhere else, they still cannot get in without your physical card.",
-      technicalSpec:
-        "canonicalSecretKey = SR-XXXXX-XXXXX-XXXXX-XXXXX-XXXXXX (16 CSPRNG bytes, RFC 4648 Base32). combinedSecret = UTF8(canonicalSecretKey) || 0x00 || UTF8(email.trim().toLowerCase()) || 0x00 || UTF8(NFKC(masterPassword)) with a random 16-byte salt.",
-      plainGuarantee: "Neither secret ever leaves your device",
-      techGuarantee: "Zero password or Backup Card transmission",
-      plainMetrics: [
-        { label: "Keys Required", value: "Password + Card" },
-        { label: "Stored Offline", value: "Printable Card" },
-        { label: "Sent to Us", value: "Never" },
-      ],
-      techMetrics: [
-        { label: "Backup Card Entropy", value: "128 bits" },
-        { label: "Format", value: "5-5-5-5-6 Base32" },
-        { label: "Sent to Server", value: "Never" },
-      ],
+      title: "Two things unlock your vault",
+      body:
+        "SERA uses both the password you remember and your printable Backup Card. Even if someone ever guesses or steals a password elsewhere, they still cannot get in without your paper card.",
     },
     {
-      numeral: "II",
-      id: "stage-kdf",
-      plainShortTitle: "Guess-Proof Lock",
-      techShortTitle: "Argon2id + HKDF",
-      title: "Intentionally hard to guess, and never shared with the server",
-      plainEnglish:
-        "When you unlock SERA, your device runs a heavy mathematical lock that slows password-guessing attacks to a crawl, then creates a separate sign-in check so our servers never learn your real unlock key.",
-      technicalSpec:
-        "hash-wasm Argon2id (64 MiB memory, t=3 iterations, p=1 lane, 32-byte seed), bounded by assertValidKdfParams to prevent downgrade or DoS parameters. HKDF-SHA256 splits seed via domain-separated info strings: 'sera-v1-master-encryption-key' and 'sera-v1-server-auth-hash'.",
-      plainGuarantee: "Built to slow down attackers",
-      techGuarantee: "Domain-separated keys prevent server reuse",
-      plainMetrics: [
-        { label: "Unlock Check", value: "On Your Device" },
-        { label: "Server Access", value: "None" },
-        { label: "Brute-Force Shield", value: "Built In" },
-      ],
-      techMetrics: [
-        { label: "Argon2id Memory", value: "64 MiB" },
-        { label: "Iterations / Lanes", value: "t=3 · p=1" },
-        { label: "Key Separation", value: "HKDF-SHA256" },
-      ],
+      title: "Locked before it leaves your device",
+      body:
+        "Every login, credit card, note, and shared family folder is locked right on your phone or computer. Legacy Computing Services can never read your passwords — and can never share what we do not have.",
     },
     {
-      numeral: "III",
-      id: "stage-aes",
-      plainShortTitle: "Locked Before Sync",
-      techShortTitle: "AES-256-GCM",
-      title: "Every login, note, Space name, and shared link is locked locally",
-      plainEnglish:
-        "Before anything is saved or synced, SERA locks every password, card, note, Space name, and self-destructing link individually on your device. Shared family Spaces get their own separate locks.",
-      technicalSpec:
-        "AES-256-GCM with strictly validated 12-byte (96-bit) random IVs per record and UTF-8 buffer zeroization after encode/decode. Private RSA keys are unwrapped non-extractable (extractable: false). Spaces generate dedicated 256-bit OrgKeys wrapped per member with RSA-OAEP-256.",
-      plainGuarantee: "Scrambled before leaving your screen",
-      techGuarantee: "Authenticated client-side ciphertext only",
-      plainMetrics: [
-        { label: "What Gets Locked", value: "Everything" },
-        { label: "Tamper Detection", value: "Built In" },
-        { label: "Family Spaces", value: "Separate Locks" },
-      ],
-      techMetrics: [
-        { label: "Cipher", value: "AES-256-GCM" },
-        { label: "IV Length", value: "96-bit unique" },
-        { label: "Space Wrapping", value: "RSA-OAEP-256" },
-      ],
+      title: "Separate locks for family spaces",
+      body:
+        "Shared household logins stay separate from your private accounts. Invite family members to a shared Space without opening the rest of your personal vault.",
     },
     {
-      numeral: "IV",
-      id: "stage-rls",
-      plainShortTitle: "Auto-Lock & Clear",
-      techShortTitle: "RAM & Fail-Closed RLS",
-      title: "Locks when you step away and clears your clipboard automatically",
-      plainEnglish:
-        "Unlocked passwords are never written to your computer in plain text. Stepping away locks SERA automatically, copied passwords clear from your clipboard after 30 seconds, and strict account boundaries keep every vault isolated.",
-      technicalSpec:
-        "Volatile React/worker RAM only with idle auto-lock (Ctrl/Cmd+Shift+L) and clearClipboardNow() 30s timer. PostgreSQL RLS enabled on every table; SECURITY DEFINER RPCs lock SET search_path = public. Strict CSP, HSTS, X-Frame-Options: DENY, COOP/CORP same-origin, and no-referrer headers.",
-      plainGuarantee: "Cleans up automatically when you step away",
-      techGuarantee: "Fail-closed enforcement in UI and PostgreSQL",
-      plainMetrics: [
-        { label: "Clipboard Clear", value: "30 seconds" },
-        { label: "Idle Auto-Lock", value: "Built In" },
-        { label: "Account Isolation", value: "Strict" },
-      ],
-      techMetrics: [
-        { label: "Clipboard Clear", value: "30 seconds" },
-        { label: "RLS Enforcement", value: "Fail-closed SQL" },
-        { label: "Headers", value: "CSP · HSTS · COOP" },
-      ],
+      title: "Cleans up automatically",
+      body:
+        "Step away from your screen and SERA locks itself. Copy a password to sign in and it clears from your clipboard 30 seconds later so nothing sensitive lingers behind.",
     },
   ],
 
