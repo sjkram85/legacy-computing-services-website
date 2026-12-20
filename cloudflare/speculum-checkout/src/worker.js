@@ -534,6 +534,41 @@ async function fulfillSpeculumOrder(env, {
     ),
   ]);
 
+  // Mirror completed license into the unified customer account portal table (non-fatal if migration pending).
+  const parsedAmount = Number(paidAmountStr);
+  const amountCents = Number.isFinite(parsedAmount) ? Math.round(parsedAmount * 100) : null;
+  await env.DB.prepare(
+    `INSERT INTO product_licenses
+     (id, customer_email, product_sku, product_name, brand, tier, seats, license_key, status, provider, provider_ref, amount_cents, currency, download_url, purchased_at, expires_at, notes)
+     VALUES (?, ?, ?, ?, 'Speculum Form by Legacy Computing', 'Lifetime', 1, ?, 'active', ?, ?, ?, ?, 'https://legacycomputingservices.com/speculum-form/', ?, '', '')
+     ON CONFLICT(id) DO UPDATE SET
+       customer_email = excluded.customer_email,
+       license_key = excluded.license_key,
+       status = 'active',
+       amount_cents = excluded.amount_cents`
+  )
+    .bind(
+      `speculum-${orderId}`,
+      finalEmail,
+      finalSku,
+      (CATALOG[finalSku] || CATALOG.speculum_pro).name,
+      licenseKey,
+      isStripe ? 'stripe' : 'paypal',
+      orderId,
+      amountCents,
+      paidCurrency || 'USD',
+      nowIso
+    )
+    .run()
+    .catch((err) => {
+      console.error(JSON.stringify({
+        level: 'warn',
+        event: 'product_licenses_mirror_skipped',
+        orderId,
+        message: err && err.message ? err.message : String(err),
+      }));
+    });
+
   return {
     alreadyCompleted: false,
     order_id: orderId,

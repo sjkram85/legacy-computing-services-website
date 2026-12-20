@@ -4,12 +4,26 @@
  * and authenticated, role-scoped Control Center endpoints.
  */
 
+import {
+  authenticateCustomerRequest,
+  handleRequestCustomerCode,
+  handleVerifyCustomerCode,
+  handleCustomerSummary,
+  handlePortalLicenses
+} from './account.js';
+import {
+  handleUnifiedStripeWebhook,
+  handleInternalLicenseSync
+} from './webhooks.js';
+
 const ALLOWED_ORIGINS = new Set([
   'https://legacycomputingservices.com',
   'https://www.legacycomputingservices.com',
   'https://legacybowlingacademy.com',
   'https://www.legacybowlingacademy.com',
   'https://sjkram85.github.io',
+  'http://localhost:4173',
+  'http://127.0.0.1:4173',
   'http://localhost:8000',
   'http://127.0.0.1:8000',
   'http://localhost:8080',
@@ -276,7 +290,7 @@ async function authenticateRequest(request, env) {
   const match = auth.match(/^Bearer\s+(.+)$/i);
   if (!match) return null;
   const session = await verifySession(match[1].trim(), env.SESSION_SECRET);
-  if (!session) return null;
+  if (!session || session.typ === 'customer') return null;
 
   const user = await env.DB.prepare(
     'SELECT email, role, display_name, active FROM users WHERE lower(email) = ?'
@@ -625,6 +639,34 @@ export default {
         return await handleGoogleAuth(request, env);
       }
 
+      // Automated billing webhooks & internal portal license sync
+      if (request.method === 'POST' && path === '/api/webhooks/stripe') {
+        return await handleUnifiedStripeWebhook(request, env, jsonResponse);
+      }
+      if (request.method === 'POST' && path === '/api/internal/licenses/sync') {
+        return await handleInternalLicenseSync(request, env, jsonResponse);
+      }
+
+      // Unified Customer Account API (shared by legacycomputingservices.com & legacybowlingacademy.com)
+      if (request.method === 'POST' && path === '/api/account/auth/request-code') {
+        return await handleRequestCustomerCode(request, env, jsonResponse);
+      }
+      if (request.method === 'POST' && path === '/api/account/auth/verify-code') {
+        return await handleVerifyCustomerCode(request, env, jsonResponse, signSession);
+      }
+      if (path.startsWith('/api/account/')) {
+        const customer = await authenticateCustomerRequest(request, env, verifySession);
+        if (!customer) {
+          return jsonResponse(request, { ok: false, error: 'Customer sign-in required.' }, 401);
+        }
+        if (request.method === 'GET' && path === '/api/account/me') {
+          return jsonResponse(request, { ok: true, customer });
+        }
+        if (request.method === 'GET' && path === '/api/account/summary') {
+          return await handleCustomerSummary(request, env, customer, jsonResponse);
+        }
+      }
+
       if (path.startsWith('/api/portal/')) {
         const user = await authenticateRequest(request, env);
         if (!user) {
@@ -647,6 +689,9 @@ export default {
         }
         if ((request.method === 'GET' || request.method === 'PUT') && path === '/api/portal/users') {
           return await handleUsers(request, env, user);
+        }
+        if ((request.method === 'GET' || request.method === 'PUT') && path === '/api/portal/licenses') {
+          return await handlePortalLicenses(request, env, user, jsonResponse);
         }
       }
 

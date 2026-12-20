@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Legacy Account — Legacy Computing Services LLC</title>
+  <meta
+    name="description"
+    content="View your software licenses, receipts, support history, and Legacy Bowling Academy lessons in one private account portal."
+  />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              obsidian: '#0B131E',
+              slate: '#111B29',
+              card: '#131E2D',
+              elevated: '#182538',
+              cyan: '#18A2D6',
+              teal: '#00B4D8',
+              silver: '#CBD5E1',
+              emerald: '#10B981',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B131E;
+      color: #F1F5F9;
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(24, 162, 214, 0.14), transparent 40%),
+        radial-gradient(circle at 12% 90%, rgba(148, 163, 184, 0.08), transparent 42%);
+      min-height: 100vh;
+    }
+    .portal-card {
+      background: linear-gradient(160deg, rgba(24, 37, 56, 0.88), rgba(13, 22, 34, 0.96));
+      border: 1px solid rgba(203, 213, 225, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: rgba(24, 162, 214, 0.16);
+      color: #7DD3FC;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background-color: #18A2D6;
+      color: #06121E;
+      border-color: #38BDF8;
+    }
+    @media print {
+      body { background: #FFFFFF !important; color: #0F172A !important; background-image: none !important; }
+      .no-print { display: none !important; }
+      .portal-card { background: #FFFFFF !important; border: 1px solid #CBD5E1 !important; color: #0F172A !important; box-shadow: none !important; }
+      .print-dark-text { color: #0F172A !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0B131E]/92 backdrop-blur-xl no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <a id="brandHomeLink" href="https://legacycomputingservices.com/" class="flex items-center gap-3 min-w-0 group">
+        <img
+          id="brandLogo"
+          src="../assets/legacy-computing-shield.png"
+          alt="Legacy logo"
+          class="w-10 h-10 rounded-xl object-cover border border-slate-600/60 bg-[#111B29] shrink-0"
+        />
+        <div class="min-w-0">
+          <span id="brandTitle" class="block font-display text-sm sm:text-base font-extrabold text-white truncate group-hover:text-cyan-300 transition-colors">
+            My Legacy Account
+          </span>
+          <span id="brandSubtitleShort" class="block font-mono text-[11px] text-sky-400 truncate">
+            Legacy Computing Services LLC
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Quick Brand Switcher -->
+        <div class="hidden sm:flex items-center rounded-xl border border-slate-700/80 bg-slate-900/70 p-0.5 text-xs">
+          <a id="switchLcs" href="?brand=lcs" class="px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white transition-colors">Computing</a>
+          <a id="switchLba" href="?brand=lba" class="px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white transition-colors">Bowling Academy</a>
+        </div>
+        <button
+          id="signOutBtn"
+          type="button"
+          class="hidden rounded-xl border border-slate-700 bg-slate-800/70 hover:bg-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+        >
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Demo / Preview Banner -->
+    <div id="demoBanner" class="hidden mb-6 rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
+      <p class="text-xs sm:text-sm text-amber-200">
+        <strong class="font-semibold">Sample Preview Mode:</strong> Showing example purchases, licenses, and Legacy Bowling Academy lessons so you can explore the layout. No real customer data is loaded.
+      </p>
+      <button
+        id="exitDemoBtn"
+        type="button"
+        class="rounded-lg border border-amber-300/40 bg-amber-400/15 hover:bg-amber-400/25 px-3 py-1 text-xs font-semibold text-amber-100 cursor-pointer"
+      >
+        Exit Preview
+      </button>
+    </div>
+
+    <!-- Sign-In View -->
+    <section id="authView" class="max-w-md mx-auto">
+      <div class="portal-card rounded-3xl p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <div class="mx-auto mb-4 w-14 h-14 rounded-2xl border border-cyan-400/35 bg-cyan-500/10 flex items-center justify-center overflow-hidden">
+            <img id="authLogo" src="../assets/legacy-computing-shield.png" alt="Legacy emblem" class="w-11 h-11 object-cover rounded-xl" />
+          </div>
+          <h1 id="authHeading" class="font-display text-2xl font-extrabold text-white tracking-tight">
+            My Legacy Account
+          </h1>
+          <p id="authDesc" class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Your software licenses, receipts, support tickets, and full history across Legacy brands.
+          </p>
+        </div>
+
+        <!-- Step 1: Enter Email -->
+        <form id="requestCodeForm" class="space-y-4">
+          <div>
+            <label for="emailInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              Email Used at Checkout or Booking
+            </label>
+            <input
+              id="emailInput"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="you@example.com"
+              class="w-full rounded-xl border border-slate-600/80 bg-[#0B131E] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+            />
+          </div>
+          <button
+            id="requestCodeBtn"
+            type="submit"
+            class="w-full rounded-xl bg-cyber-cyan hover:bg-sky-400 text-[#06121E] font-bold text-sm py-3 px-4 transition-colors cursor-pointer"
+          >
+            Email Me a 6-Digit Code
+          </button>
+          <p class="text-xs text-slate-400 text-center leading-relaxed">
+            No password to remember. We&rsquo;ll send a single-use code that works for 10 minutes.
+          </p>
+        </form>
+
+        <!-- Step 2: Enter 6-Digit Code -->
+        <form id="verifyCodeForm" class="hidden space-y-4">
+          <div class="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2.5 text-xs text-cyan-100">
+            Code requested for <strong id="verifyEmailLabel" class="font-mono text-white"></strong>.
+            Check your inbox (and spam folder).
+          </div>
+          <div>
+            <label for="codeInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              6-Digit Sign-In Code
+            </label>
+            <input
+              id="codeInput"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              required
+              placeholder="123456"
+              class="w-full rounded-xl border border-slate-600/80 bg-[#0B131E] px-4 py-3 text-center font-mono text-2xl tracking-[0.35em] text-white placeholder-slate-600 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+            />
+          </div>
+          <button
+            id="verifyCodeBtn"
+            type="submit"
+            class="w-full rounded-xl bg-cyber-cyan hover:bg-sky-400 text-[#06121E] font-bold text-sm py-3 px-4 transition-colors cursor-pointer"
+          >
+            Verify &amp; Open My Account
+          </button>
+          <div class="flex items-center justify-between text-xs pt-1">
+            <button id="changeEmailBtn" type="button" class="text-slate-400 hover:text-white cursor-pointer">
+              &larr; Use a different email
+            </button>
+            <button id="resendCodeBtn" type="button" class="text-cyan-300 hover:text-cyan-200 cursor-pointer">
+              Resend code
+            </button>
+          </div>
+        </form>
+
+        <!-- Auth Status Message -->
+        <p id="authMessage" role="alert" class="hidden mt-4 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"></p>
+
+        <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col gap-2.5">
+          <button
+            id="previewDemoBtn"
+            type="button"
+            class="w-full rounded-xl border border-slate-700 bg-slate-800/50 hover:bg-slate-800 text-slate-200 text-xs font-semibold py-2.5 px-4 transition-colors cursor-pointer"
+          >
+            Preview Sample Account
+          </button>
+          <p class="text-[11px] text-slate-500 text-center">
+            One account works across Legacy Computing Services, Sera, OwnLedger, Speculum Form, and Legacy Bowling Academy.
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-5 text-center text-xs text-slate-500">
+        Need help finding a purchase? Email
+        <a id="supportMailLink" href="mailto:scott@legacycomputingservices.com" class="text-cyan-400 hover:text-cyan-300">scott@legacycomputingservices.com</a>
+      </p>
+    </section>
+
+    <!-- Authenticated Dashboard View -->
+    <section id="portalView" class="hidden space-y-6">
+      <!-- Greeting + CTA -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-sky-400">Unified Legacy Account</p>
+          <h1 id="welcomeHeading" class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
+            Welcome back
+          </h1>
+          <p id="welcomeEmail" class="text-sm text-slate-400 mt-1 font-mono"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <button
+            id="printSummaryBtn"
+            type="button"
+            class="rounded-xl border border-slate-700 bg-slate-800/70 hover:bg-slate-700 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+          >
+            Print / Save Copy
+          </button>
+          <a
+            id="primaryBrandCta"
+            href="https://legacycomputingservices.com/#contact"
+            class="rounded-xl bg-cyber-cyan hover:bg-sky-400 text-[#06121E] px-4 py-2 text-xs font-bold transition-colors"
+          >
+            Contact Support
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div role="tablist" aria-label="Account sections" class="flex flex-wrap gap-2 no-print">
+        <button role="tab" data-tab="overview" aria-selected="true" class="tab-btn rounded-xl border border-slate-700/80 bg-slate-900/60 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer">
+          Overview
+        </button>
+        <button role="tab" data-tab="licenses" aria-selected="false" class="tab-btn rounded-xl border border-slate-700/80 bg-slate-900/60 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer">
+          Products &amp; Licenses
+        </button>
+        <button role="tab" data-tab="billing" aria-selected="false" class="tab-btn rounded-xl border border-slate-700/80 bg-slate-900/60 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer">
+          Invoices &amp; Receipts
+        </button>
+        <button role="tab" data-tab="academy" aria-selected="false" class="tab-btn rounded-xl border border-slate-700/80 bg-slate-900/60 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer">
+          Bowling Academy
+        </button>
+        <button role="tab" data-tab="activity" aria-selected="false" class="tab-btn rounded-xl border border-slate-700/80 bg-slate-900/60 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer">
+          All History
+        </button>
+      </div>
+
+      <!-- KPI Strip -->
+      <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+      <!-- Tab Panels -->
+      <div id="panel-overview" class="tab-panel space-y-6"></div>
+      <div id="panel-licenses" class="tab-panel hidden space-y-4"></div>
+      <div id="panel-billing" class="tab-panel hidden space-y-4"></div>
+      <div id="panel-academy" class="tab-panel hidden space-y-6"></div>
+      <div id="panel-activity" class="tab-panel hidden space-y-4"></div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-10 mt-8 border-t border-slate-800/80 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+    <p>&copy; 2026 Legacy Computing Services, LLC &middot; Legacy Bowling Academy</p>
+    <div class="flex flex-wrap items-center gap-4">
+      <a href="https://legacycomputingservices.com/privacy.html" class="hover:text-cyan-400">Privacy Policy</a>
+      <a href="https://legacycomputingservices.com/" class="hover:text-cyan-400">Legacy Computing</a>
+      <a href="https://legacybowlingacademy.com/" class="hover:text-cyan-400">Bowling Academy</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>
