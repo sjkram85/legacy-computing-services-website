@@ -2,8 +2,8 @@ name: Legacy Computing Site Legionnaire (Night Watch)
 
 on:
   schedule:
-    # Daily live patrol at 09:30 UTC (04:30 EST / 05:30 EDT)
-    - cron: "30 9 * * *"
+    # Weekly live patrol every Friday at 09:30 UTC (04:30 EST / 05:30 EDT)
+    - cron: "30 9 * * 5"
   workflow_dispatch:
 
 concurrency:
@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   night-watch:
-    name: Daily Site, Subpages, APIs & TLS Patrol
+    name: Weekly Site, Subpages, APIs & TLS Patrol
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
