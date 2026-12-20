@@ -89,7 +89,7 @@ def check_secrets() -> list[str]:
     errs: list[str] = []
     exts = {".html", ".js", ".css", ".py", ".yml", ".yaml", ".json", ".gs", ".sql"}
     for p in sorted(ROOT.rglob("*")):
-        if not p.is_file() or "__pycache__" in p.parts or ".git" in p.parts:
+        if not p.is_file() or "__pycache__" in p.parts or ".git" in p.parts or "node_modules" in p.parts:
             continue
         if p.suffix.lower() not in exts:
             continue

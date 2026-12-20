@@ -24,37 +24,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            cyber: {
-              obsidian: '#0B131E',
-              slate: '#111B29',
-              card: '#131E2D',
-              elevated: '#182538',
-              cyan: '#18A2D6',
-              teal: '#00B4D8',
-              silver: '#CBD5E1',
-              emerald: '#10B981',
-            }
-          },
-          boxShadow: {
-            'cyber-cyan': '0 0 34px -6px rgba(24, 162, 214, 0.36)',
-            'cyber-silver': '0 14px 34px -12px rgba(2, 6, 23, 0.75)',
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS (compiled static bundle) -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css?v=1" />
 
   <style>
     body {
@@ -104,7 +75,8 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-white">
+<body id="top" class="font-sans antialiased selection:bg-cyan-500/30 selection:text-white">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#18A2D6] focus:text-slate-950 focus:font-bold focus:text-sm focus:shadow-lg">Skip to main content</a>
 
   <!-- ===================================================================== -->
   <!-- 1. STICKY HEADER                                                      -->
@@ -176,7 +148,7 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
 
     <!-- =================================================================== -->
     <!-- 1. CLEAN HERO SECTION                                               -->
@@ -320,7 +292,7 @@
           <div class="bg-[#070D16] p-2 sm:p-3">
             <div class="relative aspect-video rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
               <video id="prismPromoVideo" controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata" poster="assets/screen-scoring.png?v=3" class="w-full h-full object-cover block">
-                <source src="assets/Prism_2_Promo.mp4?v=7" type="video/mp4" />
+                <source src="https://downloads.legacycomputingservices.com/prism/Prism_2_Promo.mp4?v=7" type="video/mp4" />
               </video>
               <button
                 type="button"
@@ -340,7 +312,7 @@
               <div id="prismPromoFallback" class="hidden absolute inset-0 bg-[#08101A]/95 flex flex-col items-center justify-center p-6 text-center gap-3">
                 <img src="assets/screen-scoring.png?v=3" alt="Prism Bowling Control Center Preview" class="max-h-44 rounded-xl border border-slate-700 opacity-90" />
                 <p class="text-xs sm:text-sm text-slate-300">Inline playback isn’t available in this browser view — open the HD promo directly.</p>
-                <a href="assets/Prism_2_Promo.mp4?v=7" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs">
+                <a href="https://downloads.legacycomputingservices.com/prism/Prism_2_Promo.mp4?v=7" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-xs">
                   🎬 Watch Promo Video (MP4)
                 </a>
               </div>
@@ -1559,61 +1531,36 @@
           </div>
         </details>
 
-        <!-- Pilot Proof + Security & Compliance Trust Anchors -->
+        <!-- Compact Peace-of-Mind & Trial Strip -->
         <span id="peace-of-mind" class="block -mt-20 pt-20" aria-hidden="true"></span>
-        <div class="mt-10 grid md:grid-cols-3 gap-5">
-          <div class="cyber-panel rounded-2xl p-6 border-cyan-500/30 flex flex-col justify-between gap-4">
+        <div class="mt-8 cyber-panel rounded-3xl p-6 sm:p-7 border-emerald-500/35 bg-gradient-to-r from-emerald-500/[0.07] via-cyan-500/[0.05] to-slate-900/90 space-y-5">
+          <div class="grid sm:grid-cols-3 gap-4 text-sm text-slate-300 pb-5 border-b border-slate-800/80">
             <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">🎳 Pilot Proof · Forest Hill Lanes</div>
-              <h3 class="mt-2 font-display text-lg font-bold text-white">Verified Output You Can Inspect</h3>
-              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-                Battle-tested across 24 active lanes (55 bowlers, 162/162 games verified in 3h 9m). Inspect the real certified PDF packet Prism generates after the last ball:
-              </p>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">🔐 Private Org Vaults</div>
+              <p class="mt-1 text-xs sm:text-sm leading-relaxed">Role-based officer controls, masked youth IDs, and <strong class="text-white">zero stored bank or card credentials</strong>—payments settle directly to you.</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <a href="assets/Prism_2.0_Sample_Certified_Results.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/45 text-cyan-200 font-bold text-xs transition-all">
-                📄 Sample Certified Results PDF
-              </a>
-              <a href="assets/Prism_Bowling_Board_Pitch_Sheet.pdf?v=14" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs transition-all">
-                📄 1-Page Board Pitch PDF
-              </a>
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 font-semibold">📶 Offline Score Queue</div>
+              <p class="mt-1 text-xs sm:text-sm leading-relaxed">Saves scores locally if alley Wi-Fi drops and syncs back automatically. Full BLS, Excel, WinLABS, SMART &amp; JSON exports anytime.</p>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">🛡️ No Lock-In · Bel Air, MD</div>
+              <p class="mt-1 text-xs sm:text-sm leading-relaxed">No contracts or pushy sales calls. Backed by direct email support and 1-click live screen sharing from Bel Air, Maryland.</p>
             </div>
           </div>
-
-          <div class="cyber-panel rounded-2xl p-6 border-emerald-500/35">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">🔐 Security &amp; Ledger Isolation</div>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">Isolated Vaults &amp; Officer Controls</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Every organization runs in an isolated vault with <strong class="text-white">USBC Separation of Duties</strong> (President, VP, Secretary, Treasurer &amp; Read-Only Audit logs), TLS 1.3 encryption in transit, automated off-site backups, Masked Youth IDs, and <strong class="text-emerald-300">zero stored bank or card credentials</strong> — payments settle directly to your PayPal, Venmo, Stripe, Square, or Zeffy.
-            </p>
-          </div>
-
-          <div class="cyber-panel rounded-2xl p-6 border-emerald-500/30">
-            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">🛡️ Zero Lock-In · Bel Air, MD</div>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">Offline Guard, Clean Exports &amp; Live Help</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Offline Score Queue protects you if alley Wi-Fi drops. Export full BLS, Excel, WinLABS, SMART, or JSON data in one click anytime. Try free for 14 days with zero credit card, backed by 1-click live browser screen sharing.
-            </p>
-          </div>
-        </div>
-
-        <div class="mt-6 cyber-panel rounded-3xl p-6 sm:p-7 border-emerald-500/40 bg-gradient-to-r from-emerald-500/[0.08] via-cyan-500/[0.06] to-slate-900/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
-          <div class="space-y-1 max-w-2xl">
-            <div class="font-mono text-xs uppercase tracking-[0.16em] text-emerald-300 font-semibold">The Legacy Computing Services Promise</div>
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
-              Try Prism Bowling on a real practice squad before you spend a single dollar.
-            </h3>
-            <p class="text-sm text-slate-300">
-              No pushy sales calls, no long-term contracts — direct support from Bel Air, Maryland.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a href="https://app.prismbowling.com/start" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-cyber-cyan transition-all">
-              🚀 Start Free 14-Day Trial
-            </a>
-            <a href="assets/Prism_Bowling_Board_Pitch_Sheet.pdf?v=14" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm transition-all">
-              📄 Share Board Pitch PDF
-            </a>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white">Try Prism on a practice squad before paying a dollar.</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">14-day free trial · No credit card required · Keep every existing workflow intact.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a href="https://app.prismbowling.com/start" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-cyber-cyan transition-all">
+                Start Free 14-Day Trial →
+              </a>
+              <a href="assets/Prism_2.0_Sample_Certified_Results.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-cyan-200 font-bold text-xs sm:text-sm transition-all">
+                Sample Results PDF
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -1637,82 +1584,71 @@
               <span>Does Prism work with Brunswick Sync, QubicaAMF BES-X, or Steltronic?</span>
               <svg class="faq-chev w-5 h-5 text-cyan-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Yes — without pricey vendor hookups. <strong class="text-white">Phone Photo Score Scanning</strong> reads any overhead monitor (Sync, BES-X, Steltronic, Vector, or older CRTs) in ~1 second for your human confirmation, alongside direct Brunswick Sync &amp; Excel/CSV imports and WinLABS/SMART exports.</p>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Yes—snap a phone photo of any overhead screen (~1 sec, human-confirmed), or import Sync/Excel/CSV files. Export WinLABS and SMART packets anytime.</p>
           </details>
 
           <details class="faq-item cyber-panel rounded-2xl p-5">
             <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-base">
-              <span>Do bowlers pay anything to check standings or league balances on mobile?</span>
+              <span>Do bowlers pay anything to check standings or dues?</span>
               <svg class="faq-chev w-5 h-5 text-cyan-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <p class="mt-3 text-sm text-slate-300 leading-relaxed"><strong class="text-emerald-300">Never — the “My Leagues” Bowler Portal is $0/month forever with zero ads.</strong> Bowlers get live standings, the “What Do We Need?” Match Calculator, Need a Sub finder, PIN-Verified Dues Wallet, and installable iOS/Android notifications.</p>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed"><strong class="text-emerald-300">No—$0/month forever with zero ads.</strong> Includes live standings, Match Calculator, Sub Finder, and PIN-verified dues wallet.</p>
           </details>
 
           <details class="faq-item cyber-panel rounded-2xl p-5">
             <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-base">
-              <span>Can our treasurer use Prism for dues without switching off BLS?</span>
+              <span>Can our treasurer track dues without leaving BLS?</span>
               <svg class="faq-chev w-5 h-5 text-cyan-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <p class="mt-3 text-sm text-slate-300 leading-relaxed"><strong class="text-emerald-300">Yes, with Treasurer-Only Mode.</strong> Import your Excel or Google Sheet ledger in 1 click to track weekly envelopes, escrow, 50/50, lineage splits, and prize lists while your secretary keeps BLS untouched — and bowlers still enjoy the free $0/mo Bowler Portal.</p>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed"><strong class="text-emerald-300">Yes—use Treasurer-Only Mode.</strong> Import your spreadsheet for envelopes, escrow, lineage, and prize lists while your secretary keeps BLS untouched.</p>
           </details>
 
           <details class="faq-item cyber-panel rounded-2xl p-5">
             <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-base">
-              <span>What devices are supported — and what if alley Wi-Fi drops mid-squad?</span>
+              <span>What if alley Wi-Fi drops mid-squad?</span>
               <svg class="faq-chev w-5 h-5 text-cyan-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Prism runs in any modern browser (Mac, Windows, Chromebook, iPad, or phone) with 1-click Home Screen install and zero IT setup. Built-in <strong class="text-white">Offline Score Queue</strong> saves entered scores locally during Wi-Fi flickers and syncs automatically once signal returns.</p>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Prism runs in any modern browser (Mac, Windows, Chromebook, iPad, phone). Its Offline Score Queue saves entries locally and syncs automatically once signal returns.</p>
           </details>
 
           <details class="faq-item cyber-panel rounded-2xl p-5">
             <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-base">
-              <span>How are financial ledgers, officer permissions, and backups secured?</span>
+              <span>How are dues, youth data, and logins protected?</span>
               <svg class="faq-chev w-5 h-5 text-cyan-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Each organization and standalone league is isolated in its own private vault with <strong class="text-white">USBC Officer Roles &amp; Read-Only Audit logins</strong>, Masked Youth IDs, TLS encryption in transit, and automated cloud backups. Prism stores zero bank or card credentials — entry &amp; dues payments go straight to your PayPal, Venmo, Stripe, Square, or Zeffy.</p>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Each league or org gets an isolated vault, USBC officer roles, read-only audit logs, masked youth IDs, encrypted connections, and automated backups. Zero bank or card credentials are stored—payments go straight to your PayPal, Venmo, Stripe, Square, or Zeffy.</p>
           </details>
 
           <details class="faq-item cyber-panel rounded-2xl p-5">
             <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-base">
-              <span>How do Prism A.I. credits work — will we ever get a surprise bill?</span>
+              <span>How do A.I. credits work—any surprise bills?</span>
               <svg class="faq-chev w-5 h-5 text-cyan-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <div class="mt-3 space-y-3 text-sm text-slate-300 leading-relaxed">
-              <p>
-                <strong class="text-white">Never — zero automatic overage charges.</strong> Manual scoring, standings, brackets, Kiosk TVs, PDFs, Cash Sheets, and USBC exports are <strong class="text-emerald-300">100% unlimited (0 credits)</strong>, and 100% of handicap and prize math uses strict USBC formulas (never A.I. guesswork).
-              </p>
-              <div class="grid sm:grid-cols-3 gap-2.5 pt-1 text-xs">
-                <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2.5">
-                  <div class="font-mono font-bold text-cyan-300">1 Credit</div>
-                  <div class="text-slate-300 mt-0.5">Phone Photo Score scan or Rulebook Q&amp;A</div>
-                </div>
-                <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2.5">
-                  <div class="font-mono font-bold text-cyan-300">2 Credits</div>
-                  <div class="text-slate-300 mt-0.5">A.I. Financial Audit &amp; Payout check</div>
-                </div>
-                <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2.5">
-                  <div class="font-mono font-bold text-cyan-300">5 Credits</div>
-                  <div class="text-slate-300 mt-0.5">Full PDF/Photo Flyer Auto-Setup</div>
-                </div>
+            <div class="mt-3 space-y-2.5 text-sm text-slate-300 leading-relaxed">
+              <p><strong class="text-white">Zero automatic overages.</strong> Manual scoring, standings, brackets, TVs, and exports are unlimited (0 credits), and all math uses strict USBC formulas.</p>
+              <div class="grid sm:grid-cols-3 gap-2 text-xs">
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2"><strong class="font-mono text-cyan-300">1 credit</strong> · Photo scan or Rulebook Q&amp;A</div>
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2"><strong class="font-mono text-cyan-300">2 credits</strong> · Payout &amp; ledger check</div>
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 px-3 py-2"><strong class="font-mono text-cyan-300">5 credits</strong> · Flyer auto-setup</div>
               </div>
-              <p class="text-slate-400 text-xs">Allowances reset on the 1st of each month; if you ever hit 0, manual tools keep running uninterrupted (optional +500 Credit Top-Up Pack: $15).</p>
+              <p class="text-slate-400 text-xs">Resets monthly; optional +500 credit pack is $15.</p>
             </div>
           </details>
 
           <details class="faq-item cyber-panel rounded-2xl p-5">
             <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-base">
-              <span>Does Prism export WinLABS, Youth SMART, and full BLS backups anytime?</span>
+              <span>Can we export our data and leave anytime?</span>
               <svg class="faq-chev w-5 h-5 text-cyan-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Yes. Download Certified Final Results PDFs, USBC SMART CSVs, WinLABS Excel/PDF packets, and 1-click BLS-compatible CSV/Excel &amp; raw JSON backups anytime — zero lock-in mid-season or year-end.</p>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Yes—Certified Results PDFs, USBC SMART CSVs, WinLABS Excel/PDF packets, and full BLS-compatible backups download in one click anytime.</p>
           </details>
 
           <details class="faq-item cyber-panel rounded-2xl p-5">
             <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-base">
-              <span>How fast can we try Prism Bowling and get live event-day help?</span>
+              <span>What’s included in the 14-day free trial and support?</span>
               <svg class="faq-chev w-5 h-5 text-cyan-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Launch in 60 seconds with the <strong class="text-emerald-300">no-card 14-day free trial</strong> (25 A.I. credits, up to 75 with onboarding; up to 2 test events &amp; 2 test leagues; Practice Mode capped at 16 bowlers on trial; official exports unlock on upgrade). Inside the app you get direct email support, an 8-page Quick-Start PDF, and <strong class="text-white">1-click browser screen sharing</strong> (<strong class="text-white">❓ Help → 🖥️ Share My Screen</strong>) defaulting to Read-Only Inspect Mode.</p>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">No credit card required—25 A.I. credits (75 with onboarding), up to 2 test events &amp; 2 test leagues (16-bowler Practice Mode cap; official exports unlock on upgrade). Includes direct email help and 1-click read-only screen sharing inside the app.</p>
           </details>
         </div>
       </div>
@@ -2493,7 +2429,7 @@
         </div>
       </div>
       <div class="bg-[#050A12] p-3 sm:p-5 flex justify-center max-h-[75vh] overflow-auto">
-        <img id="proofLightboxImg" src="" alt="" class="max-h-[68vh] w-auto rounded-xl border border-slate-800 object-contain" />
+        <img id="proofLightboxImg" alt="Prism tournament photo preview" class="max-h-[68vh] w-auto rounded-xl border border-slate-800 object-contain" />
       </div>
       <div class="px-5 py-3.5 bg-[#0D1725] border-t border-slate-800">
         <p id="proofLightboxCaption" class="text-xs sm:text-sm text-slate-300"></p>
