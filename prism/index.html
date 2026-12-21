@@ -771,7 +771,7 @@
               <div class="h-10 w-10 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 flex items-center justify-center text-lg">🔒</div>
               <h3 class="mt-4 font-display text-lg font-bold text-white">WinLABS, SMART &amp; One-Envelope Cash</h3>
               <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-                One-click Certified Results PDFs, One-Envelope bill-breakdown sheets, WinLABS packets, and USBC SMART CSVs.
+                One-click Certified Results PDFs, One-Envelope bill-breakdown sheets, WinLABS-ready keying packets, and USBC SMART CSVs.
               </p>
             </article>
           </div>
@@ -808,7 +808,7 @@
               <div class="h-10 w-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center text-lg">✨</div>
               <h3 class="mt-4 font-display text-lg font-bold text-white">BLS Migration, Rollover &amp; 2-Way Sync</h3>
               <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-                Import BLS PDFs/CSVs mid-season for W–L carryover, year-end average rollover, and 2-way BLS exports anytime.
+                Import BLS PDFs/CSVs mid-season for W–L carryover, year-end average rollover, and BLS-compatible CSV exports anytime.
               </p>
             </article>
 
@@ -1193,7 +1193,7 @@
                 <li>✓ 1 active league / season (free annual rollover)</li>
                 <li>✓ Full League Manager or Treasurer-Only Mode</li>
                 <li>✓ 100 Prism A.I. credits / month (Photo Scans &amp; Bylaws)</li>
-                <li>✓ League WinLABS CSV, Season Points &amp; BLS/Sync Import</li>
+                <li>✓ WinLABS-Ready Averages CSV, Season Points &amp; BLS/Sync Import</li>
                 <li>✓ Officer Logins &amp; Free Unlimited Bowler Hub ($0/mo)</li>
               </ul>
             </div>
@@ -1212,7 +1212,7 @@
               <ul class="mt-4 space-y-2.5 text-sm text-slate-300 border-t border-slate-800 pt-4">
                 <li>✓ Unlimited tournaments &amp; leagues (1 center)</li>
                 <li>✓ 250 Prism A.I. credits / month</li>
-                <li>✓ Season Points + League WinLABS CSV</li>
+                <li>✓ Season Points + WinLABS-Ready Averages CSV</li>
                 <li>✓ Online Entry Form &amp; Lobby Sponsor Rotator</li>
                 <li>✓ Unlimited Practice Mode, Brackets &amp; Free Bowler Hub</li>
               </ul>
@@ -1236,7 +1236,7 @@
                 <li>✓ 500 Prism A.I. credits / month</li>
                 <li>✓ 1-Click Post to FB, IG &amp; Website</li>
                 <li>✓ White-label seal &amp; Staff Join Code</li>
-                <li>✓ Tournament WinLABS, Youth SMART &amp; Season Points</li>
+                <li>✓ WinLABS Keying Packet, Youth SMART CSV &amp; Season Points</li>
               </ul>
             </div>
             <button type="button" onclick="selectPlan('Association Pro A.I. ($599 / year)')" class="mt-7 w-full py-3 px-4 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-extrabold text-sm shadow-cyber-cyan transition-all cursor-pointer">
@@ -1463,7 +1463,7 @@
                     <td class="py-3.5 px-4 text-center text-emerald-400 font-bold">✓</td>
                   </tr>
                   <tr class="hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3.5 px-5 font-medium text-white">League WinLABS Averages Export (.csv)</td>
+                    <td class="py-3.5 px-5 font-medium text-white">League WinLABS-Ready Averages Sheet &amp; CSV</td>
                     <td class="py-3.5 px-4 text-center text-emerald-400 font-bold bg-emerald-500/[0.03] border-r border-emerald-500/15">✓</td>
                     <td class="py-3.5 px-4 text-center text-slate-600">—</td>
                     <td class="py-3.5 px-4 text-center text-emerald-400 font-bold">✓</td>
@@ -1471,7 +1471,7 @@
                     <td class="py-3.5 px-4 text-center text-emerald-400 font-bold">✓</td>
                   </tr>
                   <tr class="hover:bg-slate-800/30 transition-colors">
-                    <td class="py-3.5 px-5 font-medium text-white">Tournament WinLABS &amp; Youth SMART Exports</td>
+                    <td class="py-3.5 px-5 font-medium text-white">Tournament WinLABS Keying Packet &amp; Youth SMART CSV</td>
                     <td class="py-3.5 px-4 text-center text-slate-600 bg-emerald-500/[0.03] border-r border-emerald-500/15">—</td>
                     <td class="py-3.5 px-4 text-center text-slate-600">—</td>
                     <td class="py-3.5 px-4 text-center text-slate-600">—</td>
@@ -1662,10 +1662,18 @@
 
           <details class="faq-item cyber-panel rounded-2xl p-5">
             <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-base">
+              <span>Does Prism send transmittal files directly to USBC WinLABS?</span>
+              <svg class="faq-chev w-5 h-5 text-cyan-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">No—WinLABS transmittal and database backup files are proprietary to USBC and cannot be generated by any third-party software. Prism exports <strong class="text-white">WinLABS-ready keying packets (Excel/PDF) and Final Averages CSVs</strong> sorted alphabetically in exact WinLABS screen order—with missing USBC ID alerts and &lt;21-game flags—so entering results or updating averages and running <em>New Transmittal</em> inside WinLABS takes minutes instead of hours.</p>
+          </details>
+
+          <details class="faq-item cyber-panel rounded-2xl p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-bold text-white text-base">
               <span>Can we export our data and leave anytime?</span>
               <svg class="faq-chev w-5 h-5 text-cyan-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Yes—Certified Results PDFs, USBC SMART CSVs, WinLABS Excel/PDF packets, and full BLS-compatible backups download in one click anytime.</p>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">Yes—Certified Results PDFs, USBC SMART CSVs, WinLABS-ready Excel/PDF keying packets, and full BLS-compatible CSV &amp; JSON backups download in one click anytime.</p>
           </details>
 
           <details class="faq-item cyber-panel rounded-2xl p-5">
@@ -1852,8 +1860,8 @@
       'league-standings': {
         img: 'assets/screen-league-standings.png?v=1',
         url: 'app.prismbowling.com · Prism Leagues: Standings & Highs',
-        title: 'USBC League Standings, Highs & 2-Way BLS Sync',
-        desc: 'Rolling USBC averages, team W–L points (7/4/8/Split/Match/Sport), season highs, printable QR Standing Sheets, and 1-click BLS import/export.'
+        title: 'League Standings, Highs & BLS-Compatible Exports',
+        desc: 'Rolling averages, team W–L points (7/4/8/Split/Match/Sport), season highs, printable QR Standing Sheets, and 1-click BLS CSV import/export.'
       },
       'league-treasurer': {
         img: 'assets/screen-league-treasurer.png?v=1',
