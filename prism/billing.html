@@ -1,473 +1,1296 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Billing &amp; Payment Options · Prism Bowling | Legacy Computing Services LLC</title>
-  <meta name="description" content="Choose your Prism Bowling bowling league or tournament plan and pay easily with PayPal (including credit/debit cards) or Venmo (@LegacyBrands)." />
+  <title>Billing &amp; Payment Options — Prism Bowling</title>
+  <meta name="description" content="Choose your Prism Bowling plan and pay securely with card, Apple Pay, Google Pay, PayPal, or Venmo (@LegacyBrands). Built by Legacy Computing Services LLC." />
   <link rel="canonical" href="https://legacycomputingservices.com/prism/billing.html" />
   <link rel="icon" href="assets/prism-favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="assets/prism-icon-192.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS (compiled static bundle) -->
-  <link rel="stylesheet" href="../assets/css/tailwind.css?v=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
+    :root {
+      --bg: #090e16;
+      --surface: #0f1623;
+      --surface-2: #141d2d;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --muted-2: #64748b;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --max: 1040px;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: #0B131E;
-      color: #F1F5F9;
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
-    .bg-cyber-matrix {
-      background-color: #0B131E;
-      background-image:
-        radial-gradient(circle at 78% 18%, rgba(24, 162, 214, 0.18), transparent 44%),
-        radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.10), transparent 45%),
-        linear-gradient(145deg, rgba(19, 30, 45, 0.92) 0%, rgba(11, 19, 30, 0.98) 100%);
+
+    .hidden { display: none !important; }
+    img, svg { display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .cyber-panel {
-      background: linear-gradient(155deg, rgba(24, 37, 56, 0.9), rgba(13, 22, 34, 0.96));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(203, 213, 225, 0.18);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 14, 22, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--text);
+      color: #08101a;
+    }
+    .btn-primary:hover:not(:disabled) { background: #dce8f5; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 12px;
+    }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .btn-lg {
+      padding: 12px 22px;
+      font-size: 15px;
+      border-radius: 12px;
+      width: 100%;
+    }
+    .btn-paypal {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #ffc439;
+      color: #003087;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+    }
+    .btn-paypal:hover { background: #f2ba36; }
+    .btn-venmo {
+      flex: 1;
+      min-width: 150px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #008cff;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      border: none;
+    }
+    .btn-venmo:hover { background: #0074d9; }
+
+    /* Page layout */
+    main {
+      padding: 56px 0 80px;
+    }
+    .page-intro {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1, h2, h3 {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .page-intro h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+    }
+    .page-intro p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Card panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .step-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .panel-head h2 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .panel-head p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 580px;
+    }
+    .summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-strong);
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-pill strong { color: var(--text); font-weight: 600; }
+    .summary-pill strong.accent-ok { color: var(--ok); }
+
+    /* Step 1 Plan Picker */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .plan-btn {
+      text-align: left;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .plan-btn:hover { border-color: var(--line-strong); }
     .plan-btn[aria-pressed="true"] {
-      border-color: #18A2D6;
-      background: rgba(24, 162, 214, 0.14);
-      box-shadow: 0 0 24px -8px rgba(24, 162, 214, 0.55);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .plan-btn .p-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .plan-btn[aria-pressed="true"] .p-tag { color: var(--accent); }
+    .plan-btn .p-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .plan-btn .p-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .plan-btn .p-price span {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .plan-btn .p-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Promo row */
+    .promo-row {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .promo-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .promo-title span { font-weight: 400; color: var(--muted-2); }
+    .promo-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .promo-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .promo-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .promo-feedback {
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .text-emerald-300 { color: var(--ok); }
+    .text-amber-300 { color: var(--warn); }
+
+    /* Inputs */
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .input {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 10px;
+      background: #0a101b;
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .input:focus { border-color: var(--accent); }
+    .input::placeholder { color: var(--muted-2); }
+    .input-promo {
+      width: 180px;
+      text-transform: uppercase;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+
+    /* Instant Checkout Box */
+    .instant-box {
+      margin-bottom: 20px;
+      padding: 24px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .instant-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .instant-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ok);
+      margin-bottom: 6px;
+    }
+    .instant-head h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .instant-head p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .instant-price {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ok);
+      white-space: nowrap;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .checkout-split {
+      display: grid;
+      grid-template-columns: minmax(0, 420px) 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .checkout-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .or-divider {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+      text-align: center;
+    }
+    .paypal-wrap {
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .checkout-notes {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .checkout-notes-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-badge {
+      background: #fff;
+      border-radius: 4px;
+      padding: 3px 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1;
+      height: 22px;
+    }
+    .card-badge.amex {
+      background: #006fcf;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .check-list li {
+      position: relative;
+      padding-left: 18px;
+      line-height: 1.5;
+    }
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .check-list strong { color: var(--text); font-weight: 600; }
+
+    .status-msg {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--warn);
+    }
+
+    /* Success boxes */
+    .success-box {
+      padding: 20px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.07);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .success-box h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ok);
+    }
+    .success-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .creds-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0a101b;
+      border: 1px solid var(--line-strong);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .creds-box strong.pass { color: var(--ok); }
+
+    /* Board invoice bar */
+    .invoice-bar {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .invoice-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 580px;
+    }
+    .invoice-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .invoice-info h3 { font-size: 15px; font-weight: 600; }
+    .invoice-info p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .invoice-info strong { color: var(--text); }
+
+    /* Manual pay details */
+    .manual-details {
+      margin-top: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.015);
+      overflow: hidden;
+    }
+    .manual-details summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .manual-details summary::-webkit-details-marker { display: none; }
+    .manual-details summary:hover { color: var(--text); }
+    .manual-details summary strong { color: var(--text); }
+    .manual-details .toggle-hide { display: none; }
+    .manual-details[open] .toggle-show { display: none; }
+    .manual-details[open] .toggle-hide { display: inline; }
+    .manual-body {
+      padding: 18px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pay-card {
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pay-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+    .logo-pill-tag {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .muted-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .pay-card p {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0a101b;
+      border: 1px solid var(--line);
+    }
+    .copy-label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-2);
+    }
+    .copy-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--text);
+      word-break: break-all;
+      user-select: all;
+    }
+    .venmo-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .venmo-qr {
+      width: 96px;
+      height: 96px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .venmo-handle {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #60b6ff;
+      user-select: all;
+    }
+    .venmo-amount {
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .venmo-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Trust bar */
+    .trust-bar {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .trust-merchant {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .trust-merchant svg { color: var(--ok); }
+    .trust-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    /* Form footer */
+    .form-space {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+    }
+    .form-foot p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .form-foot a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 56px;
+      color: var(--muted-2);
+      font-size: 13px;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+    .footer-brand img { width: 26px; height: auto; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-legal {
+      margin-top: 22px;
+      text-align: center;
+      line-height: 1.6;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .checkout-split { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .manual-body { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .panel { padding: 22px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .plan-grid { grid-template-columns: 1fr; }
+      .promo-controls { align-items: flex-start; width: 100%; }
+      .input-promo { width: 100%; flex: 1; }
+      .promo-inline { width: 100%; }
+      .venmo-row { flex-direction: column; align-items: flex-start; }
+      .nav-actions .btn-ghost { display: none; }
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-white bg-cyber-matrix min-h-screen">
+<body>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0B131E]/90 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex h-16 sm:h-20 items-center justify-between gap-4">
-        <a href="index.html" class="flex items-center gap-3 group">
-          <img src="assets/prism-icon-192.png" alt="Prism Bowling logo" class="w-10 h-10 rounded-xl border border-cyan-400/40 bg-slate-900 shadow-lg" />
-          <div>
-            <div class="font-display font-bold text-white text-base sm:text-lg leading-tight">Prism Bowling Billing</div>
-            <div class="text-[11px] font-mono text-cyan-300 tracking-wide">LEGACY COMPUTING SERVICES LLC</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="index.html#pricing" class="py-2 px-3.5 rounded-xl border border-slate-700 hover:border-cyan-400/60 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-colors">
-            ← Back to Prism Bowling
-          </a>
-          <a href="https://app.prismbowling.com/start" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center py-2 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm transition-all">
-            🚀 Start 14-Day Free Trial
-          </a>
-        </div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <img src="assets/prism-icon-192.png" alt="Prism Bowling" />
+        <span>Prism Bowling</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./#bowlers">For Bowlers</a>
+        <a href="./#organizers">For Organizers</a>
+        <a href="./#proof">In the Field</a>
+        <a href="./#pricing">Pricing</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://app.prismbowling.com/" target="_blank" rel="noopener noreferrer">Sign In</a>
+        <a class="btn btn-primary" href="https://app.prismbowling.com/start" target="_blank" rel="noopener noreferrer">Start Free</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
-
-    <!-- Page Intro -->
-    <div class="text-center max-w-2xl mx-auto">
-      <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 font-mono text-[11px] uppercase tracking-wider">Simple, Honest Billing · $0 Per Bowler</span>
-      <h1 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-        Prism Bowling Billing &amp; Payment Options
-      </h1>
-      <p class="mt-2.5 text-sm sm:text-base text-slate-300">
-        Pick your plan, choose the payment method that works best for you or your board, and confirm below so we can unlock your account right away.
+  <main class="container">
+    <div class="page-intro">
+      <span class="eyebrow">Billing &amp; Checkout</span>
+      <h1>Simple, flat pricing.</h1>
+      <p>
+        Pick a plan, pay the way that works best for you or your board, and unlock your workspace. Always free for bowlers.
       </p>
     </div>
 
-    <!-- Step 1: Select Plan -->
-    <section id="step1Section" class="cyber-panel rounded-3xl p-6 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Step 1</span>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Pick Your Plan</h2>
-        </div>
-        <div class="text-xs sm:text-sm text-slate-300 bg-slate-950/70 border border-slate-800 rounded-xl px-3.5 py-2">
-          Selected: <strong id="selectedPlanBadge" class="text-cyan-300">Association Pro A.I. — $599 / year</strong>
-        </div>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3" id="planPickerGrid">
-        <button type="button" class="plan-btn text-left rounded-2xl p-4 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/60 transition-all cursor-pointer" data-plan="league" aria-pressed="false">
-          <div class="text-[10.5px] font-mono uppercase text-emerald-300">1 Active League</div>
-          <div class="mt-1 font-display font-bold text-white text-sm">Independent League</div>
-          <div class="mt-2 text-lg font-extrabold text-white">$149<span class="text-xs font-normal text-slate-400">/yr</span></div>
-          <div class="text-[11px] text-emerald-300 font-semibold">Free rollover · $0/bowler</div>
-        </button>
-
-        <button type="button" class="plan-btn text-left rounded-2xl p-4 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/60 transition-all cursor-pointer" data-plan="center" aria-pressed="false">
-          <div class="text-[10.5px] font-mono uppercase text-slate-400">1 Bowling Center</div>
-          <div class="mt-1 font-display font-bold text-white text-sm">Center Standard</div>
-          <div class="mt-2 text-lg font-extrabold text-white">$299<span class="text-xs font-normal text-slate-400">/yr</span></div>
-          <div class="text-[11px] text-slate-400">Unlimited events &amp; leagues</div>
-        </button>
-
-        <button type="button" class="plan-btn text-left rounded-2xl p-4 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/60 transition-all cursor-pointer" data-plan="association" aria-pressed="true">
-          <div class="text-[10.5px] font-mono uppercase text-cyan-300">Most Popular</div>
-          <div class="mt-1 font-display font-bold text-white text-sm">Association Pro A.I.</div>
-          <div class="mt-2 text-lg font-extrabold text-white">$599<span class="text-xs font-normal text-slate-400">/yr</span></div>
-          <div class="text-[11px] text-slate-400">USBC Associations</div>
-        </button>
-
-        <button type="button" class="plan-btn text-left rounded-2xl p-4 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/60 transition-all cursor-pointer" data-plan="enterprise" aria-pressed="false">
-          <div class="text-[10.5px] font-mono uppercase text-amber-300">State / Multi</div>
-          <div class="mt-1 font-display font-bold text-white text-sm">State &amp; Enterprise</div>
-          <div class="mt-2 text-lg font-extrabold text-white">$1,199<span class="text-xs font-normal text-slate-400">/yr</span></div>
-          <div class="text-[11px] text-slate-400">Custom domain included</div>
-        </button>
-
-        <button type="button" class="plan-btn text-left rounded-2xl p-4 border border-slate-700 bg-slate-900/70 hover:border-cyan-400/60 transition-all cursor-pointer" data-plan="event" aria-pressed="false">
-          <div class="text-[10.5px] font-mono uppercase text-slate-400">Single Event</div>
-          <div class="mt-1 font-display font-bold text-white text-sm">Single-Event Pass</div>
-          <div class="mt-2 text-lg font-extrabold text-white">$49<span class="text-xs font-normal text-slate-400">/event</span></div>
-          <div class="text-[11px] text-slate-400">1 full event + Online Entry</div>
-        </button>
-      </div>
-
-      <!-- Optional Promo / Partner Code -->
-      <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider font-mono">Promo / Partner Code <span class="text-slate-400 font-normal">(optional)</span></div>
-          <p class="text-xs text-slate-400 mt-0.5">Have a code from our team? Apply it before checking out.</p>
-        </div>
-        <div class="flex flex-col sm:items-end gap-1.5 w-full sm:w-auto">
-          <div class="flex items-center gap-2">
-            <input id="promoCodeInput" type="text" maxlength="32" placeholder="Enter code" class="w-44 sm:w-48 px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-cyan-400 outline-none text-xs sm:text-sm font-mono uppercase text-white" />
-            <button type="button" id="btnApplyPromo" class="py-2 px-3.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-bold text-xs cursor-pointer transition-colors">Apply</button>
-            <button type="button" id="btnClearPromo" class="hidden py-2 px-2.5 rounded-xl border border-slate-700 hover:border-slate-500 text-slate-300 text-xs cursor-pointer">Clear</button>
-          </div>
-          <div id="promoFeedback" class="hidden text-xs font-semibold"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Step 2: Accepted Payment Methods -->
-    <section class="cyber-panel rounded-3xl p-6 sm:p-8">
-      <div id="step2Header" class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Step 2</span>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Accepted Payment Methods</h2>
-          <p class="mt-1 text-sm text-slate-300">Pay instantly with <strong class="text-white">PayPal</strong> (including credit/debit cards) or <strong class="text-white">Venmo</strong> for fast digital activation.</p>
-        </div>
-        <div class="text-xs sm:text-sm text-slate-300 bg-slate-950/75 border border-cyan-500/35 rounded-xl px-4 py-2 shrink-0">
-          Total Due: <strong id="step2AmountBadge" class="text-emerald-300 font-mono">$599 / year</strong>
-        </div>
-      </div>
-
-      <!-- Automated PayPal + Venmo + Card Smart Checkout (auto-enabled when server PayPal credentials are active) -->
-      <div id="instantCheckoutBox" class="hidden mb-5 rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-emerald-500/15 via-slate-900/90 to-cyan-500/10 border border-emerald-400/50 space-y-5 shadow-lg">
-        <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="stack">
+      <!-- Step 1: Select Plan -->
+      <section id="step1Section" class="panel">
+        <div class="panel-head">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">⚡ Instant Automated Checkout</span>
-            <h3 class="mt-1.5 font-display text-lg sm:text-xl font-bold text-white">Pay Online &amp; Unlock Prism Bowling Immediately</h3>
-            <p class="text-xs sm:text-sm text-slate-300">Your workspace, plan features, and official email receipt are activated automatically the moment checkout completes.</p>
+            <span class="step-label">Step 1</span>
+            <h2>Pick your plan</h2>
           </div>
-          <div class="text-xs sm:text-sm font-mono font-bold text-emerald-300 bg-slate-950/80 border border-emerald-400/35 px-3.5 py-1.5 rounded-xl shrink-0">
-            <span data-plan-price>$599 / year</span>
+          <div class="summary-pill">
+            Selected: <strong id="selectedPlanBadge">Association Pro — $599 / year</strong>
           </div>
         </div>
 
-        <div id="instantCheckoutForm" class="space-y-4">
-          <div class="grid sm:grid-cols-3 gap-3">
-            <div>
-              <label for="icName" class="block text-xs font-semibold text-slate-300 mb-1">Your Name *</label>
-              <input id="icName" type="text" placeholder="Jane Smith" class="w-full px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+        <div class="plan-grid" id="planPickerGrid">
+          <button type="button" class="plan-btn" data-plan="league" aria-pressed="false">
+            <span class="p-tag">1 Active League</span>
+            <span class="p-name">Independent League</span>
+            <span class="p-price">$149 <span>/ yr</span></span>
+            <span class="p-note">Free season rollover</span>
+          </button>
+
+          <button type="button" class="plan-btn" data-plan="center" aria-pressed="false">
+            <span class="p-tag">1 Bowling Center</span>
+            <span class="p-name">Center Standard</span>
+            <span class="p-price">$299 <span>/ yr</span></span>
+            <span class="p-note">Unlimited events &amp; leagues</span>
+          </button>
+
+          <button type="button" class="plan-btn" data-plan="association" aria-pressed="true">
+            <span class="p-tag">Most Popular</span>
+            <span class="p-name">Association Pro</span>
+            <span class="p-price">$599 <span>/ yr</span></span>
+            <span class="p-note">Multi-center associations</span>
+          </button>
+
+          <button type="button" class="plan-btn" data-plan="enterprise" aria-pressed="false">
+            <span class="p-tag">State &amp; Tour</span>
+            <span class="p-name">State &amp; Enterprise</span>
+            <span class="p-price">$1,199 <span>/ yr</span></span>
+            <span class="p-note">Custom domain included</span>
+          </button>
+
+          <button type="button" class="plan-btn" data-plan="event" aria-pressed="false">
+            <span class="p-tag">Single Event</span>
+            <span class="p-name">Single-Event Pass</span>
+            <span class="p-price">$49 <span>/ event</span></span>
+            <span class="p-note">1 tournament, start to finish</span>
+          </button>
+        </div>
+
+        <!-- Optional Promo / Partner Code -->
+        <div class="promo-row">
+          <div>
+            <div class="promo-title">Promo or partner code <span>(optional)</span></div>
+            <p class="promo-sub">Have a code from our team? Apply it before checking out.</p>
+          </div>
+          <div class="promo-controls">
+            <div class="promo-inline">
+              <input id="promoCodeInput" type="text" maxlength="32" placeholder="Enter code" class="input input-promo" aria-label="Promo or partner code" />
+              <button type="button" id="btnApplyPromo" class="btn btn-secondary btn-sm">Apply</button>
+              <button type="button" id="btnClearPromo" class="hidden btn btn-ghost btn-sm">Clear</button>
             </div>
+            <div id="promoFeedback" class="hidden promo-feedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Accepted Payment Methods -->
+      <section class="panel">
+        <div id="step2Header" class="panel-head">
+          <div>
+            <span class="step-label">Step 2</span>
+            <h2>Choose how to pay</h2>
+            <p>Pay online with card, PayPal, or Venmo — or request a PDF invoice for board approval.</p>
+          </div>
+          <div class="summary-pill">
+            Total due: <strong id="step2AmountBadge" class="accent-ok mono">$599 / year</strong>
+          </div>
+        </div>
+
+        <!-- Automated Stripe + PayPal + Venmo Checkout (auto-enabled when server credentials are active) -->
+        <div id="instantCheckoutBox" class="hidden instant-box">
+          <div class="instant-head">
             <div>
-              <label for="icEmail" class="block text-xs font-semibold text-slate-300 mb-1">Account Email *</label>
-              <input id="icEmail" type="email" placeholder="you@yourcenter.com" class="w-full px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+              <span class="instant-badge">Instant checkout</span>
+              <h3>Pay online and unlock Prism immediately</h3>
+              <p>Your workspace, plan features, and email receipt are activated as soon as payment completes.</p>
             </div>
-            <div>
-              <label for="icOrg" class="block text-xs font-semibold text-slate-300 mb-1">Bowling Center / League / Assoc. *</label>
-              <input id="icOrg" type="text" placeholder="Forest Hill Lanes" class="w-full px-3 py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+            <div class="instant-price mono">
+              <span data-plan-price>$599 / year</span>
             </div>
           </div>
 
-          <div class="grid md:grid-cols-[minmax(0,420px)_1fr] gap-5 items-start">
-            <div class="space-y-3">
-              <div id="icStripeWrap" class="hidden space-y-2">
-                <button type="button" id="icStripeBtn" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#18A2D6] to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-cyber-cyan transition-all cursor-pointer">
-                  Pay <span data-plan-price>$599 / year</span> with Card, Apple Pay, or Google Pay
-                </button>
-                <div class="text-[11px] font-mono text-slate-400 text-center">Powered by Stripe &middot; Instant workspace unlock</div>
+          <div id="instantCheckoutForm" class="stack" style="gap: 16px;">
+            <div class="grid-3">
+              <div class="field">
+                <label for="icName">Your Name *</label>
+                <input id="icName" type="text" placeholder="Jane Smith" class="input" />
               </div>
-              <div id="icOrDivider" class="hidden text-[11px] font-mono uppercase tracking-wider text-slate-400 text-center">
-                Or pay with PayPal / Venmo
+              <div class="field">
+                <label for="icEmail">Account Email *</label>
+                <input id="icEmail" type="email" placeholder="you@yourcenter.com" class="input" />
               </div>
-              <div id="icPaypalCard" class="hidden bg-white rounded-xl p-3.5 shadow-md">
-                <div id="icPaypalButtons" class="min-h-[46px]"></div>
+              <div class="field">
+                <label for="icOrg">Bowling Center / League / Assoc. *</label>
+                <input id="icOrg" type="text" placeholder="Forest Hill Lanes" class="input" />
               </div>
             </div>
-            <div class="rounded-xl p-4 sm:p-5 bg-slate-950/65 border border-slate-700/75 space-y-3">
-              <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Instant Activation · Accepted Cards</div>
-              <div class="flex flex-wrap items-center gap-1.5" aria-label="Accepted cards">
-                <span class="bg-white rounded px-2 py-0.5 inline-flex items-center shadow-sm" title="Visa">
-                  <svg class="h-3.5 w-auto" viewBox="0 0 42 14" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visa">
-                    <text x="1" y="11.5" fill="#1A1F71" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="900" font-style="italic" font-size="12" letter-spacing="0.4">VISA</text>
+
+            <div class="checkout-split">
+              <div class="checkout-actions">
+                <div id="icStripeWrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+                  <button type="button" id="icStripeBtn" class="btn btn-primary btn-lg">
+                    Pay <span data-plan-price>$599 / year</span> with Card, Apple Pay, or Google Pay
+                  </button>
+                  <div class="mono" style="font-size:11px;color:var(--muted-2);text-align:center;">Powered by Stripe · Instant workspace unlock</div>
+                </div>
+                <div id="icOrDivider" class="hidden or-divider">Or pay with PayPal / Venmo</div>
+                <div id="icPaypalCard" class="hidden paypal-wrap">
+                  <div id="icPaypalButtons" style="min-height:46px;"></div>
+                </div>
+              </div>
+              <div class="checkout-notes">
+                <div class="checkout-notes-title">Accepted cards &amp; what's included</div>
+                <div class="card-badges" aria-label="Accepted cards">
+                  <span class="card-badge" title="Visa">
+                    <svg height="12" viewBox="0 0 42 14" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visa">
+                      <text x="1" y="11.5" fill="#1A1F71" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="900" font-style="italic" font-size="12" letter-spacing="0.4">VISA</text>
+                    </svg>
+                  </span>
+                  <span class="card-badge" title="Mastercard">
+                    <svg height="12" viewBox="0 0 24 14" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mastercard">
+                      <circle cx="8" cy="7" r="6" fill="#EB001B" />
+                      <circle cx="15" cy="7" r="6" fill="#F79E1B" fill-opacity="0.88" />
+                    </svg>
+                    <span>Mastercard</span>
+                  </span>
+                  <span class="card-badge amex" title="American Express">AMEX</span>
+                  <span class="card-badge" title="Discover">
+                    <span>DISC</span>
+                    <span style="width:7px;height:7px;border-radius:999px;background:#FF6000;display:inline-block;"></span>
+                    <span>VER</span>
+                  </span>
+                </div>
+                <ul class="check-list">
+                  <li><strong>Instant unlock</strong> — existing trials convert immediately and new buyers receive login credentials right away.</li>
+                  <li><strong>Official email receipt</strong> sent for board or league records.</li>
+                  <li><strong>No surprise auto-renewals</strong> — flat annual billing with $0 per bowler.</li>
+                </ul>
+              </div>
+            </div>
+
+            <p id="icStatus" class="hidden status-msg"></p>
+          </div>
+
+          <div id="icSuccessBox" class="hidden success-box">
+            <h3>Payment confirmed — Prism Bowling is unlocked.</h3>
+            <p id="icSuccessSummary"></p>
+            <div id="icCredsBox" class="hidden creds-box">
+              <div>Join Code: <strong id="icOutCode"></strong></div>
+              <div>Username: <strong id="icOutUser"></strong></div>
+              <div>Temp Password: <strong id="icOutPass" class="pass"></strong></div>
+            </div>
+            <div>
+              <a id="icOpenPrismBtn" href="https://app.prismbowling.com/?onboarding=1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Open your Prism Bowling workspace →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital Board Invoice Bar -->
+        <div id="boardInvoiceBar" class="invoice-bar">
+          <div class="invoice-info">
+            <span class="invoice-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <div>
+              <h3>Digital board invoice</h3>
+              <p>Need a formal PDF invoice for your board or treasurer before paying? We'll email one for <strong data-plan-price>$599 / year</strong>.</p>
+            </div>
+          </div>
+          <button type="button" id="btnPickInvoice" class="btn btn-secondary">Request PDF invoice ↓</button>
+        </div>
+
+        <!-- Manual Venmo QR / Direct PayPal Transfer -->
+        <details id="manualPayFallback" open class="manual-details">
+          <summary>
+            <span>Prefer to scan the <strong>@LegacyBrands</strong> Venmo QR code or send directly via PayPal?</span>
+            <span class="mono toggle-show" style="font-size:11px;color:var(--muted-2);">Show options</span>
+            <span class="mono toggle-hide" style="font-size:11px;color:var(--muted-2);">Hide</span>
+          </summary>
+          <div class="manual-body">
+            <!-- 1. Manual PayPal Transfer -->
+            <div class="pay-card">
+              <div>
+                <div class="pay-card-head">
+                  <div class="logo-pill" aria-label="PayPal">
+                    <svg height="18" viewBox="0 0 112 30" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PayPal logo">
+                      <path d="M9.4 4.2H16.6C20.5 4.2 22.8 6.1 22.1 10.1C21.3 15 17.7 17.3 13.5 17.3H10.9L9.4 25.6H4.7L9.4 4.2Z" fill="#003087" />
+                      <path d="M13.2 8.7H19.4C22.9 8.7 25 10.4 24.3 14.1C23.5 18.6 20.1 20.8 16.1 20.8H13.7L12.3 28.4H7.9L13.2 8.7Z" fill="#0070BA" opacity="0.92" />
+                      <text x="31" y="21.5" fill="#003087" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-style="italic" font-size="18" letter-spacing="-0.4">Pay</text>
+                      <text x="64" y="21.5" fill="#0070BA" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-style="italic" font-size="18" letter-spacing="-0.4">Pal</text>
+                    </svg>
+                  </div>
+                  <span class="muted-tag">Direct transfer</span>
+                </div>
+
+                <a href="https://www.paypal.com/myaccount/transfer/homepage" target="_blank" rel="noopener noreferrer" class="btn btn-paypal">
+                  <svg height="15" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M6.8 2H14.5C18.7 2 21.1 4.1 20.3 8.4C19.5 13.5 15.6 16.1 11.1 16.1H8.4L6.8 24.5H2.1L6.8 2Z" fill="#003087" />
+                    <path d="M10.4 6.7H17.3C21.1 6.7 23.3 8.6 22.6 12.6C21.8 17.3 18.1 19.7 13.9 19.7H11.4L9.9 25.5H5.5L10.4 6.7Z" fill="#0070BA" />
                   </svg>
-                </span>
-                <span class="bg-white rounded px-1.5 py-0.5 inline-flex items-center gap-1 shadow-sm" title="Mastercard">
-                  <svg class="h-3.5 w-auto" viewBox="0 0 24 14" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mastercard">
-                    <circle cx="8" cy="7" r="6" fill="#EB001B"/>
-                    <circle cx="15" cy="7" r="6" fill="#F79E1B" fill-opacity="0.88"/>
-                  </svg>
-                  <span class="text-[9.5px] font-bold text-slate-800 tracking-tight">Mastercard</span>
-                </span>
-                <span class="bg-[#006FCF] rounded px-2 py-0.5 inline-flex items-center shadow-sm" title="American Express">
-                  <span class="text-[9.5px] font-extrabold text-white tracking-wider">AMEX</span>
-                </span>
-                <span class="bg-white rounded px-2 py-0.5 inline-flex items-center gap-0.5 shadow-sm" title="Discover">
-                  <span class="text-[9.5px] font-extrabold text-slate-900 tracking-tight">DISC</span>
-                  <span class="w-2 h-2 rounded-full bg-[#FF6000] inline-block"></span>
-                  <span class="text-[9.5px] font-extrabold text-slate-900 tracking-tight">VER</span>
-                </span>
+                  <span>Pay <span data-plan-price>$599 / year</span> with PayPal ↗</span>
+                </a>
+
+                <p>Send manually via PayPal and include your center or league name in the note, then confirm in Step 3 below.</p>
               </div>
-              <ul class="space-y-1.5 text-xs text-slate-300 leading-relaxed">
-                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong class="text-white">Instant workspace unlock</strong> — existing trials convert immediately and new buyers receive login credentials on-screen and by email.</span></li>
-                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong class="text-white">Official email receipt</strong> sent right after payment for board or league records.</span></li>
-                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong class="text-white">No surprise auto-renewals</strong> — flat annual billing with $0 per bowler.</span></li>
-              </ul>
+
+              <div class="copy-box">
+                <div style="min-width:0;">
+                  <span class="copy-label">PayPal Account Email</span>
+                  <span class="copy-val">scott@legacycomputingservices.com</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm btn-copy" data-copy="scott@legacycomputingservices.com">Copy</button>
+              </div>
+            </div>
+
+            <!-- 2. Manual Venmo Business QR -->
+            <div class="pay-card">
+              <div>
+                <div class="pay-card-head">
+                  <div class="logo-pill" aria-label="Venmo Business">
+                    <svg height="18" viewBox="0 0 96 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venmo logo">
+                      <text x="2" y="18.5" fill="#008CFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-style="italic" font-size="20" letter-spacing="-0.6">venmo</text>
+                    </svg>
+                    <span class="logo-pill-tag">Business</span>
+                  </div>
+                  <span class="muted-tag">Scan QR</span>
+                </div>
+
+                <div class="venmo-row">
+                  <div style="text-align:center;">
+                    <img src="assets/venmo-qr.png?v=2" alt="Scan to pay @LegacyBrands on Venmo" class="venmo-qr" />
+                    <div class="mono" style="margin-top:4px;font-size:10px;color:var(--muted-2);">Scan to pay</div>
+                  </div>
+                  <div style="min-width:0;">
+                    <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted-2);">Venmo Handle</div>
+                    <div class="venmo-handle">@LegacyBrands</div>
+                    <div class="venmo-amount">Amount: <span data-plan-price>$599 / year</span></div>
+                    <p>Include your bowling center, league, or association name in the note so we match it right away.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venmo-btns">
+                <a href="https://venmo.com/u/LegacyBrands" target="_blank" rel="noopener noreferrer" class="btn btn-venmo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M18.9 3.5C19.6 4.7 19.9 5.9 19.9 7.4C19.9 12.2 15.8 18.5 12.5 22.8H5.8L3.1 4.4L9.2 3.8L10.6 15.1C11.9 13 13.5 9.7 13.5 7.4C13.5 5.9 13.2 4.8 12.7 3.9L18.9 3.5Z" fill="#FFFFFF" />
+                  </svg>
+                  <span>Pay with Venmo ↗</span>
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm btn-copy" data-copy="@LegacyBrands">Copy @LegacyBrands</button>
+              </div>
             </div>
           </div>
+        </details>
 
-          <p id="icStatus" class="hidden text-xs font-semibold text-amber-300"></p>
-        </div>
-
-        <div id="icSuccessBox" class="hidden rounded-xl p-4 bg-slate-950/90 border border-emerald-400/50 space-y-2.5">
-          <div class="text-base font-display font-bold text-emerald-300">🎉 Payment Confirmed &amp; Prism Bowling Unlocked!</div>
-          <p id="icSuccessSummary" class="text-xs sm:text-sm text-slate-200"></p>
-          <div id="icCredsBox" class="hidden rounded-lg bg-slate-900 border border-slate-700 p-3 font-mono text-xs text-cyan-200 space-y-1">
-            <div>Join Code: <strong id="icOutCode" class="text-white"></strong></div>
-            <div>Username: <strong id="icOutUser" class="text-white"></strong></div>
-            <div>Temp Password: <strong id="icOutPass" class="text-emerald-300"></strong></div>
-          </div>
-          <div class="pt-1">
-            <a id="icOpenPrismBtn" href="https://app.prismbowling.com/?onboarding=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-extrabold text-xs sm:text-sm">
-              🚀 Open Your Unlocked Prism Bowling Workspace →
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Digital Board Invoice Bar -->
-      <div id="boardInvoiceBar" class="rounded-2xl p-4 sm:px-5 bg-slate-900/75 border border-slate-700/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-start sm:items-center gap-3">
-          <span class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-600/80 flex items-center justify-center shrink-0 text-cyan-300">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="8" y1="13" x2="16" y2="13"/>
-              <line x1="8" y1="17" x2="13" y2="17"/>
+        <!-- Verified Merchant Trust Bar -->
+        <div class="trust-bar">
+          <div class="trust-merchant">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
-          </span>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="font-display text-sm sm:text-base font-bold text-white">Digital Board Invoice</h3>
-              <span class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-200 text-[10px] font-semibold uppercase tracking-wider">Board Approval</span>
-            </div>
-            <p class="text-xs text-slate-300 mt-0.5">Need a formal PDF invoice for your board or treasurer before paying? We'll email one for <strong class="text-white" data-plan-price>$599 / year</strong> right away.</p>
+            <span>Merchant: <strong>Legacy Computing Services LLC</strong></span>
+          </div>
+          <div class="trust-items">
+            <span>Fast activation</span>
+            <span>·</span>
+            <span>$0 per bowler</span>
+            <span>·</span>
+            <span>Email receipt included</span>
           </div>
         </div>
-        <button type="button" id="btnPickInvoice" class="py-2.5 px-4 rounded-xl border border-slate-600 hover:border-cyan-400 text-xs font-bold text-white bg-slate-800 hover:bg-slate-700 transition-colors cursor-pointer shrink-0">
-          Request Digital PDF Invoice ↓
-        </button>
-      </div>
+      </section>
 
-      <!-- Manual Venmo QR / Direct PayPal Transfer (collapsed automatically once live buttons load) -->
-      <details id="manualPayFallback" open class="mt-4 group rounded-2xl border border-slate-800 bg-slate-950/45 overflow-hidden">
-        <summary class="px-5 py-3.5 cursor-pointer select-none flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors">
-          <span>📱 Prefer to scan the <strong class="text-cyan-300">@LegacyBrands</strong> Venmo QR code or send manually via PayPal?</span>
-          <span class="text-slate-400 font-mono text-[11px] group-open:hidden">Show Options ▾</span>
-          <span class="text-slate-400 font-mono text-[11px] hidden group-open:inline">Hide ▴</span>
-        </summary>
-        <div class="px-5 pb-5 pt-2 grid md:grid-cols-2 gap-4 border-t border-slate-800/80">
-          <!-- 1. Manual PayPal Transfer -->
-          <div class="rounded-2xl p-5 bg-gradient-to-br from-[#003087]/25 via-slate-900/85 to-[#0070BA]/15 border border-sky-400/45 flex flex-col justify-between gap-4 shadow-lg">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg shadow-sm" aria-label="PayPal">
-                  <svg class="h-5 w-auto" viewBox="0 0 112 30" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PayPal logo">
-                    <path d="M9.4 4.2H16.6C20.5 4.2 22.8 6.1 22.1 10.1C21.3 15 17.7 17.3 13.5 17.3H10.9L9.4 25.6H4.7L9.4 4.2Z" fill="#003087"/>
-                    <path d="M13.2 8.7H19.4C22.9 8.7 25 10.4 24.3 14.1C23.5 18.6 20.1 20.8 16.1 20.8H13.7L12.3 28.4H7.9L13.2 8.7Z" fill="#0070BA" opacity="0.92"/>
-                    <text x="31" y="21.5" fill="#003087" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-style="italic" font-size="18" letter-spacing="-0.4">Pay</text>
-                    <text x="64" y="21.5" fill="#0070BA" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-style="italic" font-size="18" letter-spacing="-0.4">Pal</text>
-                  </svg>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-200 text-[11px] font-bold uppercase tracking-wider">Direct Transfer</span>
-              </div>
+      <!-- Step 3: Request Board Invoice or Confirm Manual Payment -->
+      <section id="confirmBox" class="panel">
+        <div class="panel-head" style="margin-bottom:20px;">
+          <div>
+            <span class="step-label">Step 3</span>
+            <h2>Request a board invoice or confirm manual transfer</h2>
+            <p>Instant online checkout above unlocks Prism automatically with no form needed. Use this form only for a PDF invoice or after sending a manual Venmo or PayPal transfer.</p>
+          </div>
+        </div>
 
-              <a href="https://www.paypal.com/myaccount/transfer/homepage" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#FFC439] hover:bg-[#F2BA36] text-[#003087] font-extrabold text-sm shadow-md transition-all inline-flex items-center justify-center gap-2.5">
-                <svg class="h-4 w-auto shrink-0" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M6.8 2H14.5C18.7 2 21.1 4.1 20.3 8.4C19.5 13.5 15.6 16.1 11.1 16.1H8.4L6.8 24.5H2.1L6.8 2Z" fill="#003087"/>
-                  <path d="M10.4 6.7H17.3C21.1 6.7 23.3 8.6 22.6 12.6C21.8 17.3 18.1 19.7 13.9 19.7H11.4L9.9 25.5H5.5L10.4 6.7Z" fill="#0070BA"/>
-                </svg>
-                <span>Pay <span data-plan-price>$599 / year</span> with PayPal ↗</span>
-              </a>
-
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Send manually via PayPal and include your center or league name in the note, then confirm in Step 3 below.
-              </p>
+        <form id="billingConfirmForm" class="form-space">
+          <div class="grid-2">
+            <div class="field">
+              <label for="bName">Your Name *</label>
+              <input id="bName" type="text" required placeholder="Jane Smith" class="input" />
             </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-950/75 border border-slate-700/80 px-3 py-2">
-              <div class="min-w-0">
-                <span class="block text-[10px] font-mono uppercase text-slate-400">PayPal Account Email</span>
-                <span class="font-mono text-xs sm:text-[13px] font-bold text-cyan-200 select-all break-all">scott@legacycomputingservices.com</span>
-              </div>
-              <button type="button" class="btn-copy py-1.5 px-3 rounded-lg border border-slate-600 hover:border-sky-400 text-xs font-semibold text-white bg-slate-900 cursor-pointer shrink-0" data-copy="scott@legacycomputingservices.com">📋 Copy</button>
+            <div class="field">
+              <label for="bEmail">Your Email *</label>
+              <input id="bEmail" type="email" required placeholder="you@yourcenter.com" class="input" />
             </div>
           </div>
 
-          <!-- 2. Manual Venmo Business QR -->
-          <div class="rounded-2xl p-5 bg-gradient-to-br from-[#008CFF]/15 via-slate-900/85 to-emerald-500/[0.08] border border-[#008CFF]/50 flex flex-col justify-between gap-4 shadow-lg">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="inline-flex items-center bg-white px-3 py-1.5 rounded-lg shadow-sm" aria-label="Venmo Business">
-                  <svg class="h-5 w-auto" viewBox="0 0 96 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venmo logo">
-                    <text x="2" y="18.5" fill="#008CFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-style="italic" font-size="20" letter-spacing="-0.6">venmo</text>
-                  </svg>
-                  <span class="ml-1.5 px-1.5 py-0.5 rounded bg-slate-900 text-white font-mono text-[9px] font-bold uppercase tracking-wider">Business</span>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">Scan QR</span>
-              </div>
-
-              <div class="flex items-center gap-4">
-                <div class="shrink-0 text-center">
-                  <img src="assets/venmo-qr.png?v=2" alt="Scan to pay @LegacyBrands on Venmo" class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-white p-1.5 shadow-md border border-slate-200 object-contain" />
-                  <div class="mt-1 text-[10px] font-mono text-slate-400">Scan to pay</div>
-                </div>
-                <div class="min-w-0 space-y-1.5">
-                  <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Venmo Handle</div>
-                  <div class="font-mono text-lg sm:text-xl font-extrabold text-[#60B6FF] select-all">@LegacyBrands</div>
-                  <div class="text-xs text-emerald-300 font-semibold">Amount: <span data-plan-price>$599 / year</span></div>
-                  <p class="text-xs text-slate-300 leading-relaxed">
-                    Include your bowling center, league, or association name in the Venmo note so we match it right away.
-                  </p>
-                </div>
-              </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="bOrg">Bowling Center / League / Assoc. *</label>
+              <input id="bOrg" type="text" required placeholder="Forest Hill Lanes" class="input" />
             </div>
-
-            <div class="flex flex-wrap gap-2">
-              <a href="https://venmo.com/u/LegacyBrands" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[165px] py-2.5 px-4 rounded-xl bg-[#008CFF] hover:bg-[#0074D9] text-white font-extrabold text-xs sm:text-sm shadow-md transition-colors inline-flex items-center justify-center gap-2">
-                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M18.9 3.5C19.6 4.7 19.9 5.9 19.9 7.4C19.9 12.2 15.8 18.5 12.5 22.8H5.8L3.1 4.4L9.2 3.8L10.6 15.1C11.9 13 13.5 9.7 13.5 7.4C13.5 5.9 13.2 4.8 12.7 3.9L18.9 3.5Z" fill="#FFFFFF"/>
-                </svg>
-                <span>Pay with Venmo ↗</span>
-              </a>
-              <button type="button" class="btn-copy py-2.5 px-3.5 rounded-xl border border-slate-600 hover:border-[#008CFF] text-xs font-semibold text-white bg-slate-900/85 cursor-pointer" data-copy="@LegacyBrands">📋 Copy @LegacyBrands</button>
+            <div class="field">
+              <label for="bPlan">Plan</label>
+              <select id="bPlan" class="input">
+                <option value="Independent League ($149 / year)">Independent League ($149 / year)</option>
+                <option value="Center Standard ($299 / year)">Center Standard ($299 / year)</option>
+                <option value="Association Pro ($599 / year)" selected>Association Pro ($599 / year)</option>
+                <option value="State & Enterprise ($1,199 / year)">State &amp; Enterprise ($1,199 / year)</option>
+                <option value="Single-Event Pass ($49 / event)">Single-Event Pass ($49 / event)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bMethod">Payment Method</label>
+              <select id="bMethod" class="input">
+                <option value="Venmo (@LegacyBrands)">Venmo (@LegacyBrands)</option>
+                <option value="PayPal (scott@legacycomputingservices.com)">PayPal (scott@legacycomputingservices.com)</option>
+                <option value="Digital Invoice (Pay via PayPal / Venmo)">Digital Invoice (Pay via PayPal / Venmo)</option>
+              </select>
             </div>
           </div>
-        </div>
-      </details>
 
-      <!-- Verified Merchant Trust Bar -->
-      <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs text-slate-400">
-        <div class="inline-flex items-center gap-2 text-slate-300">
-          <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-          <span>Verified Merchant: <strong class="text-white">Legacy Computing Services LLC</strong></span>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 font-mono text-[11px]">
-          <span class="text-emerald-300">✓ Fast Activation</span>
-          <span>·</span>
-          <span>✓ $0 Per Bowler</span>
-          <span>·</span>
-          <span>✓ Official Email Receipt Included</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Step 3: Request Board Invoice or Confirm Manual Payment -->
-    <section id="confirmBox" class="cyber-panel rounded-3xl p-6 sm:p-8 border-cyan-500/35">
-      <div class="mb-5">
-        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Step 3</span>
-        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Request a Board Invoice or Confirm Manual Transfer</h2>
-        <p class="mt-1 text-sm text-slate-300">Using <strong class="text-white">Instant Automated Checkout</strong> above unlocks Prism right away with no form needed. Use this form only if you need a PDF board invoice or sent a manual Venmo/PayPal transfer.</p>
-      </div>
-
-      <form id="billingConfirmForm" class="space-y-4">
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label for="bName" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name *</label>
-            <input id="bName" type="text" required placeholder="Jane Smith" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white" />
+          <div class="field">
+            <label for="bNotes">Confirmation # / Venmo Handle / Notes (optional)</label>
+            <input id="bNotes" type="text" placeholder="e.g. Sent via Venmo from @yourhandle, or: Please send an invoice for our Tuesday board meeting" class="input" />
           </div>
-          <div>
-            <label for="bEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Email *</label>
-            <input id="bEmail" type="email" required placeholder="you@yourcenter.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white" />
+
+          <div class="form-foot">
+            <p>Questions? Email <a href="mailto:scott@legacycomputingservices.com">scott@legacycomputingservices.com</a></p>
+            <button type="submit" class="btn btn-primary">Submit notice or invoice request</button>
+          </div>
+        </form>
+
+        <div id="billingSuccess" class="hidden success-box">
+          <h3>Request received.</h3>
+          <p id="billingSuccessText"></p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a id="billingMailtoBtn" href="mailto:scott@legacycomputingservices.com" class="btn btn-primary btn-sm">Open in email app</a>
+            <button type="button" id="btnBillingReset" class="btn btn-secondary btn-sm">Submit another</button>
           </div>
         </div>
-
-        <div class="grid sm:grid-cols-3 gap-4">
-          <div>
-            <label for="bOrg" class="block text-xs font-semibold text-slate-300 mb-1.5">Bowling Center / League / Assoc. *</label>
-            <input id="bOrg" type="text" required placeholder="Forest Hill Lanes" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white" />
-          </div>
-          <div>
-            <label for="bPlan" class="block text-xs font-semibold text-slate-300 mb-1.5">Plan</label>
-            <select id="bPlan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white">
-              <option value="Independent League ($149 / year)">Independent League ($149 / year)</option>
-              <option value="Center Standard ($299 / year)">Center Standard ($299 / year)</option>
-              <option value="Association Pro A.I. ($599 / year)" selected>Association Pro A.I. ($599 / year)</option>
-              <option value="State & Enterprise ($1,199 / year)">State &amp; Enterprise ($1,199 / year)</option>
-              <option value="Single-Event Pass ($49 / event)">Single-Event Pass ($49 / event)</option>
-            </select>
-          </div>
-          <div>
-            <label for="bMethod" class="block text-xs font-semibold text-slate-300 mb-1.5">Payment Method</label>
-            <select id="bMethod" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white">
-              <option value="Venmo (@LegacyBrands)">Venmo (@LegacyBrands)</option>
-              <option value="PayPal (scott@legacycomputingservices.com)">PayPal (scott@legacycomputingservices.com)</option>
-              <option value="Digital Invoice (Pay via PayPal / Venmo)">Digital Invoice (Pay via PayPal / Venmo)</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label for="bNotes" class="block text-xs font-semibold text-slate-300 mb-1.5">Confirmation # / Venmo Handle / Notes (optional)</label>
-          <input id="bNotes" type="text" placeholder="e.g. Sent $599 on Venmo from @yourhandle (or: Please send an invoice for our Tuesday board meeting)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 outline-none text-sm text-white" />
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <p class="text-xs text-slate-400">Questions? Email <a href="mailto:scott@legacycomputingservices.com" class="text-cyan-300 underline">scott@legacycomputingservices.com</a></p>
-          <button type="submit" class="py-3 px-6 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 font-extrabold text-sm transition-all cursor-pointer">
-            ✅ Submit Payment Notice / Invoice Request
-          </button>
-        </div>
-      </form>
-
-      <div id="billingSuccess" class="hidden rounded-2xl p-6 bg-emerald-500/10 border border-emerald-400/40 space-y-3">
-        <div class="text-lg font-display font-bold text-emerald-300">✅ Got it! Request received.</div>
-        <p id="billingSuccessText" class="text-sm text-slate-200 leading-relaxed"></p>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <a id="billingMailtoBtn" href="mailto:scott@legacycomputingservices.com" class="py-2 px-4 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs">
-            ✉️ Also Open in Email App
-          </a>
-          <button type="button" id="btnBillingReset" class="py-2 px-4 rounded-xl border border-slate-600 text-xs font-semibold text-slate-200 hover:text-white cursor-pointer">
-            Submit Another
-          </button>
-        </div>
-      </div>
-    </section>
-
+      </section>
+    </div>
   </main>
 
-  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-12 pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500 space-y-2">
-    <div>© 2026 Legacy Computing Services LLC. Prism Bowling. All rights reserved. · <a href="terms.html" class="hover:text-cyan-400">Terms &amp; EULA</a> · <a href="../privacy.html" class="hover:text-cyan-400">Privacy Policy</a></div>
-    <p class="max-w-3xl mx-auto text-[11px] leading-relaxed text-slate-500">
-      Prism Bowling is an independent software platform developed by Legacy Computing Services LLC. It is not affiliated with, endorsed by, sponsored by, or officially certified by the United States Bowling Congress (USBC). USBC, SMART, WinLABS, BLS, Brunswick Sync, and all other referenced product names are trademarks of their respective owners and are used solely to indicate workflow compatibility.
-    </p>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../assets/legacy-umbrella-shield.png" alt="Legacy Computing Services LLC" />
+          <span>Legacy Computing Services LLC · Bel Air, MD</span>
+        </div>
+        <div class="footer-links">
+          <a href="../">Legacy Computing</a>
+          <a href="./">Prism Home</a>
+          <a href="https://prismbowling.com/" target="_blank" rel="noopener noreferrer">Bowler Hub</a>
+          <a href="https://app.prismbowling.com/" target="_blank" rel="noopener noreferrer">Staff Sign In</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="mailto:scott@legacycomputingservices.com">Contact</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <div>© <span id="yearSpan">2026</span> Legacy Computing Services LLC. Prism Bowling. All rights reserved.</div>
+        <p style="margin: 8px 0 0;">
+          Prism Bowling is an independent software platform developed by Legacy Computing Services LLC. It is not affiliated with, endorsed by, sponsored by, or officially certified by the United States Bowling Congress (USBC). USBC, SMART, WinLABS, BLS, Brunswick Sync, and all other referenced product names are trademarks of their respective owners and are used solely to indicate workflow compatibility.
+        </p>
+      </div>
+    </div>
   </footer>
 
   <script src="../assets/inquiry-handoff.js"></script>
   <script>
+    const yearEl = document.getElementById('yearSpan');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
     const PRISM_API_BASE = 'https://app.prismbowling.com';
     const PLANS = {
       league: {
@@ -490,11 +1313,11 @@
       },
       association: {
         sku: 'association_pro',
-        name: 'Association Pro A.I.',
+        name: 'Association Pro',
         amount: 599,
         unit: '/ year',
-        badge: 'Association Pro A.I. — $599 / year',
-        label: 'Association Pro A.I. ($599 / year)',
+        badge: 'Association Pro — $599 / year',
+        label: 'Association Pro ($599 / year)',
         price: '$599 / year'
       },
       enterprise: {
@@ -612,7 +1435,7 @@
         }
         activePromo = j;
         renderPricingDisplay();
-        setPromoFeedback(`✅ ${j.code} applied — ${j.discount_percent}% off Year 1 (${formatUsd(j.final_amount_usd)} instead of ${formatUsd(j.base_amount_usd)}).`, false);
+        setPromoFeedback(`${j.code} applied — ${j.discount_percent}% off Year 1 (${formatUsd(j.final_amount_usd)} instead of ${formatUsd(j.base_amount_usd)}).`, false);
         return j;
       } catch {
         activePromo = null;
@@ -661,7 +1484,7 @@
         const orig = btn.textContent;
         try {
           await navigator.clipboard.writeText(val);
-          btn.textContent = '✓ Copied!';
+          btn.textContent = 'Copied';
           setTimeout(() => { btn.textContent = orig; }, 1800);
         } catch {
           btn.textContent = val;

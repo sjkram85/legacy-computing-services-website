@@ -1,73 +1,313 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prism Bowling Terms of Service &amp; EULA | Legacy Computing Services LLC</title>
-  <meta name="description" content="Terms of Service, End-User License Agreement (EULA), and Intellectual Property Notice for Prism Bowling Tournament Control Center by Legacy Computing Services LLC." />
+  <title>Terms of Service &amp; EULA — Prism Bowling</title>
+  <meta name="description" content="Terms of Service, End-User License Agreement (EULA), and Intellectual Property Notice for Prism Bowling by Legacy Computing Services LLC." />
   <link rel="canonical" href="https://legacycomputingservices.com/prism/terms.html" />
   <link rel="icon" href="assets/prism-favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="assets/prism-icon-192.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS (compiled static bundle) -->
-  <link rel="stylesheet" href="../assets/css/tailwind.css?v=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
   <style>
-    body { background: #0B131E; color: #E2E8F0; font-family: Inter, system-ui, sans-serif; }
-    h1, h2, h3 { font-family: "Plus Jakarta Sans", Inter, sans-serif; }
-    .panel { background: linear-gradient(155deg, rgba(24,37,56,0.9), rgba(13,22,34,0.96)); border: 1px solid rgba(203,213,225,0.18); }
+    :root {
+      --bg: #090e16;
+      --surface: #0f1623;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --muted-2: #64748b;
+      --accent: #38bdf8;
+      --max: 860px;
+      --max-wide: 1040px;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.1), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .doc-container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 14, 22, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border: 1px solid transparent;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--text);
+      color: #08101a;
+    }
+    .btn-primary:hover { background: #dce8f5; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 12px;
+    }
+    .btn-ghost:hover { color: var(--text); }
+
+    /* Document */
+    main { padding: 56px 0 80px; }
+    .doc {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 48px;
+    }
+    .doc-head {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1, h2 {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .doc-meta {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .doc-meta strong { color: var(--text); }
+    .doc a.inline-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .doc p {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .doc strong { color: var(--text); }
+    .doc section {
+      margin-top: 28px;
+    }
+    .doc section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .doc ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .doc li { margin-bottom: 8px; }
+    .doc-foot {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted-2);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 56px;
+      color: var(--muted-2);
+      font-size: 13px;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+    .footer-brand img { width: 26px; height: auto; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-legal {
+      margin-top: 22px;
+      text-align: center;
+      line-height: 1.6;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .doc { padding: 28px 22px; }
+    }
+    @media (max-width: 520px) {
+      .nav-actions .btn-ghost { display: none; }
+    }
   </style>
 </head>
-<body class="antialiased">
-  <header class="sticky top-0 z-40 border-b border-slate-800 bg-[#0B131E]/90 backdrop-blur-md">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="./" class="flex items-center gap-3">
-        <img src="assets/prism-icon-192.png" alt="Prism Bowling" class="h-9 w-9 rounded-xl object-cover" />
-        <div class="leading-tight">
-          <span class="block font-extrabold text-white text-sm">PRISM <span class="text-cyan-400">BOWLING</span></span>
-          <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400">Terms of Service &amp; EULA</span>
-        </div>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <img src="assets/prism-icon-192.png" alt="Prism Bowling" />
+        <span>Prism Bowling</span>
       </a>
-      <div class="flex items-center gap-3 text-xs font-mono">
-        <a href="./" class="text-cyan-300 hover:text-white">← Back to Prism</a>
-        <a href="https://app.prismbowling.com/" class="px-3 py-1.5 rounded-lg bg-[#18A2D6] text-slate-950 font-bold">Staff Sign In</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./#bowlers">For Bowlers</a>
+        <a href="./#organizers">For Organizers</a>
+        <a href="./#pricing">Pricing</a>
+        <a href="billing.html">Billing</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://app.prismbowling.com/" target="_blank" rel="noopener noreferrer">Sign In</a>
+        <a class="btn btn-primary" href="https://app.prismbowling.com/start" target="_blank" rel="noopener noreferrer">Start Free</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-6">
-    <div class="panel rounded-3xl p-6 sm:p-10 space-y-6">
-      <div class="border-b border-slate-800 pb-5">
-        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Legal Agreement · Effective 2026</span>
-        <h1 class="mt-2 text-2xl sm:text-3xl font-extrabold text-white">Prism Bowling Terms of Service &amp; End-User License Agreement (EULA)</h1>
-        <p class="mt-2 text-sm text-slate-400">
-          Owner &amp; Licensor: <strong class="text-slate-200">Legacy Computing Services LLC</strong> (Bel Air, Maryland) ·
-          Contact: <a href="mailto:prism@legacycomputingservices.com" class="text-cyan-400 underline">prism@legacycomputingservices.com</a>
+  <main class="doc-container">
+    <article class="doc">
+      <div class="doc-head">
+        <span class="eyebrow">Legal Agreement · Effective 2026</span>
+        <h1>Prism Bowling Terms of Service &amp; End-User License Agreement (EULA)</h1>
+        <p class="doc-meta">
+          Owner &amp; Licensor: <strong>Legacy Computing Services LLC</strong> (Bel Air, Maryland) ·
+          Contact: <a href="mailto:prism@legacycomputingservices.com" class="inline-link">prism@legacycomputingservices.com</a>
         </p>
       </div>
 
-      <p class="text-sm text-slate-300 leading-relaxed">
-        By accessing, signing into, requesting access to, or using the <strong>Prism Bowling Tournament &amp; League Control Center</strong> software, web application, Kiosk TV displays, Bowler Portals, APIs, documentation, or related services (collectively, <strong>“Prism”</strong>), you and the association, bowling center, league, or organization you represent (<strong>“Customer”</strong>) agree to be legally bound by these Terms of Service and End-User License Agreement (<strong>“Agreement”</strong>).
+      <p>
+        By accessing, signing into, requesting access to, or using the <strong>Prism Bowling</strong> software, web application, Kiosk TV displays, Bowler Portals, APIs, documentation, or related services (collectively, <strong>“Prism”</strong>), you and the association, bowling center, league, or organization you represent (<strong>“Customer”</strong>) agree to be legally bound by these Terms of Service and End-User License Agreement (<strong>“Agreement”</strong>).
       </p>
 
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold text-white">1. Exclusive Intellectual Property Ownership</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
+      <section>
+        <h2>1. Exclusive Intellectual Property Ownership</h2>
+        <p>
           Prism — including all source code, compiled code, database schemas, user interface designs, workflows, A.I. prompt engineering, OCR pipelines, scoring and bracket algorithms, printable templates, SOP documentation, training videos, logos, and trademarks — is the <strong>sole and exclusive proprietary intellectual property of Legacy Computing Services LLC</strong>. All rights not expressly granted in this Agreement are reserved. No customer, association, or user acquires any ownership interest in Prism.
         </p>
       </section>
 
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold text-white">2. Limited, Revocable License &amp; Plan Tier Scope</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Subject to timely payment of applicable subscription or event-pass fees, Legacy Computing Services LLC grants Customer a limited, non-exclusive, non-transferable, non-sublicensable, revocable license to use Prism strictly for managing Customer’s own bowling tournaments and/or weekly bowling leagues within the limits of Customer’s active Plan Tier (Independent League [$149/yr], Single-Event Pass, Center Standard, Association Pro A.I., or State &amp; Enterprise). Each Independent League subscription covers one (1) active league per season (with free annual season rollover), each Single-Event Pass covers one (1) complete tournament (45-day active run window, 14-day post-event correction window, and permanent read-only archive access), and Center Standard covers unlimited tournaments and leagues at one (1) bowling center. Organization <strong>Join Keys</strong> and staff credentials are strictly for Customer’s authorized personnel and may not be shared with, resold to, or used on behalf of other associations or third-party organizations.
+      <section>
+        <h2>2. Limited, Revocable License &amp; Plan Tier Scope</h2>
+        <p>
+          Subject to timely payment of applicable subscription or event-pass fees, Legacy Computing Services LLC grants Customer a limited, non-exclusive, non-transferable, non-sublicensable, revocable license to use Prism strictly for managing Customer’s own bowling tournaments and/or weekly bowling leagues within the limits of Customer’s active Plan Tier (Independent League [$149/yr], Single-Event Pass, Center Standard, Association Pro, or State &amp; Enterprise). Each Independent League subscription covers one (1) active league per season (with free annual season rollover), each Single-Event Pass covers one (1) complete tournament (45-day active run window, 14-day post-event correction window, and permanent read-only archive access), and Center Standard covers unlimited tournaments and leagues at one (1) bowling center. Organization <strong>Join Keys</strong> and staff credentials are strictly for Customer’s authorized personnel and may not be shared with, resold to, or used on behalf of other associations or third-party organizations.
         </p>
       </section>
 
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold text-white">3. Strict Prohibitions (Anti-Cloning &amp; Anti-Reverse-Engineering)</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">You agree that you will NOT, directly or indirectly, nor permit any third party to:</p>
-        <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1.5 leading-relaxed">
+      <section>
+        <h2>3. Strict Prohibitions (Anti-Cloning &amp; Anti-Reverse-Engineering)</h2>
+        <p>You agree that you will NOT, directly or indirectly, nor permit any third party to:</p>
+        <ul>
           <li>Copy, reproduce, clone, scrape, mirror, frame, or create derivative works based on Prism, its user interface, workflows, or documentation;</li>
           <li>Reverse-engineer, decompile, disassemble, or attempt to extract source code, A.I. prompts, or underlying algorithms;</li>
           <li>Use Prism, its outputs, or screenshots to design, train, or build a competing bowling tournament software product or service;</li>
@@ -76,61 +316,94 @@
         </ul>
       </section>
 
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold text-white">4. Customer Data, Privacy &amp; Youth SMART Safeguards</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Customer retains full ownership of its tournament records, league standings, treasurer ledgers, bowler rosters, and scores. Legacy Computing Services LLC maintains strict multi-tenant workspace isolation so Customer’s private directory, finances, and archives are never visible to other customer organizations. Customer is responsible for obtaining any required bowler/guardian consents and for complying with USBC and Youth SMART privacy rules. See our <a href="../privacy.html" class="text-cyan-400 underline">Privacy Policy</a> for additional details.
+      <section>
+        <h2>4. Customer Data, Privacy &amp; Youth SMART Safeguards</h2>
+        <p>
+          Customer retains full ownership of its tournament records, league standings, treasurer ledgers, bowler rosters, and scores. Legacy Computing Services LLC maintains strict multi-tenant workspace isolation so Customer’s private directory, finances, and archives are never visible to other customer organizations. Customer is responsible for obtaining any required bowler/guardian consents and for complying with USBC and Youth SMART privacy rules. See our <a href="../privacy.html" class="inline-link">Privacy Policy</a> for additional details.
         </p>
       </section>
 
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold text-white">5. Tournament &amp; League Verification, A.I. Features &amp; USBC Compliance</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
+      <section>
+        <h2>5. Tournament &amp; League Verification, A.I. Features &amp; USBC Compliance</h2>
+        <p>
           Prism provides automated scoring calculations, A.I. flyer/roster parsing, overhead monitor Photo OCR, bracket generation, league financial ledgers, and USBC WinLABS/SMART export tools to assist staff. <strong>A.I. and OCR outputs may occasionally misread handwritten or blurry images.</strong> Customer’s Tournament Director, Financial Director, and league officers (President, Secretary, and Treasurer) remain solely responsible for reviewing and verifying official averages, handicaps, scores, dues ledgers, USBC/SMART eligibility, and cash, prize, or scholarship payouts prior to distributing funds or certifying results. Prism Bowling is an independent software product by Legacy Computing Services LLC and is not affiliated with, endorsed by, sponsored by, or officially certified by the United States Bowling Congress (USBC). USBC, SMART, WinLABS, BLS, Brunswick Sync, and all other referenced product names are trademarks of their respective owners and are used solely to indicate workflow compatibility.
         </p>
       </section>
 
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold text-white">6. Fees, A.I. Credits &amp; Suspension</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
+      <section>
+        <h2>6. Fees, A.I. Credits &amp; Suspension</h2>
+        <p>
           Subscription fees, Single-Event Passes, and optional A.I. credit top-up packs are billed in advance and are non-refundable once an event or league billing period begins, except as required by law. Annual plans do not auto-renew or trigger surprise recurring charges — access remains active through your paid term and pauses unless renewed, or you may schedule non-renewal anytime inside Admin. Free 14-day trials are limited to one verified email-confirmed trial per person, browser, and bowling organization. Legacy Computing Services LLC reserves the right to pause or suspend an organization’s access for non-payment, trial abuse, or violation of Section 3.
         </p>
       </section>
 
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold text-white">7. Technical Support Scope, Troubleshooting Access &amp; No Guaranteed SLA</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
+      <section>
+        <h2>7. Technical Support Scope, Troubleshooting Access &amp; No Guaranteed SLA</h2>
+        <p>
           <strong>a) Commercially Reasonable Efforts Only:</strong> All technical support — including standard email/in-app assistance, built-in 1-click live screen sharing, and <em>Scheduled Event-Day Priority Support</em> included on State &amp; Enterprise plans — is provided strictly on a <strong>commercially reasonable, best-effort basis</strong> during published Eastern Time support windows. Any stated response targets are good-faith goals only and <strong>do not constitute a legally binding Service Level Agreement (SLA), uptime guarantee, warranty, or basis for refunds, service credits, or damages</strong>.
         </p>
-        <p class="text-sm text-slate-300 leading-relaxed">
+        <p>
           <strong>b) Scheduled Event-Day Priority Support (48-Hour Advance Notice):</strong> To coordinate priority live standby during major competition squads under State &amp; Enterprise, Customer must notify Legacy Computing Services LLC of tournament dates and squad schedules at least <strong>48 hours in advance</strong>.
         </p>
-        <p class="text-sm text-slate-300 leading-relaxed">
+        <p>
           <strong>c) Read-Only Default &amp; Consented Troubleshooting:</strong> When assisting Customer inside Customer’s workspace, Legacy Computing Services LLC personnel default to <strong>Read-Only Inspect Mode</strong>. Any live configuration or data modification performed during troubleshooting requires Customer’s explicit authorization, is recorded in the platform audit trail, and Customer remains solely responsible for reviewing and verifying final scores, standings, rosters, and payouts.
         </p>
-        <p class="text-sm text-slate-300 leading-relaxed">
+        <p>
           <strong>d) Exclusions:</strong> Support commitments and service availability expressly exclude bowling-center or venue Wi-Fi/internet outages (mitigated by Prism’s local Offline Score Queue), Customer computers, printers, tablets, or lobby TVs, third-party vendor or cloud provider outages (hosting, DNS, email delivery, external payment links, or upstream A.I. providers), force majeure events, and unverified A.I. or OCR readings.
         </p>
       </section>
 
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold text-white">8. Disclaimer of Warranties &amp; Limitation of Liability</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
+      <section>
+        <h2>8. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <p>
           PRISM IS PROVIDED “AS IS” AND “AS AVAILABLE” WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. TO THE MAXIMUM EXTENT PERMITTED BY LAW, LEGACY COMPUTING SERVICES LLC SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES (INCLUDING OVERPAID PRIZE FUNDS, LOST PROFITS, MISSED SUPPORT RESPONSE TARGETS, SERVICE INTERRUPTIONS, OR VENUE WI-FI OUTAGES). OUR TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT SHALL NOT EXCEED THE TOTAL FEES ACTUALLY PAID BY CUSTOMER TO LEGACY COMPUTING SERVICES LLC IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM.
         </p>
       </section>
 
-      <section class="space-y-2">
-        <h2 class="text-lg font-bold text-white">9. Governing Law, Injunctive Relief &amp; Enforcement</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
+      <section>
+        <h2>9. Governing Law, Injunctive Relief &amp; Enforcement</h2>
+        <p>
           This Agreement is governed by the laws of the <strong>State of Maryland</strong>, without regard to conflict-of-law principles, and any dispute shall be brought exclusively in the state or federal courts serving <strong>Harford County, Maryland</strong>. Customer acknowledges that any unauthorized copying, disclosure, or infringement of Prism’s intellectual property causes irreparable harm to Legacy Computing Services LLC, entitling Legacy Computing Services LLC to seek immediate injunctive relief in addition to monetary damages, statutory damages, and recovery of reasonable attorney’s fees and costs.
         </p>
       </section>
 
-      <div class="pt-4 border-t border-slate-800 text-xs text-slate-400">
-        © 2026 Legacy Computing Services LLC. All rights reserved. Questions about licensing or enterprise agreements? Email <a href="mailto:prism@legacycomputingservices.com" class="text-cyan-400 underline">prism@legacycomputingservices.com</a>.
+      <div class="doc-foot">
+        Questions about licensing or enterprise agreements? Email <a href="mailto:prism@legacycomputingservices.com" class="inline-link">prism@legacycomputingservices.com</a>.
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../assets/legacy-umbrella-shield.png" alt="Legacy Computing Services LLC" />
+          <span>Legacy Computing Services LLC · Bel Air, MD</span>
+        </div>
+        <div class="footer-links">
+          <a href="../">Legacy Computing</a>
+          <a href="./">Prism Home</a>
+          <a href="billing.html">Billing</a>
+          <a href="https://prismbowling.com/" target="_blank" rel="noopener noreferrer">Bowler Hub</a>
+          <a href="https://app.prismbowling.com/" target="_blank" rel="noopener noreferrer">Staff Sign In</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="mailto:scott@legacycomputingservices.com">Contact</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <div>© <span id="yearSpan">2026</span> Legacy Computing Services LLC. Prism Bowling. All rights reserved.</div>
+        <p style="margin: 8px 0 0;">
+          Prism Bowling is an independent software platform developed by Legacy Computing Services LLC. It is not affiliated with, endorsed by, sponsored by, or officially certified by the United States Bowling Congress (USBC). USBC, SMART, WinLABS, BLS, Brunswick Sync, and all other referenced product names are trademarks of their respective owners and are used solely to indicate workflow compatibility.
+        </p>
       </div>
     </div>
-  </main>
+  </footer>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById('yearSpan');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
 </body>
 </html>
