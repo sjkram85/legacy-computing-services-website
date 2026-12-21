@@ -37,7 +37,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -64,14 +64,15 @@
         <a href="#legacy" id="nav-legacy">Sera Legacy</a>
         <a href="#security" id="nav-security">Privacy</a>
         <a href="#platforms" id="nav-platforms">Platforms</a>
+        <a href="#downloads" id="nav-downloads">Downloads</a>
         <a href="#roadmap" id="nav-roadmap">Roadmap</a>
         <a href="#faq" id="nav-faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
-        <span class="staging-tag" id="header-staging-tag">v1.0.1 · In Development</span>
-        <a href="#staging-updates" class="btn btn-primary btn-sm" id="header-cta">
-          Early Access
+        <span class="staging-tag" id="header-staging-tag">v1.0.2 · Desktop Live</span>
+        <a href="#downloads" class="btn btn-primary btn-sm" id="header-cta">
+          Download
         </a>
         <button
           type="button"
@@ -98,12 +99,13 @@
       <a href="#legacy">Sera Legacy</a>
       <a href="#security">Privacy</a>
       <a href="#platforms">Platforms</a>
+      <a href="#downloads">Downloads</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="mobile-drawer-foot">
-      <span class="staging-tag" id="mobile-staging-tag">In Active Development · Preview</span>
-      <a href="#staging-updates" class="btn btn-primary" id="mobile-drawer-cta">Early Access</a>
+      <span class="staging-tag" id="mobile-staging-tag">v1.0.2 · Desktop Live</span>
+      <a href="#downloads" class="btn btn-primary" id="mobile-drawer-cta">Download</a>
     </div>
   </div>
 
@@ -125,8 +127,8 @@
             Currently in active development — early preview by Legacy Computing Services LLC.
           </p>
           <div class="hero-ctas">
-            <a href="#features" class="btn btn-primary" id="hero-cta-features">Explore Features</a>
-            <a href="#security" class="btn btn-secondary" id="hero-cta-security">How It Protects You</a>
+            <a href="#downloads" class="btn btn-primary" id="hero-cta-download">Download SERA</a>
+            <a href="#features" class="btn btn-secondary" id="hero-cta-features">Explore Features</a>
           </div>
 
           <div class="trust-strip" aria-label="Core security foundations">
@@ -518,6 +520,26 @@
       </div>
     </section>
 
+    <!-- Desktop Releases & Downloads (#downloads) -->
+    <section class="section-band band-alt" id="downloads" aria-labelledby="downloads-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Desktop Releases</p>
+          <h2 class="section-heading" id="downloads-heading">Download SERA for Windows &amp; Mac.</h2>
+          <p class="section-lead">
+            Installer links and checksums update automatically from our live release server—always
+            delivering the latest build with zero bloat.
+          </p>
+          <div class="download-meta-row">
+            <span class="download-version-pill" id="download-version-badge">Latest Release: v1.0.2</span>
+            <span class="download-updated mono" id="download-updated-label">Hosted on downloads.legacycomputingservices.com</span>
+          </div>
+        </div>
+
+        <div class="download-grid reveal" id="download-grid"></div>
+      </div>
+    </section>
+
     <!-- Development Roadmap & Early Access (#roadmap) -->
     <section class="section-band band-navy" id="roadmap" aria-labelledby="roadmap-heading">
       <div class="container">
@@ -704,7 +726,7 @@
   </footer>
 
   <script src="../assets/inquiry-handoff.js"></script>
-  <script src="data/site-data.js"></script>
-  <script src="script.js"></script>
+  <script src="data/site-data.js?v=2"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

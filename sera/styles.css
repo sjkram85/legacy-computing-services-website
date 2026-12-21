@@ -1986,3 +1986,127 @@ button {
     padding: 26px 22px;
   }
 }
+
+
+/* ==========================================================================
+   Live Desktop Releases & Downloads (#downloads)
+   ========================================================================== */
+.download-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.download-version-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-cyan-bright);
+  background: var(--accent-cyan-soft);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.download-updated {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .download-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 24px;
+  border: 1px solid var(--line-subtle);
+  border-radius: 18px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.download-card.is-recommended {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: var(--specular-top), 0 0 28px -12px rgba(6, 182, 212, 0.45);
+}
+
+.download-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.download-card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.download-card-sub {
+  margin: 5px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.download-status-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.download-status-pill.is-live {
+  color: var(--tone-emerald);
+  background: var(--tone-emerald-soft);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.download-status-pill.is-pending {
+  color: var(--tone-amber);
+  background: var(--tone-amber-soft);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.download-card-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.download-btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.download-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.download-sha {
+  margin: 0;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}

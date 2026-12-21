@@ -13,9 +13,15 @@ window.SERA_SITE_DATA = {
     companyName: "Legacy Computing Services LLC",
     companyUrl: "https://legacycomputingservices.com",
     companyLocation: "Bel Air, Maryland",
-    buildVersion: "1.0.1",
-    stagingMode: true,
-    stagingLabel: "In Active Development · Preview",
+    buildVersion: "1.0.2",
+    stagingMode: false,
+    stagingLabel: "Desktop Release Live",
+    releaseManifestUrl: "https://downloads.legacycomputingservices.com/sera/manifest.json",
+    downloads: {
+      macArm64: "https://downloads.legacycomputingservices.com/sera/v1.0.2/Sera_1.0.2_aarch64.dmg",
+      winSetup: "https://downloads.legacycomputingservices.com/sera/v1.0.2/Sera_1.0.2_x64-setup.exe",
+      winArm64: "",
+    },
     siteUrl: "https://legacycomputingservices.com/sera/",
     contactEmail: "scott@legacycomputingservices.com",
     /** Leave blank while in development; populate with live vault URL at launch. */

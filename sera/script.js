@@ -76,7 +76,9 @@
       footerLocation.textContent = SITE_CONFIG.companyLocation;
     }
     if (footerVersion) {
-      footerVersion.textContent = `Preview Build v${SITE_CONFIG.buildVersion}`;
+      footerVersion.textContent = SITE_CONFIG.stagingMode
+        ? `Preview Build v${SITE_CONFIG.buildVersion}`
+        : `Release v${SITE_CONFIG.buildVersion}`;
     }
     if (footerEtymology) {
       footerEtymology.textContent = SITE_CONFIG.etymology;
@@ -1017,6 +1019,160 @@
   }
 
   /* ------------------------------------------------------------------------
+     Live R2 Desktop Downloads (pulls manifest.json from downloads CDN)
+     ------------------------------------------------------------------------ */
+  function isAllowedDownloadUrl(raw) {
+    try {
+      const parsed = new URL(String(raw || ""));
+      return (
+        parsed.protocol === "https:" &&
+        parsed.hostname === "downloads.legacycomputingservices.com"
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  function detectVisitorPlatform() {
+    const ua = (navigator.userAgent || "").toLowerCase();
+    if (ua.includes("macintosh") || ua.includes("mac os x")) return "macArm64";
+    if (ua.includes("windows")) {
+      if (ua.includes("arm64") || ua.includes("wow64") === false && ua.includes("aarch64")) {
+        return "winArm64";
+      }
+      return "winSetup";
+    }
+    return "";
+  }
+
+  function renderDownloadCards(release) {
+    const grid = document.getElementById("download-grid");
+    const verBadge = document.getElementById("download-version-badge");
+    const updatedLabel = document.getElementById("download-updated-label");
+    const headerTag = document.getElementById("header-staging-tag");
+    const mobileTag = document.getElementById("mobile-staging-tag");
+    const footerVer = document.getElementById("footer-version");
+    if (!grid) return;
+
+    const version = String((release && release.version) || SITE_CONFIG.buildVersion || "1.0.2");
+    const dl = (release && release.downloads) || {};
+    const pVers = (release && release.platformVersions) || {};
+    const hashes = (release && release.sha256) || {};
+    const detected = detectVisitorPlatform();
+
+    if (verBadge) verBadge.textContent = `Latest Release: v${version}`;
+    if (headerTag && !SITE_CONFIG.stagingMode) headerTag.textContent = `v${version}`;
+    if (mobileTag && !SITE_CONFIG.stagingMode) mobileTag.textContent = `SERA v${version}`;
+    if (footerVer && !SITE_CONFIG.stagingMode) footerVer.textContent = `Release v${version}`;
+    if (updatedLabel && release && release.updatedAt) {
+      const dt = new Date(release.updatedAt);
+      if (!Number.isNaN(dt.getTime())) {
+        updatedLabel.textContent = `Updated ${dt.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })}`;
+      }
+    }
+
+    const cards = [
+      {
+        key: "macArm64",
+        title: "macOS (Apple Silicon)",
+        subtitle: "macOS 14+ · M1 / M2 / M3 / M4 (.dmg)",
+        buttonLabel: "Download .dmg",
+        url: isAllowedDownloadUrl(dl.macArm64) ? dl.macArm64 : "",
+        ver: pVers.macArm64 || version,
+        sha: hashes.macArm64 || "",
+      },
+      {
+        key: "winSetup",
+        title: "Windows 10 / 11 (x64)",
+        subtitle: "Customized single installer (.exe)",
+        buttonLabel: "Download .exe",
+        url: isAllowedDownloadUrl(dl.winSetup) ? dl.winSetup : "",
+        ver: pVers.winSetup || version,
+        sha: hashes.winSetup || "",
+      },
+      {
+        key: "winArm64",
+        title: "Windows on ARM",
+        subtitle: "Surface / Snapdragon PCs (.exe)",
+        buttonLabel: "Download ARM64 .exe",
+        url: isAllowedDownloadUrl(dl.winArm64) ? dl.winArm64 : "",
+        ver: pVers.winArm64 || version,
+        sha: hashes.winArm64 || "",
+      },
+    ];
+
+    grid.textContent = "";
+    cards.forEach((c) => {
+      const card = el("article", `download-card surface${detected === c.key && c.url ? " is-recommended" : ""}`);
+      const head = el("div", "download-card-head");
+      const titleWrap = el("div");
+      titleWrap.appendChild(el("h3", "download-card-title", c.title));
+      titleWrap.appendChild(el("p", "download-card-sub", c.subtitle));
+      head.appendChild(titleWrap);
+
+      if (c.url) {
+        const badgeText = detected === c.key ? `v${c.ver} · Your OS` : `v${c.ver}`;
+        head.appendChild(el("span", "download-status-pill is-live", badgeText));
+      } else {
+        head.appendChild(el("span", "download-status-pill is-pending", "Coming Soon"));
+      }
+      card.appendChild(head);
+
+      const foot = el("div", "download-card-foot");
+      if (c.url) {
+        const a = el("a", "btn btn-primary download-btn", c.buttonLabel);
+        a.href = c.url;
+        a.setAttribute("rel", "noopener noreferrer");
+        foot.appendChild(a);
+      } else {
+        const btn = el("button", "btn btn-secondary download-btn", "ARM64 Build Coming Soon");
+        btn.type = "button";
+        btn.disabled = true;
+        foot.appendChild(btn);
+      }
+
+      if (c.sha) {
+        const shaEl = el("p", "download-sha mono", `SHA-256: ${String(c.sha).slice(0, 12)}…`);
+        shaEl.title = `SHA-256: ${c.sha}`;
+        foot.appendChild(shaEl);
+      } else if (!c.url) {
+        foot.appendChild(el("p", "download-sha mono", "Publishes automatically once uploaded"));
+      }
+
+      card.appendChild(foot);
+      grid.appendChild(card);
+    });
+  }
+
+  function initLiveDownloads() {
+    const fallback = {
+      version: SITE_CONFIG.buildVersion || "1.0.2",
+      downloads: SITE_CONFIG.downloads || {},
+      platformVersions: {},
+      sha256: {},
+    };
+    renderDownloadCards(fallback);
+
+    const manifestUrl = SITE_CONFIG.releaseManifestUrl;
+    if (!manifestUrl || !isAllowedDownloadUrl(manifestUrl)) return;
+
+    fetch(manifestUrl, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data === "object" && data.downloads) {
+          renderDownloadCards(data);
+        }
+      })
+      .catch(() => {
+        /* Fallback links already rendered */
+      });
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   initConfig();
@@ -1028,6 +1184,7 @@
   initDropsDemo();
   initPrivacyPromises();
   initPlatforms();
+  initLiveDownloads();
   initRoadmap();
   initFaq();
   initInterestForm();
