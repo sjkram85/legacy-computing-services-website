@@ -746,7 +746,7 @@
 
         <div class="split reverse">
           <div class="media-frame">
-            <img src="assets/proof-battle-lobby.jpg" alt="Lobby TV displaying live Prism Bowling standings during a youth tournament" />
+            <img src="assets/proof-lobby-kiosk.jpg" alt="Prism Bowling lobby kiosk display showing starting lanes and QR code check-in" />
           </div>
           <div class="split-copy">
             <h3>Lobby TVs people actually want to watch.</h3>
@@ -785,12 +785,12 @@
         </div>
 
         <div class="tabs" role="tablist" aria-label="Organizer workflows">
-          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-track="tournaments">Tournaments</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-track="leagues">Weekly Leagues</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-track="treasury">Treasury &amp; Closeout</button>
+          <button type="button" id="tab-tournaments" class="tab-btn" role="tab" aria-selected="true" aria-controls="trackPanel" data-track="tournaments">Tournaments</button>
+          <button type="button" id="tab-leagues" class="tab-btn" role="tab" aria-selected="false" aria-controls="trackPanel" data-track="leagues">Weekly Leagues</button>
+          <button type="button" id="tab-treasury" class="tab-btn" role="tab" aria-selected="false" aria-controls="trackPanel" data-track="treasury">Treasury &amp; Closeout</button>
         </div>
 
-        <div class="tab-panel">
+        <div id="trackPanel" class="tab-panel" role="tabpanel" aria-labelledby="tab-tournaments">
           <div>
             <h3 id="trackTitle" style="font-size: 26px; font-weight: 700; line-height: 1.2;">Run a calmer tournament day.</h3>
             <p id="trackDesc" style="margin: 14px 0 0; color: var(--muted); font-size: 16px;">Import your flyer to pre-fill divisions and rules, score from any phone on the lanes, and run brackets and stepladder finals without a spreadsheet.</p>
@@ -810,8 +810,8 @@
         <div id="overview-video" class="video-wrap">
           <div class="video-head">
             <div>
-              <h3>See it in 90 seconds.</h3>
-              <p>A quick walk-through from setup to live standings.</p>
+              <h3>See it in action.</h3>
+              <p>A walk-through from setup to live standings (4 min).</p>
             </div>
             <a class="btn btn-secondary" href="https://downloads.legacycomputingservices.com/prism/Prism_2_Promo.mp4?v=7" target="_blank" rel="noopener noreferrer">Open HD Video</a>
           </div>
@@ -1066,6 +1066,7 @@
       };
 
       const btns = document.querySelectorAll('.tab-btn');
+      const panelEl = document.getElementById('trackPanel');
       const titleEl = document.getElementById('trackTitle');
       const descEl = document.getElementById('trackDesc');
       const listEl = document.getElementById('trackList');
@@ -1077,6 +1078,7 @@
           const data = tracks[btn.dataset.track];
           if (!data) return;
           btns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          if (panelEl && btn.id) panelEl.setAttribute('aria-labelledby', btn.id);
           if (titleEl) titleEl.textContent = data.title;
           if (descEl) descEl.textContent = data.desc;
           if (listEl) {
