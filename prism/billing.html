@@ -64,7 +64,7 @@
     .nav {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 1000;
       background: rgba(9, 14, 22, 0.8);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -473,6 +473,9 @@
       background: #fff;
       border-radius: 10px;
       padding: 12px;
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
     }
     .checkout-notes {
       padding: 18px 20px;
