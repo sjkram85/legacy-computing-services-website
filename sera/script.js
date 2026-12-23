@@ -15,6 +15,7 @@
     LEGACY_DEMO,
     PRIVACY_PROMISES,
     PLATFORMS,
+    PRICING_PLANS,
     ROADMAP_PHASES,
     FAQS,
   } = DATA;
@@ -478,9 +479,9 @@
 
         const primary = el("button", "shadow-option");
         primary.type = "button";
-        primary.id = "autofill-pick-abigail";
+        primary.id = "autofill-pick-jordan";
         const pLeft = el("div");
-        pLeft.appendChild(el("div", "vault-row-title", "Abigail"));
+        pLeft.appendChild(el("div", "vault-row-title", "Jordan"));
         pLeft.appendChild(el("div", "vault-row-sub", AUTOFILL_DEMO.email));
         primary.appendChild(pLeft);
         primary.appendChild(el("span", "space-badge space-badge-family", AUTOFILL_DEMO.spaceName));
@@ -698,6 +699,77 @@
     if (ttlSelect) ttlSelect.addEventListener("change", render);
 
     render();
+  }
+
+  /* ------------------------------------------------------------------------
+     Pricing Section (renders from PRICING_PLANS using safe DOM APIs)
+     ------------------------------------------------------------------------ */
+  function initPricing() {
+    const grid = document.getElementById("pricing-grid");
+    if (!grid || !Array.isArray(PRICING_PLANS)) return;
+
+    grid.textContent = "";
+    PRICING_PLANS.forEach((plan) => {
+      const card = el(
+        "article",
+        `pricing-card surface${plan.highlighted ? " is-highlighted" : ""}`
+      );
+
+      const head = el("div", "pricing-card-head");
+      const titleRow = el("div", "pricing-title-row");
+      titleRow.appendChild(el("h3", "pricing-name", plan.name));
+      if (plan.badge) {
+        titleRow.appendChild(el("span", "pricing-badge", plan.badge));
+      }
+      head.appendChild(titleRow);
+      head.appendChild(el("p", "pricing-tagline", plan.tagline));
+      card.appendChild(head);
+
+      const priceRow = el("div", "pricing-price-row");
+      priceRow.appendChild(el("span", "pricing-amount", plan.price));
+      priceRow.appendChild(el("span", "pricing-period", plan.period));
+      card.appendChild(priceRow);
+      card.appendChild(
+        el("p", "pricing-sub", "Billed yearly · 14-day free trial")
+      );
+
+      if (plan.mspNote) {
+        card.appendChild(el("div", "pricing-msp-pill", plan.mspNote));
+      }
+
+      const legacyBox = el(
+        "div",
+        `pricing-legacy-pill${plan.legacyIncluded ? " is-included" : ""}`
+      );
+      legacyBox.appendChild(
+        el("p", "pricing-legacy-title", `Sera Legacy Mode: ${plan.legacyLabel}`)
+      );
+      legacyBox.appendChild(
+        el("p", "pricing-legacy-detail", plan.legacyDetail)
+      );
+      card.appendChild(legacyBox);
+
+      const ul = el("ul", "pricing-features");
+      (plan.features || []).forEach((feat) => {
+        const li = el("li");
+        li.appendChild(el("span", "pricing-check", "✓"));
+        li.appendChild(el("span", "", feat));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+
+      const cta = el(
+        "a",
+        plan.highlighted
+          ? "btn btn-primary pricing-cta"
+          : "btn btn-secondary pricing-cta",
+        plan.ctaLabel
+      );
+      cta.href = plan.ctaHref || "#downloads";
+      card.appendChild(cta);
+
+      grid.appendChild(card);
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1054,7 +1126,7 @@
     const footerVer = document.getElementById("footer-version");
     if (!grid) return;
 
-    const version = String((release && release.version) || SITE_CONFIG.buildVersion || "1.0.2");
+    const version = String((release && release.version) || SITE_CONFIG.buildVersion || "1.0.10");
     const dl = (release && release.downloads) || {};
     const pVers = (release && release.platformVersions) || {};
     const hashes = (release && release.sha256) || {};
@@ -1088,7 +1160,7 @@
       {
         key: "winSetup",
         title: "Windows 10 / 11 (x64)",
-        subtitle: "Customized single installer (.exe)",
+        subtitle: "Simple single installer (.exe)",
         buttonLabel: "Download .exe",
         url: isAllowedDownloadUrl(dl.winSetup) ? dl.winSetup : "",
         ver: pVers.winSetup || version,
@@ -1136,7 +1208,7 @@
       }
 
       if (c.sha) {
-        const shaEl = el("p", "download-sha mono", `SHA-256: ${String(c.sha).slice(0, 12)}…`);
+        const shaEl = el("p", "download-sha mono", `Verify (SHA-256): ${String(c.sha).slice(0, 12)}…`);
         shaEl.title = `SHA-256: ${c.sha}`;
         foot.appendChild(shaEl);
       } else if (!c.url) {
@@ -1150,7 +1222,7 @@
 
   function initLiveDownloads() {
     const fallback = {
-      version: SITE_CONFIG.buildVersion || "1.0.2",
+      version: SITE_CONFIG.buildVersion || "1.0.10",
       downloads: SITE_CONFIG.downloads || {},
       platformVersions: {},
       sha256: {},
@@ -1182,6 +1254,7 @@
   initAutofillDemo();
   initLegacyDemo();
   initDropsDemo();
+  initPricing();
   initPrivacyPromises();
   initPlatforms();
   initLiveDownloads();

@@ -37,7 +37,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -62,15 +62,15 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#features" id="nav-features">Features</a>
         <a href="#legacy" id="nav-legacy">Sera Legacy</a>
+        <a href="#pricing" id="nav-pricing">Pricing</a>
         <a href="#security" id="nav-security">Privacy</a>
         <a href="#platforms" id="nav-platforms">Platforms</a>
         <a href="#downloads" id="nav-downloads">Downloads</a>
-        <a href="#roadmap" id="nav-roadmap">Roadmap</a>
         <a href="#faq" id="nav-faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
-        <span class="staging-tag" id="header-staging-tag">v1.0.2 · Desktop Live</span>
+        <span class="staging-tag" id="header-staging-tag">v1.0.10</span>
         <a href="#downloads" class="btn btn-primary btn-sm" id="header-cta">
           Download
         </a>
@@ -97,14 +97,14 @@
     <nav class="mobile-drawer-links" aria-label="Mobile navigation">
       <a href="#features">Features</a>
       <a href="#legacy">Sera Legacy</a>
+      <a href="#pricing">Pricing</a>
       <a href="#security">Privacy</a>
       <a href="#platforms">Platforms</a>
       <a href="#downloads">Downloads</a>
-      <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="mobile-drawer-foot">
-      <span class="staging-tag" id="mobile-staging-tag">v1.0.2 · Desktop Live</span>
+      <span class="staging-tag" id="mobile-staging-tag">SERA v1.0.10</span>
       <a href="#downloads" class="btn btn-primary" id="mobile-drawer-cta">Download</a>
     </div>
   </div>
@@ -119,9 +119,10 @@
             One private vault for your passwords, your family, and your legacy.
           </h1>
           <p class="hero-lead">
-            SERA is a private password manager built around simple Spaces, printable Backup Cards,
-            safe browser autofill, and thoughtful family access — designed to stay effortless on
-            ordinary days and dependable when it matters most.
+            Most password managers got bloated with pop-ups, upsells, and features nobody asked
+            for. We built SERA to simply do its job right—simple Spaces, printable Backup Cards,
+            clean autofill, and thoughtful access for your family—using the same app we trust
+            with our own households every day.
           </p>
           <p class="hero-note" id="hero-staging-note">
             Currently in active development — early preview by Legacy Computing Services LLC.
@@ -322,8 +323,8 @@
           <p class="eyebrow">What SERA Does</p>
           <h2 class="section-heading" id="features-heading">Simple every day. Serious underneath.</h2>
           <p class="section-lead">
-            Instead of burying households under confusing security jargon, SERA puts strong privacy
-            behind a clean, plain-English design built for everyday life.
+            No pop-ups, no upsells, and no security jargon you need a dictionary for. Just a clean
+            app that protects your logins and stays out of your way.
           </p>
         </div>
 
@@ -338,8 +339,8 @@
             </p>
             <ul class="feature-points">
               <li>Every shared Space gets its own private lock</li>
-              <li>Only the family members you invite can open shared logins</li>
-              <li>Move an account into Family Space with a single switch</li>
+              <li>Drag-and-drop or right-click to move accounts between Spaces</li>
+              <li>Optional local Smart Organize groups matching logins offline</li>
             </ul>
           </article>
 
@@ -379,9 +380,9 @@
               for separate authenticator apps, password checkups, or recovery tools.
             </p>
             <ul class="feature-points">
-              <li>Built-in 6-digit login codes with a camera QR scanner</li>
-              <li>Private Safety Checkup &amp; Travel Mode to hide sensitive folders on the road</li>
-              <li>Safe password recovery using a paper Recovery Key or a trusted family member</li>
+              <li>Windows Hello, Touch ID &amp; Face ID quick unlock built in</li>
+              <li>Built-in 6-digit login codes tab (Authenticator) + QR scanner</li>
+              <li>Password Rotation Reminders, Remember SSO &amp; Travel Mode</li>
             </ul>
           </article>
         </div>
@@ -392,7 +393,7 @@
     <section class="section-band band-navy" id="legacy" aria-labelledby="legacy-heading">
       <div class="container legacy-split">
         <div class="reveal">
-          <p class="eyebrow">Sera Legacy Mode</p>
+          <p class="eyebrow">Sera Legacy Mode · Included with Family ($40/yr)</p>
           <h2 class="section-heading" id="legacy-heading">
             Peace of mind for the people you leave behind.
           </h2>
@@ -454,6 +455,27 @@
       </div>
     </section>
 
+    <!-- Pricing (#pricing) -->
+    <section class="section-band band-deep" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Simple Yearly Pricing</p>
+          <h2 class="section-heading" id="pricing-heading">Straightforward plans. No surprises.</h2>
+          <p class="section-lead">
+            Every plan starts with a 14-day free trial. No tricks, no countdown timers—if you stop
+            paying later, your passwords stay readable, copyable, and exportable.
+          </p>
+        </div>
+
+        <div class="pricing-grid reveal" id="pricing-grid"></div>
+
+        <p class="pricing-footnote reveal">
+          All plans are billed yearly. Already have a license key or want to manage an existing
+          subscription? <a href="../account/">Open My Account &amp; Licenses →</a>
+        </p>
+      </div>
+    </section>
+
     <!-- Privacy Overview (#security) -->
     <section class="section-band band-deep" id="security" aria-labelledby="security-heading">
       <div class="container">
@@ -461,8 +483,9 @@
           <p class="eyebrow">Built for Real Privacy</p>
           <h2 class="section-heading" id="security-heading">Private by design. Not even we can see your passwords.</h2>
           <p class="section-lead">
-            You shouldn't have to learn security jargon to know your family's accounts are safe.
-            SERA locks everything on your device automatically — so only you hold the keys.
+            We could bore you with buzzwords about encryption standards—but the short version is
+            simple. Everything locks on your device automatically, and we use SERA ourselves every
+            day because we built it to trust it.
           </p>
         </div>
 
@@ -511,8 +534,8 @@
           <p class="eyebrow">Where It Runs</p>
           <h2 class="section-heading" id="platforms-heading">Designed for the devices you use every day.</h2>
           <p class="section-lead">
-            Your vault works smoothly across your browser, computer, and future mobile apps — with
-            the option to stay completely offline or host it yourself.
+            Your vault runs right on the devices you actually use—with the option to keep it
+            completely offline or host your own sync server under your own roof.
           </p>
         </div>
 
@@ -527,11 +550,11 @@
           <p class="eyebrow">Desktop Releases</p>
           <h2 class="section-heading" id="downloads-heading">Download SERA for Windows &amp; Mac.</h2>
           <p class="section-lead">
-            Installer links and checksums update automatically from our live release server—always
-            delivering the latest build with zero bloat.
+            Grab the latest Windows or Mac installer straight from our release server. No
+            bloatware, no bundled extras—just SERA.
           </p>
           <div class="download-meta-row">
-            <span class="download-version-pill" id="download-version-badge">Latest Release: v1.0.2</span>
+            <span class="download-version-pill" id="download-version-badge">Latest Release: v1.0.10</span>
             <span class="download-updated mono" id="download-updated-label">Hosted on downloads.legacycomputingservices.com</span>
           </div>
         </div>
@@ -545,10 +568,10 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Development Status</p>
-          <h2 class="section-heading" id="roadmap-heading">From working core vault to public launch.</h2>
+          <h2 class="section-heading" id="roadmap-heading">Where SERA stands today and what's next.</h2>
           <p class="section-lead">
-            The core app is built and being tested internally. We are sharing this preview while
-            finishing signed desktop installers and early-access onboarding.
+            Windows and Mac desktop apps (v1.0.10) and the browser extension are live today, with
+            iOS running in TestFlight while we wrap up first-run signing polish and public checkout.
           </p>
         </div>
 
@@ -557,12 +580,11 @@
         <!-- Early Access Interest Form -->
         <div class="staging-box surface reveal" id="staging-updates">
           <div>
-            <p class="eyebrow">Early Access</p>
-            <h3 class="staging-box-title">Interested when SERA launches?</h3>
+            <p class="eyebrow">Questions &amp; Updates</p>
+            <h3 class="staging-box-title">Questions, feedback, or Managed IT?</h3>
             <p class="staging-box-copy">
-              We are finalizing signed desktop installers, cloud sync onboarding, and public
-              documentation before opening general access. Leave your details below to hear first
-              when beta access opens.
+              Want iOS TestFlight access, team licensing, or a quick walkthrough of SERA with Legacy
+              Computing Services? Leave your details below and we'll follow up directly.
             </p>
             <p class="staging-box-note" id="staging-form-status-note">
               Requests are delivered directly to the Legacy Computing Services inquiry desk.
@@ -680,9 +702,10 @@
           <ul class="footer-links">
             <li><a href="#features">Features</a></li>
             <li><a href="#legacy">Sera Legacy</a></li>
+            <li><a href="#pricing">Pricing</a></li>
             <li><a href="#security">Privacy</a></li>
             <li><a href="#platforms">Platforms</a></li>
-            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#downloads">Downloads</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
@@ -711,7 +734,7 @@
               <a href="mailto:scott@legacycomputingservices.com">scott@legacycomputingservices.com</a>
             </li>
             <li id="footer-location">Bel Air, Maryland</li>
-            <li id="footer-version" class="mono">Preview Build v1.0.1</li>
+            <li id="footer-version" class="mono">Release v1.0.10</li>
           </ul>
         </div>
       </div>
@@ -726,7 +749,7 @@
   </footer>
 
   <script src="../assets/inquiry-handoff.js"></script>
-  <script src="data/site-data.js?v=2"></script>
-  <script src="script.js?v=2"></script>
+  <script src="data/site-data.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

@@ -2110,3 +2110,178 @@ button {
   font-size: 0.73rem;
   color: var(--text-muted);
 }
+
+/* ==========================================================================
+   Simple Yearly Pricing (#pricing)
+   ========================================================================== */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (max-width: 980px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
+  border: 1px solid var(--line-subtle);
+  border-radius: 20px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.pricing-card.is-highlighted {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: var(--specular-top), 0 0 36px -14px rgba(6, 182, 212, 0.45);
+}
+
+.pricing-card-head {
+  margin-bottom: 16px;
+}
+
+.pricing-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pricing-name {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pricing-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent-cyan-bright);
+  background: var(--accent-cyan-soft);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.pricing-tagline {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.pricing-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.pricing-amount {
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.pricing-period {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.pricing-sub {
+  margin: 4px 0 16px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.pricing-msp-pill {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  background: var(--accent-cyan-soft);
+  color: var(--accent-cyan-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.pricing-legacy-pill {
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-subtle);
+  background: rgba(15, 23, 42, 0.65);
+  color: var(--text-secondary);
+}
+
+.pricing-legacy-pill.is-included {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: var(--tone-emerald-soft);
+  color: #d1fae5;
+}
+
+.pricing-legacy-title {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pricing-legacy-detail {
+  margin: 3px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.pricing-features {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pricing-check {
+  flex-shrink: 0;
+  color: var(--accent-cyan-bright);
+  font-weight: 700;
+}
+
+.pricing-cta {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.pricing-footnote {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.pricing-footnote a {
+  color: var(--accent-cyan-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
