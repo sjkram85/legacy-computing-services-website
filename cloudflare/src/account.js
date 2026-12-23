@@ -862,7 +862,16 @@ export async function handlePortalLicenses(request, env, user, jsonResponse) {
     clip(body.provider_ref, 128),
     Number.isFinite(amountCents) ? amountCents : null,
     clip(body.currency, 8).toUpperCase() || 'USD',
-    clip(body.download_url, 500),
+    (() => {
+      const rawUrl = clip(body.download_url, 500);
+      if (!rawUrl) return '';
+      try {
+        const parsed = new URL(rawUrl);
+        return parsed.protocol === 'https:' ? parsed.toString() : '';
+      } catch {
+        return '';
+      }
+    })(),
     clip(body.purchased_at, 64) || new Date().toISOString(),
     clip(body.expires_at, 64),
     clip(body.notes, 1000)

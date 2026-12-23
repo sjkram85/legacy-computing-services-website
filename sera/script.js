@@ -958,6 +958,7 @@
         frame.hidden = true;
         frame.title = "Inquiry handoff";
         frame.setAttribute("aria-hidden", "true");
+        frame.setAttribute("sandbox", "");
         frame.style.display = "none";
         document.body.appendChild(frame);
       }
@@ -1027,8 +1028,8 @@
         name: name,
         email: email,
         service: "SERA — " + interest,
-        timelineBudget: "Early Access",
-        goal: "Early access interest for SERA (" + interest + ")",
+        budget: "Early Access",
+        details: "Early access / update interest for SERA (" + interest + ")",
         source: "legacycomputingservices.com/sera",
       };
 
@@ -1098,7 +1099,11 @@
       const parsed = new URL(String(raw || ""));
       return (
         parsed.protocol === "https:" &&
-        parsed.hostname === "downloads.legacycomputingservices.com"
+        parsed.hostname === "downloads.legacycomputingservices.com" &&
+        parsed.pathname.startsWith("/sera/") &&
+        !parsed.port &&
+        !parsed.username &&
+        !parsed.password
       );
     } catch {
       return false;
@@ -1208,8 +1213,8 @@
       }
 
       if (c.sha) {
-        const shaEl = el("p", "download-sha mono", `Verify (SHA-256): ${String(c.sha).slice(0, 12)}…`);
-        shaEl.title = `SHA-256: ${c.sha}`;
+        const shaEl = el("p", "download-sha mono", `SHA-256: ${String(c.sha)}`);
+        shaEl.style.wordBreak = "break-all";
         foot.appendChild(shaEl);
       } else if (!c.url) {
         foot.appendChild(el("p", "download-sha mono", "Publishes automatically once uploaded"));

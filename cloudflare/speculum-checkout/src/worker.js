@@ -658,8 +658,8 @@ async function handleStripeCreateSession(request, env) {
   });
   const session = await res.json().catch(() => ({}));
   if (!res.ok || !session.id || !session.url) {
-    const msg = (session.error && session.error.message) || 'Could not start Stripe checkout. Please try again.';
-    return jsonResponse(request, { ok: false, error: msg }, 502);
+    console.error('Stripe checkout session error:', session && session.error && session.error.message);
+    return jsonResponse(request, { ok: false, error: 'Could not start Stripe checkout. Please try again.' }, 502);
   }
 
   await env.DB.prepare(
@@ -697,15 +697,19 @@ async function handleStripeConfirmSession(request, env) {
   try {
     session = await fetchStripeSessionExpanded(stripeKey, sessionId);
   } catch (err) {
-    return jsonResponse(request, { ok: false, error: err.message }, 502);
+    console.error('Stripe confirm session error:', err && err.message);
+    return jsonResponse(request, { ok: false, error: 'Could not verify Stripe payment session. Please try again.' }, 502);
   }
 
   const meta = session.metadata || {};
-  if (meta.product && meta.product !== 'speculum_form') {
+  if (meta.product !== 'speculum_form') {
     return jsonResponse(request, { ok: false, error: 'Stripe session does not belong to Speculum Form.' }, 400);
   }
   if (session.payment_status !== 'paid') {
     return jsonResponse(request, { ok: false, error: 'Stripe payment has not settled yet.' }, 402);
+  }
+  if (String(session.currency || '').toLowerCase() !== 'usd') {
+    return jsonResponse(request, { ok: false, error: 'Unexpected payment currency.' }, 400);
   }
 
   const sku = clip(meta.sku, 64) || CATALOG.speculum_pro.sku;
@@ -786,6 +790,9 @@ async function handleStripeWebhook(request, env) {
   if (event.type === 'checkout.session.completed' && session.payment_status !== 'paid') {
     return jsonResponse(request, { ok: true, pending: true });
   }
+  if (event.type === 'checkout.session.async_payment_succeeded' && session.payment_status !== 'paid') {
+    return jsonResponse(request, { ok: true, pending: true });
+  }
   const meta = session.metadata || {};
   if (meta.product !== 'speculum_form') {
     return jsonResponse(request, { ok: true, ignored: true });
@@ -800,8 +807,16 @@ async function handleStripeWebhook(request, env) {
     }
   }
 
+  if (String(session.currency || '').toLowerCase() !== 'usd') {
+    return jsonResponse(request, { ok: false, error: 'Unexpected payment currency.' }, 400);
+  }
   const sku = clip(meta.sku, 64) || CATALOG.speculum_pro.sku;
   const item = CATALOG[sku] || CATALOG.speculum_pro;
+  const expectedCents = Math.round(Number(item.amount) * 100);
+  const subtotalCents = Number.isFinite(session.amount_subtotal) ? session.amount_subtotal : session.amount_total;
+  if (Number.isFinite(subtotalCents) && subtotalCents < expectedCents) {
+    return jsonResponse(request, { ok: false, error: 'Paid amount does not match product price.' }, 400);
+  }
   const payerEmail = clip(session.customer_details?.email || session.customer_email, 200).toLowerCase();
   const buyerEmail = clip(meta.buyerEmail || payerEmail, 200).toLowerCase();
   if (!buyerEmail || !buyerEmail.includes('@')) {

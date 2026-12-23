@@ -170,6 +170,7 @@ function jsonResponse(request, data, status = 200) {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
       ...corsHeaders(request)
     }
   });
@@ -223,7 +224,8 @@ async function verifySession(token, secret) {
     if (!valid) return null;
     const payload = JSON.parse(textDecoder.decode(fromBase64Url(body)));
     if (!payload || typeof payload !== 'object' || !payload.email || !payload.exp) return null;
-    if (Date.now() > Number(payload.exp)) return null;
+    const expMs = Number(payload.exp);
+    if (!Number.isFinite(expMs) || Date.now() > expMs) return null;
     return payload;
   } catch {
     return null;
@@ -425,7 +427,10 @@ async function handleGoogleAuth(request, env) {
 
   const [tokenInfo, profile] = await Promise.all([infoRes.json(), userRes.json()]);
   const expectedClient = clip(env.GOOGLE_CLIENT_ID, 256);
-  if (expectedClient && tokenInfo.aud !== expectedClient && tokenInfo.azp !== expectedClient) {
+  if (!expectedClient) {
+    return jsonResponse(request, { ok: false, error: 'Google sign-in is not configured.' }, 503);
+  }
+  if (tokenInfo.aud !== expectedClient && tokenInfo.azp !== expectedClient) {
     return jsonResponse(request, { ok: false, error: 'Google token was issued for a different client.' }, 403);
   }
 
