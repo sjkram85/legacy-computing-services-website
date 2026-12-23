@@ -72,6 +72,7 @@ export async function signSeraLicenseKey({
   tier,
   seats,
   days = 365,
+  allowPerpetual = false,
   privateKeyPem,
   nowMs = Date.now(),
 }) {
@@ -82,14 +83,27 @@ export async function signSeraLicenseKey({
     throw new Error(`Invalid Sera tier: ${tier}`);
   }
 
-  const parsedSeats = Number.isFinite(Number(seats))
-    ? Math.max(1, Math.min(65535, Math.floor(Number(seats))))
-    : normalizedTier === 'personal'
-      ? 1
-      : 5;
-  const parsedDays = Number.isFinite(Number(days))
-    ? Math.max(0, Math.floor(Number(days)))
-    : 365;
+  const rawSeats = seats === undefined || seats === null || seats === '' ? NaN : Number(seats);
+  let parsedSeats;
+  if (normalizedTier === 'personal') {
+    parsedSeats = 1;
+  } else if (normalizedTier === 'family') {
+    parsedSeats = Number.isInteger(rawSeats) && rawSeats >= 1 ? Math.min(5, rawSeats) : 5;
+  } else {
+    parsedSeats = Number.isInteger(rawSeats) && rawSeats >= 1 ? Math.min(1000, rawSeats) : 5;
+  }
+
+  if (days === '' || days === null || !Number.isFinite(Number(days))) {
+    throw new Error('Invalid license duration (days).');
+  }
+  const numericDays = Math.floor(Number(days));
+  if (numericDays === 0 && !allowPerpetual) {
+    throw new Error('Perpetual license duration requires allowPerpetual: true.');
+  }
+  if (numericDays < 0 || numericDays > 3650) {
+    throw new Error('License duration must be between 1 and 3650 days.');
+  }
+  const parsedDays = numericDays;
 
   const issuedDay = Math.floor(nowMs / MS_PER_DAY);
   const expiresDay = parsedDays === 0 ? 0 : Math.min(65535, issuedDay + parsedDays);

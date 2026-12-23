@@ -134,12 +134,13 @@ const SKU_CATALOG = {
 
 function mapStripePriceToSku(env, priceId) {
   if (!priceId) return null;
-  if (priceId === env.STRIPE_PRICE_PERSONAL_ANNUAL) return 'sera_personal';
-  if (priceId === env.STRIPE_PRICE_FAMILY_ANNUAL) return 'sera_family';
-  if (priceId === env.STRIPE_PRICE_SMB_ANNUAL) return 'sera_smb';
-  if (priceId === env.STRIPE_PRICE_OWNLEDGER_PERSONAL) return 'ownledger_personal';
-  if (priceId === env.STRIPE_PRICE_OWNLEDGER_PRO) return 'ownledger_pro';
-  if (priceId === env.STRIPE_PRICE_SPECULUM_PRO) return 'speculum_pro';
+  const trim = (v) => String(v || '').trim();
+  if (trim(env.STRIPE_PRICE_PERSONAL_ANNUAL) && priceId === trim(env.STRIPE_PRICE_PERSONAL_ANNUAL)) return 'sera_personal';
+  if (trim(env.STRIPE_PRICE_FAMILY_ANNUAL) && priceId === trim(env.STRIPE_PRICE_FAMILY_ANNUAL)) return 'sera_family';
+  if (trim(env.STRIPE_PRICE_SMB_ANNUAL) && priceId === trim(env.STRIPE_PRICE_SMB_ANNUAL)) return 'sera_smb';
+  if (trim(env.STRIPE_PRICE_OWNLEDGER_PERSONAL) && priceId === trim(env.STRIPE_PRICE_OWNLEDGER_PERSONAL)) return 'ownledger_personal';
+  if (trim(env.STRIPE_PRICE_OWNLEDGER_PRO) && priceId === trim(env.STRIPE_PRICE_OWNLEDGER_PRO)) return 'ownledger_pro';
+  if (trim(env.STRIPE_PRICE_SPECULUM_PRO) && priceId === trim(env.STRIPE_PRICE_SPECULUM_PRO)) return 'speculum_pro';
   return null;
 }
 
@@ -228,8 +229,12 @@ export async function handleUnifiedStripeWebhook(request, env, jsonResponse) {
   const eventType = String(event && event.type || '');
 
   if (eventType === 'checkout.session.completed' || eventType === 'checkout.session.async_payment_succeeded') {
+    // Only treat confirmed paid checkouts as eligible for full 365-day offline license keys.
+    // Free 14-day trials (`no_payment_required`) must NEVER mint a 365-day unrevocable offline key.
     const paymentStatus = String(obj.payment_status || '');
-    if (eventType === 'checkout.session.completed' && paymentStatus !== 'paid' && paymentStatus !== 'no_payment_required') {
+    const isTrialNoPayment =
+      eventType === 'checkout.session.completed' && paymentStatus === 'no_payment_required';
+    if (eventType === 'checkout.session.completed' && paymentStatus !== 'paid' && !isTrialNoPayment) {
       return jsonResponse(request, { ok: true, pending: true });
     }
 
@@ -240,14 +245,19 @@ export async function handleUnifiedStripeWebhook(request, env, jsonResponse) {
       return jsonResponse(request, { ok: true, ignored: true, reason: 'missing_email' });
     }
 
-    const meta = obj.metadata || {};
+    // Fail closed: resolve SKU strictly from authoritative Stripe line items (never trust caller metadata).
     const lineItem = await resolveStripeCheckoutLineItem(env, obj);
-    const skuKey =
-      mapStripePriceToSku(env, lineItem && lineItem.priceId) ||
-      (SKU_CATALOG[meta.product_sku] ? meta.product_sku : null);
-
+    if (!lineItem || !lineItem.priceId) {
+      return jsonResponse(request, { ok: false, error: 'Unable to resolve Stripe line item.' }, 502);
+    }
+    const skuKey = mapStripePriceToSku(env, lineItem.priceId);
     if (!skuKey || !SKU_CATALOG[skuKey]) {
       return jsonResponse(request, { ok: true, ignored: true, reason: 'unmapped_sku' });
+    }
+
+    const currency = clip(obj.currency, 8).toUpperCase();
+    if (!isTrialNoPayment && currency && currency !== 'USD') {
+      return jsonResponse(request, { ok: false, error: 'Unexpected checkout currency.' }, 400);
     }
 
     const spec = SKU_CATALOG[skuKey];
@@ -255,7 +265,7 @@ export async function handleUnifiedStripeWebhook(request, env, jsonResponse) {
     const recordId = `stripe-${providerRef}`;
     const seats =
       skuKey === 'sera_smb'
-        ? Math.max(1, Math.floor((lineItem && lineItem.quantity) || Number(meta.seats) || spec.defaultSeats))
+        ? Math.max(1, Math.min(1000, Math.floor(Number(lineItem.quantity) || spec.defaultSeats)))
         : spec.defaultSeats;
 
     // Avoid re-minting a new license key on duplicate webhook deliveries.
@@ -266,11 +276,17 @@ export async function handleUnifiedStripeWebhook(request, env, jsonResponse) {
     let licenseKey = (existing && existing.license_key) || '';
     let expiresAt = (existing && existing.expires_at) || '';
 
-    if (!licenseKey && spec.seraTier && clip(env.SERA_LICENSE_PRIVATE_KEY_PEM, 4096)) {
+    if (isTrialNoPayment) {
+      // Track trial status without minting a 365-day offline Ed25519 key.
+      if (!expiresAt) {
+        expiresAt = new Date(Date.now() + 14 * 86_400_000).toISOString();
+      }
+    } else if (!licenseKey && spec.seraTier && clip(env.SERA_LICENSE_PRIVATE_KEY_PEM, 4096)) {
       const signed = await signSeraLicenseKey({
         tier: spec.seraTier,
         seats,
         days: spec.perpetual ? 0 : 365,
+        allowPerpetual: Boolean(spec.perpetual),
         privateKeyPem: env.SERA_LICENSE_PRIVATE_KEY_PEM,
       });
       licenseKey = signed.licenseKey;
@@ -288,11 +304,11 @@ export async function handleUnifiedStripeWebhook(request, env, jsonResponse) {
       tier: spec.tier,
       seats,
       license_key: licenseKey,
-      status: 'active',
+      status: isTrialNoPayment ? 'trialing' : 'active',
       provider: 'stripe',
       provider_ref: providerRef,
       amount_cents: Number.isFinite(obj.amount_total) ? Math.round(obj.amount_total) : null,
-      currency: clip(obj.currency, 8).toUpperCase() || 'USD',
+      currency: currency || 'USD',
       download_url: spec.downloadUrl,
       purchased_at: new Date().toISOString(),
       expires_at: expiresAt,
@@ -376,24 +392,41 @@ export async function handleInternalLicenseSync(request, env, jsonResponse) {
   };
 
   const recordId = clip(body.id, 128) || `sync-${providerRef}`;
-  const seats = Math.max(1, Math.min(1000, Number(body.seats || spec.defaultSeats) || 1));
-  const status = ['active', 'expired', 'revoked'].includes(String(body.status))
+  const seats =
+    skuKey === 'sera_smb'
+      ? Math.max(1, Math.min(1000, Number(body.seats || spec.defaultSeats) || 1))
+      : spec.defaultSeats;
+  const status = ['active', 'trialing', 'expired', 'revoked'].includes(String(body.status))
     ? String(body.status)
     : 'active';
 
-  // Preserve any existing offline license key, or mint one for Sera if configured.
+  // Preserve any existing offline license key, or mint one only for confirmed paid active periods (> 14 days).
   const existing = await env.DB.prepare(
-    'SELECT license_key FROM product_licenses WHERE id = ?'
+    'SELECT license_key, expires_at FROM product_licenses WHERE id = ?'
   ).bind(recordId).first().catch(() => null);
   let licenseKey = clip(body.license_key, 2048) || (existing && existing.license_key) || '';
-  if (!licenseKey && status === 'active' && spec.seraTier && clip(env.SERA_LICENSE_PRIVATE_KEY_PEM, 4096)) {
+  let expiresAt = clip(body.expires_at, 64) || (existing && existing.expires_at) || '';
+  const rawExpMs = expiresAt ? Date.parse(expiresAt) : NaN;
+  const remainingDays = Number.isFinite(rawExpMs)
+    ? Math.floor((rawExpMs - Date.now()) / 86_400_000)
+    : null;
+  const isLikelyTrial = status === 'trialing' || (remainingDays !== null && remainingDays <= 14);
+  if (
+    !licenseKey &&
+    status === 'active' &&
+    !isLikelyTrial &&
+    spec.seraTier &&
+    clip(env.SERA_LICENSE_PRIVATE_KEY_PEM, 4096)
+  ) {
+    const mintDays = remainingDays !== null && remainingDays > 0 ? Math.min(365, remainingDays) : 365;
     const signed = await signSeraLicenseKey({
       tier: spec.seraTier,
       seats,
-      days: 365,
+      days: mintDays,
       privateKeyPem: env.SERA_LICENSE_PRIVATE_KEY_PEM,
     });
     licenseKey = signed.licenseKey;
+    expiresAt = signed.expiresAt || expiresAt;
   }
 
   await upsertProductLicense(env.DB, {
@@ -412,7 +445,7 @@ export async function handleInternalLicenseSync(request, env, jsonResponse) {
     currency: clip(body.currency, 8).toUpperCase() || 'USD',
     download_url: spec.downloadUrl,
     purchased_at: clip(body.purchased_at, 64) || new Date().toISOString(),
-    expires_at: clip(body.expires_at, 64),
+    expires_at: expiresAt,
     notes: '',
   });
 

@@ -285,7 +285,7 @@ export async function handleRequestCustomerCode(request, env, jsonResponse) {
     );
   }
 
-  // Enforce 60-second resend cooldown per email.
+  // Enforce 60-second resend cooldown and hourly cap (5 codes/hr) per email.
   const latest = await env.DB.prepare(
     'SELECT created_at FROM customer_auth_codes WHERE email = ? ORDER BY created_at DESC LIMIT 1'
   ).bind(email).first();
@@ -298,6 +298,17 @@ export async function handleRequestCustomerCode(request, env, jsonResponse) {
         message: 'If an account or history matches that email, we sent a 6-digit sign-in code.',
       });
     }
+  }
+
+  const oneHourAgoIso = new Date(Date.now() - 3600 * 1000).toISOString();
+  const hourlyCountRow = await env.DB.prepare(
+    'SELECT COUNT(*) AS cnt FROM customer_auth_codes WHERE email = ? AND created_at >= ?'
+  ).bind(email, oneHourAgoIso).first();
+  if (Number((hourlyCountRow && hourlyCountRow.cnt) || 0) >= 5) {
+    return jsonResponse(request, {
+      ok: true,
+      message: 'If an account or history matches that email, we sent a 6-digit sign-in code.',
+    });
   }
 
   const now = new Date();
@@ -352,26 +363,31 @@ export async function handleVerifyCustomerCode(request, env, jsonResponse, signS
     return jsonResponse(request, { ok: false, error: 'That code is invalid or expired. Request a new one.' }, 401);
   }
 
-  if (Date.now() > Date.parse(String(row.expires_at))) {
+  const expiresMs = Date.parse(String(row.expires_at));
+  if (!Number.isFinite(expiresMs) || Date.now() > expiresMs) {
     return jsonResponse(request, { ok: false, error: 'That code has expired. Please request a new one.' }, 401);
   }
 
-  const attempts = Number(row.attempts || 0);
-  if (attempts >= OTP_MAX_ATTEMPTS) {
+  // Atomically reserve an attempt slot before verifying to prevent concurrent brute-force races.
+  const attemptRes = await env.DB.prepare(
+    "UPDATE customer_auth_codes SET attempts = attempts + 1 WHERE id = ? AND used_at = '' AND attempts < ?"
+  ).bind(row.id, OTP_MAX_ATTEMPTS).run();
+  if (!attemptRes.meta || Number(attemptRes.meta.changes || 0) !== 1) {
     return jsonResponse(request, { ok: false, error: 'Too many attempts. Please request a new code.' }, 429);
   }
 
   const candidateHash = await hashOtp(code, String(row.salt), email);
   if (!constantTimeEqualHex(candidateHash, String(row.code_hash))) {
-    await env.DB.prepare(
-      'UPDATE customer_auth_codes SET attempts = attempts + 1 WHERE id = ?'
-    ).bind(row.id).run();
     return jsonResponse(request, { ok: false, error: 'That code did not match. Please try again.' }, 401);
   }
 
-  await env.DB.prepare(
-    'UPDATE customer_auth_codes SET used_at = ? WHERE id = ?'
+  // Atomically redeem the code single-use so concurrent requests cannot mint duplicate sessions.
+  const redeemRes = await env.DB.prepare(
+    "UPDATE customer_auth_codes SET used_at = ? WHERE id = ? AND used_at = ''"
   ).bind(new Date().toISOString(), row.id).run();
+  if (!redeemRes.meta || Number(redeemRes.meta.changes || 0) !== 1) {
+    return jsonResponse(request, { ok: false, error: 'That code has already been used. Please request a new one.' }, 401);
+  }
 
   const exp = Date.now() + CUSTOMER_SESSION_TTL_SECONDS * 1000;
   const sessionToken = await signSessionFn({ typ: 'customer', email, brand, exp }, secret);
@@ -421,14 +437,9 @@ async function queryCustomerSummary(db, email) {
   const inquiries = inquiriesRes.results || [];
   const proposals = proposalsRes.results || [];
 
-  // Collect exact matched names (lowercased) & student IDs to link tickets/quotes/invoices/sessions.
-  const matchedNames = new Set();
-  for (const c of customers) if (c.name) matchedNames.add(String(c.name).trim().toLowerCase());
-  for (const s of students) if (s.name) matchedNames.add(String(s.name).trim().toLowerCase());
-  for (const r of academyRequests) if (r.name) matchedNames.add(String(r.name).trim().toLowerCase());
-
+  // Link strictly by verified customer email / verified student IDs — never by unverified display names.
   const studentIds = students.map((s) => s.id).filter(Boolean);
-  const nameList = Array.from(matchedNames).slice(0, 20);
+  const customerIds = customers.map((c) => c.id).filter(Boolean);
 
   // Unified Licenses (`product_licenses` + legacy `speculum_licenses`)
   const licenses = [];
@@ -491,66 +502,62 @@ async function queryCustomerSummary(db, email) {
     }
   }
 
-  // Academy Sessions matched by studentId or student name
+  // Academy Sessions matched strictly by verified studentId (no unverified name join).
   let academySessions = [];
-  if (studentIds.length || nameList.length) {
-    const clauses = [];
-    const binds = [];
-    if (studentIds.length) {
-      clauses.push(`studentId IN (${studentIds.map(() => '?').join(', ')})`);
-      binds.push(...studentIds);
-    }
-    if (nameList.length) {
-      clauses.push(`lower(student) IN (${nameList.map(() => '?').join(', ')})`);
-      binds.push(...nameList);
-    }
+  if (studentIds.length) {
     const res = await db.prepare(
       `SELECT id, student, studentId, kind, status, date, start, end, coach, location, program, invoiceId
        FROM academy_sessions
-       WHERE ${clauses.join(' OR ')}
+       WHERE studentId IN (${studentIds.map(() => '?').join(', ')})
        ORDER BY date DESC, start DESC`
-    ).bind(...binds).all();
+    ).bind(...studentIds).all();
     academySessions = res.results || [];
   }
 
-  // Tickets & Quotes matched by exact customer name
+  // Tickets & Quotes matched only when verified customerEmail / customerId columns exist (never by name).
   let tickets = [];
   let quotes = [];
-  if (nameList.length) {
-    const placeholders = nameList.map(() => '?').join(', ');
-    const [tRes, qRes] = await Promise.all([
-      db.prepare(
-        `SELECT id, created, updated, customer, issue, status, priority, openedOn, dueOn
-         FROM tickets
-         WHERE lower(customer) IN (${placeholders})
-         ORDER BY created DESC`
-      ).bind(...nameList).all(),
-      db.prepare(
-        `SELECT id, number, created, customer, status, issuedOn, validUntil, tax
-         FROM quotes
-         WHERE lower(customer) IN (${placeholders})
-         ORDER BY created DESC`
-      ).bind(...nameList).all(),
-    ]);
+  const ticketCols = await getTableColumns(db, 'tickets');
+  const quoteCols = await getTableColumns(db, 'quotes');
+  if (ticketCols.has('customerEmail')) {
+    const tRes = await db.prepare(
+      `SELECT id, created, updated, customer, issue, status, priority, openedOn, dueOn
+       FROM tickets
+       WHERE lower(customerEmail) = ?
+       ORDER BY created DESC`
+    ).bind(email).all();
     tickets = tRes.results || [];
+  } else if (ticketCols.has('customerId') && customerIds.length) {
+    const tRes = await db.prepare(
+      `SELECT id, created, updated, customer, issue, status, priority, openedOn, dueOn
+       FROM tickets
+       WHERE customerId IN (${customerIds.map(() => '?').join(', ')})
+       ORDER BY created DESC`
+    ).bind(...customerIds).all();
+    tickets = tRes.results || [];
+  }
+  if (quoteCols.has('customerEmail')) {
+    const qRes = await db.prepare(
+      `SELECT id, number, created, customer, status, issuedOn, validUntil, tax
+       FROM quotes
+       WHERE lower(customerEmail) = ?
+       ORDER BY created DESC`
+    ).bind(email).all();
+    quotes = qRes.results || [];
+  } else if (quoteCols.has('customerId') && customerIds.length) {
+    const qRes = await db.prepare(
+      `SELECT id, number, created, customer, status, issuedOn, validUntil, tax
+       FROM quotes
+       WHERE customerId IN (${customerIds.map(() => '?').join(', ')})
+       ORDER BY created DESC`
+    ).bind(...customerIds).all();
     quotes = qRes.results || [];
   }
 
-  // Invoices matched by customerEmail (if column exists) OR matched customer/student name
+  // Invoices matched strictly by verified customerEmail (no unverified name join).
   let invoices = [];
   const hasInvoiceEmail = invoiceCols.has('customerEmail');
-  const invClauses = [];
-  const invBinds = [];
   if (hasInvoiceEmail) {
-    invClauses.push('lower(customerEmail) = ?');
-    invBinds.push(email);
-  }
-  if (nameList.length) {
-    invClauses.push(`lower(customer) IN (${nameList.map(() => '?').join(', ')})`);
-    invBinds.push(...nameList);
-  }
-
-  if (invClauses.length) {
     const extraCols = [
       invoiceCols.has('paymentMethod') ? 'paymentMethod' : "'' AS paymentMethod",
       invoiceCols.has('paidOn') ? 'paidOn' : "'' AS paidOn",
@@ -558,9 +565,9 @@ async function queryCustomerSummary(db, email) {
     const invRes = await db.prepare(
       `SELECT id, number, created, customer, status, issuedOn, dueOn, quoteNumber, tax, brand, paymentLink, sessionId, packageName, ${extraCols.join(', ')}
        FROM invoices
-       WHERE ${invClauses.join(' OR ')}
+       WHERE lower(customerEmail) = ?
        ORDER BY created DESC, issuedOn DESC`
-    ).bind(...invBinds).all();
+    ).bind(email).all();
     invoices = invRes.results || [];
   }
 
