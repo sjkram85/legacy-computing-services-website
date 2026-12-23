@@ -211,7 +211,7 @@
         if (p >= 1) {
           wrap.remove();
           flying = false;
-          scheduleNext(24000 + Math.random() * 14000);
+          scheduleNext(7000 + Math.random() * 5000);
           return;
         }
         const curX = startX + (endX - startX) * p;
@@ -238,7 +238,7 @@
     }
 
     // First graceful flyby shortly after load so visitors catch the Easter egg
-    scheduleNext(2200);
+    scheduleNext(1200);
   }
 
   /* ------------------------------------------------------------------------ */
