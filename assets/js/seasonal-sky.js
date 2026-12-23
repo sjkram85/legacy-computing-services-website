@@ -68,8 +68,8 @@
         50% { transform: translateY(-10px) rotate(1.2deg); }
       }
       @keyframes legacy-rudolph-glow {
-        0%, 100% { opacity: 0.72; r: 2.3; }
-        50% { opacity: 1; r: 3.1; }
+        0%, 100% { opacity: 0.68; }
+        50% { opacity: 1; }
       }
       @keyframes legacy-stardust-fade {
         0% { transform: translate(0, 0) scale(1); opacity: 0.85; }
@@ -105,57 +105,60 @@
     const layer = createOverlay('div');
 
     // Crisp side-profile silhouette: sleigh + Santa + gift sack + curved reins + 4 reindeer
+    // Outer <g transform="translate(x,y)"> holds position; inner <g class="cls"> handles hop so CSS never overrides position!
     function deerSvg(x, y, cls, isRudolph) {
       return `
-        <g class="${cls}" transform="translate(${x},${y})">
-          <!-- antlers -->
-          <path d="M29 6 L31 0 M31 2.5 L34 1 M30 4 L27.5 1.5 M27 6.5 L26 2" stroke="${fillColor}" stroke-width="1.15" stroke-linecap="round" fill="none"/>
-          <!-- body & neck & head -->
-          <path d="M5 17 C7 13, 16 12, 22 13 C25 13.5, 27 10, 29 7.5 L33.5 7.5 C34.8 7.5, 35.5 8.8, 34.4 9.7 L31.2 11.4 C30 14, 28 17.5, 24 19 L21 20 C16 21, 10 21, 6 19.5 Z" fill="${fillColor}"/>
-          <!-- tail -->
-          <path d="M5 17 L2 14.5 L3.8 18 Z" fill="${fillColor}"/>
-          <!-- galloping front legs -->
-          <path d="M24 18.5 L29.5 22.5 L33 21.5" stroke="${fillColor}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M22.5 19 L26.5 24 L29 25.5" stroke="${fillColor}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <!-- galloping back legs -->
-          <path d="M9 19 L4.5 23 L1 24" stroke="${fillColor}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M11 19.5 L8 24 L5 26" stroke="${fillColor}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          ${isRudolph ? '<circle class="legacy-rudolph-nose" cx="35.1" cy="8.8" r="2.5" fill="#ff5a5f" style="filter:drop-shadow(0 0 6px #ff5a5f)"/>' : ''}
+        <g transform="translate(${x},${y})">
+          <g class="${cls}">
+            <!-- branching antlers -->
+            <path d="M29 6 L31.5 -2 M31 1.5 L35 -0.5 M30 3.5 L26.5 1 M26.5 6.5 L24.5 0.5 M25.5 3 L23 2" stroke="${fillColor}" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+            <!-- body, chest, neck & snout -->
+            <path d="M4 17 C6 12, 16 11, 22.5 12.5 C25.5 13, 27.5 9.5, 29.5 6.5 L35 6.5 C36.5 6.6, 37.2 8.2, 35.8 9.2 L32 11.4 C30.5 14.5, 28.2 18, 24 19.5 L20.5 20.5 C15 21.5, 9 21.5, 5 19.5 Z" fill="${fillColor}"/>
+            <!-- fluffy tail -->
+            <path d="M4.5 17 L0.5 13.5 L3 18.5 Z" fill="${fillColor}"/>
+            <!-- leaping front legs -->
+            <path d="M24 19 L30.5 23 L35 21.5" stroke="${fillColor}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M22 19.5 L27 25 L30.5 26.5" stroke="${fillColor}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- leaping back legs -->
+            <path d="M9 19.5 L4 24 L0 25" stroke="${fillColor}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M11 20 L7.5 25 L4 27.5" stroke="${fillColor}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            ${isRudolph ? '<circle class="legacy-rudolph-nose" cx="36.8" cy="8.1" r="2.7" fill="#ff4d52" style="filter:drop-shadow(0 0 7px #ff4d52)"/>' : ''}
+          </g>
         </g>
       `;
     }
 
     const svgMarkup = `
-      <svg viewBox="0 0 290 66" width="290" height="66" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible;">
-        <!-- Reins connecting sleigh to deer team -->
-        <path d="M78 33 Q102 42 128 31 Q154 27 176 28 Q202 27 224 28 Q245 27 265 25" stroke="${reinColor}" stroke-width="1.15" fill="none" stroke-linecap="round"/>
-        <path d="M78 35 Q102 45 129 33 Q155 30 177 30 Q203 30 225 30 Q246 29 266 27" stroke="${reinColor}" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+      <svg viewBox="0 0 320 74" width="320" height="74" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible;">
+        <!-- Reins connecting sleigh to reindeer team -->
+        <path d="M84 40 Q108 48 134 36 Q160 32 184 32 Q212 31 238 30 Q262 29 282 26" stroke="${reinColor}" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M84 42 Q109 51 135 38 Q161 35 185 35 Q213 34 239 33 Q263 32 283 28" stroke="${reinColor}" stroke-width="0.95" fill="none" stroke-linecap="round"/>
 
         <!-- Sleigh runners -->
-        <path d="M4 54 C14 55, 62 55, 72 52 C79 50, 82 44, 77 40 C74 38, 70 40, 72 43" stroke="${fillColor}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-        <path d="M22 45 L22 54 M52 44 L52 53" stroke="${fillColor}" stroke-width="2" stroke-linecap="round"/>
+        <path d="M4 60 C16 62, 68 62, 79 58 C87 55, 90 48, 84 44 C80 41, 76 44, 79 47" stroke="${fillColor}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M24 51 L24 60 M56 50 L56 59" stroke="${fillColor}" stroke-width="2.1" stroke-linecap="round"/>
 
         <!-- Gift sack -->
-        <path d="M12 43 C9 34, 13 24, 21 22 C29 21, 35 28, 36 39 Z" fill="${fillColor}"/>
-        <path d="M18 22 L15 17 L21 19 L24 16 L24 22 Z" fill="${fillColor}"/>
+        <path d="M12 49 C9 38, 13 28, 22 25 C30 24, 37 32, 38 44 Z" fill="${fillColor}"/>
+        <path d="M18 25 L15 19 L22 21.5 L25 18 L25 25 Z" fill="${fillColor}"/>
 
-        <!-- Santa torso & raised waving arm & hat -->
-        <path d="M40 42 C39 32, 42 23, 49 21 C56 21, 60 28, 60 39 Z" fill="${fillColor}"/>
-        <circle cx="51" cy="17.5" r="5" fill="${fillColor}"/>
+        <!-- Santa torso, beard, hat & waving arm -->
+        <path d="M42 48 C41 36, 44 26, 52 24 C60 24, 64 32, 64 45 Z" fill="${fillColor}"/>
+        <circle cx="53.5" cy="20" r="5.3" fill="${fillColor}"/>
         <!-- Classic curved Santa hat + pom-pom -->
-        <path d="M46 16 C47 9, 53 6, 45 5 C49 7, 50 11, 56 15 Z" fill="${fillColor}"/>
-        <circle cx="44" cy="5.5" r="2.2" fill="${fillColor}"/>
+        <path d="M48 18.5 C49 10, 56 6, 46 5.5 C51 8, 52.5 12, 59 17.5 Z" fill="${fillColor}"/>
+        <circle cx="45" cy="6" r="2.5" fill="${fillColor}"/>
         <!-- Arm holding reins -->
-        <path d="M56 27 L67 32" stroke="${fillColor}" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M59 30 L72 37" stroke="${fillColor}" stroke-width="3.4" stroke-linecap="round"/>
 
         <!-- Curved sleigh body -->
-        <path d="M8 38 C16 40, 30 43, 48 42 C60 41, 69 36, 75 28 C78 24, 83 25, 81 30 C77 39, 68 47, 52 48 L18 48 C10 48, 5 43, 8 38 Z" fill="${fillColor}"/>
+        <path d="M8 43 C17 45, 32 49, 51 48 C64 47, 74 41, 80 32 C83 27, 89 29, 86 35 C82 45, 72 54, 55 54 L19 54 C10 54, 5 49, 8 43 Z" fill="${fillColor}"/>
 
         <!-- 4 leaping reindeer (front one is Rudolph!) -->
-        ${deerSvg(102, 20, 'legacy-deer-a', false)}
-        ${deerSvg(146, 17, 'legacy-deer-b', false)}
-        ${deerSvg(192, 16, 'legacy-deer-a', false)}
-        ${deerSvg(238, 12, 'legacy-deer-b', true)}
+        ${deerSvg(108, 24, 'legacy-deer-a', false)}
+        ${deerSvg(156, 20, 'legacy-deer-b', false)}
+        ${deerSvg(206, 18, 'legacy-deer-a', false)}
+        ${deerSvg(256, 14, 'legacy-deer-b', true)}
       </svg>
     `;
 
@@ -181,10 +184,10 @@
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const scale = vw < 640 ? 0.56 : 0.78 + Math.random() * 0.2;
-      const startY = Math.round(vh * (0.1 + Math.random() * 0.16));
+      const scale = vw < 640 ? 0.62 : 0.85 + Math.random() * 0.2;
+      const startY = Math.round(Math.max(106, vh * (0.14 + Math.random() * 0.12)));
       const durationMs = vw < 640 ? 11500 : 15500 + Math.random() * 3500;
-      const sleighW = 290 * scale;
+      const sleighW = 320 * scale;
       const startX = -sleighW - 30;
       const endX = vw + 40;
 
