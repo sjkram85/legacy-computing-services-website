@@ -107,7 +107,8 @@ async function hashOtp(code, salt, email) {
 }
 
 function getCustomerSigningSecret(env) {
-  return clip(env.CUSTOMER_SESSION_SECRET || env.SESSION_SECRET, 1024);
+  // Require a dedicated secret — never fall back to employee portal SESSION_SECRET.
+  return clip(env.CUSTOMER_SESSION_SECRET, 1024);
 }
 
 function brandKeyFromText(text) {
