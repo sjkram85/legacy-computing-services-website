@@ -57,11 +57,11 @@
     window.LCS_CHAT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzVmUnaRlrPoJOc02F_3hermg3TDrU2ZuuQSL_ZQRn4Fj9qR-9Tcx994Rfs98aAVOge/exec';
   </script>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Tailwind CSS (compiled static bundle) -->
   <link rel="stylesheet" href="assets/css/tailwind.css?v=1" />
@@ -73,46 +73,37 @@
       overflow-x: hidden;
     }
 
-    /* Official Logo Steel-Navy Cyber Backdrop + Circuit Telemetry Grid */
+    /* Clean steel-navy backdrop matching the official shield logo */
     .bg-cyber-matrix {
-      background-color: #0B131E;
-      background-image:
-        radial-gradient(circle at 78% 22%, rgba(24, 162, 214, 0.16), transparent 44%),
-        radial-gradient(circle at 20% 80%, rgba(148, 163, 184, 0.08), transparent 45%),
-        linear-gradient(145deg, rgba(19, 30, 45, 0.92) 0%, rgba(11, 19, 30, 0.98) 100%),
-        linear-gradient(to right, rgba(24, 162, 214, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(24, 162, 214, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      background-color: #0D1520;
+      background-image: linear-gradient(180deg, #111C2B 0%, #0D1520 100%);
     }
 
-    /* Beveled Metallic Silver & Deep Steel-Navy Card Surface */
+    /* Clean dark slate card surface */
     .cyber-panel {
-      background: linear-gradient(155deg, rgba(24, 37, 56, 0.9), rgba(13, 22, 34, 0.96));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(203, 213, 225, 0.18);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+      background-color: #131D2B;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
 
     .cyber-panel-hover {
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
     .cyber-panel-hover:hover {
-      transform: translateY(-3px);
-      border-color: rgba(24, 162, 214, 0.55);
-      box-shadow: 0 18px 36px -14px rgba(24, 162, 214, 0.26), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+      background-color: #162131;
+      box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.7);
     }
 
     /* Official Logo Card Frame matching #111B29 steel-navy background */
     .official-logo-stage {
-      background: radial-gradient(circle at 50% 35%, #1A283B 0%, #111B29 65%, #0B131E 100%);
-      border: 1px solid rgba(203, 213, 225, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 40px -18px rgba(0, 0, 0, 0.85);
+      background: #101A28;
+      border: 1px solid rgba(148, 163, 184, 0.18);
     }
 
-    /* Soft radial mask so matrix code glows around the edges while keeping the emblem & text 100% legible */
-    .matrix-vignette {
-      background: radial-gradient(circle at 50% 48%, rgba(11, 19, 30, 0.78) 0%, rgba(11, 19, 30, 0.35) 58%, rgba(11, 19, 30, 0.05) 100%);
+    /* Subtle override so Tailwind's cyan drop shadows stay understated */
+    .shadow-cyber-cyan {
+      box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.55) !important;
     }
 
     /* Custom subtle scrollbar */
@@ -584,7 +575,7 @@
               <span class="block font-display text-base sm:text-lg font-extrabold tracking-wide text-white uppercase">
                 LEGACY
               </span>
-              <span class="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-slate-300">
+              <span class="block text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-300">
                 Computing Services
               </span>
             </div>
@@ -640,7 +631,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">Prism Bowling</span>
-                    <span class="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300 shrink-0">Web App</span>
+                    <span class="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-cyan-300 shrink-0">Web App</span>
                   </div>
                   <p class="text-xs text-slate-400 leading-snug mt-0.5">Run leagues &amp; tournaments without spreadsheets</p>
                 </div>
@@ -651,7 +642,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">Speculum Form</span>
-                    <span class="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] tracking-wider text-emerald-300 shrink-0">$59.99 Once</span>
+                    <span class="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] tracking-wider text-emerald-300 shrink-0">$59.99 Once</span>
                   </div>
                   <p class="text-xs text-slate-400 leading-snug mt-0.5">Offline bowling video &amp; 2D body-tracking studio</p>
                 </div>
@@ -662,7 +653,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">OwnLedger</span>
-                    <span class="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] tracking-wider text-emerald-300 shrink-0">From $39.99</span>
+                    <span class="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] tracking-wider text-emerald-300 shrink-0">From $39.99</span>
                   </div>
                   <p class="text-xs text-slate-400 leading-snug mt-0.5">100% offline personal &amp; small-business finance</p>
                 </div>
@@ -673,7 +664,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">SERA</span>
-                    <span class="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-300 shrink-0">v1.0.10</span>
+                    <span class="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-emerald-300 shrink-0">v1.0.10</span>
                   </div>
                   <p class="text-xs text-slate-400 leading-snug mt-0.5">Private family password manager &amp; legacy vault</p>
                 </div>
@@ -685,7 +676,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">Timeless CRM</span>
-                    <span class="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300 shrink-0">Web App</span>
+                    <span class="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-cyan-300 shrink-0">Web App</span>
                   </div>
                   <p class="text-xs text-slate-400 leading-snug mt-0.5">Calm, 5-screen CRM &amp; Tempo AI</p>
                 </div>
@@ -693,7 +684,7 @@
               -->
 
               <div class="mt-1.5 pt-1.5 border-t border-slate-800">
-                <a href="#software" class="block rounded-xl px-3 py-2 text-xs font-mono font-semibold text-cyan-300 hover:bg-slate-800/80 hover:text-cyan-200 transition-colors">
+                <a href="#software" class="block rounded-xl px-3 py-2 text-xs font-semibold text-cyan-300 hover:bg-slate-800/80 hover:text-cyan-200 transition-colors">
                   View All Legacy Software →
                 </a>
               </div>
@@ -728,7 +719,7 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800 bg-[#070B12]/95 px-4 pt-3 pb-5 space-y-4">
       <div class="space-y-1">
-        <p class="px-3 pb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">Services</p>
+        <p class="px-3 pb-1 text-[10px] uppercase tracking-wider text-slate-400">Services</p>
         <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium text-sm">Home &amp; PC Services</a>
         <a href="#business-it" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium text-sm">Business IT &amp; Websites</a>
         <a href="#upgrade-check" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium text-sm">Upgrade vs. Replace Check</a>
@@ -737,17 +728,17 @@
       </div>
 
       <div class="space-y-1 border-t border-slate-800/80 pt-3">
-        <p class="px-3 pb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-400">Legacy Software</p>
+        <p class="px-3 pb-1 text-[10px] uppercase tracking-wider text-cyan-400">Legacy Software</p>
         <a href="prism/" class="mobile-nav-link block px-3 py-2 rounded-lg text-cyan-300 hover:bg-slate-900 hover:text-cyan-200 font-semibold text-sm">Prism Bowling Software</a>
         <a href="speculum-form/" class="mobile-nav-link block px-3 py-2 rounded-lg text-cyan-300 hover:bg-slate-900 hover:text-cyan-200 font-semibold text-sm">Speculum Form (Video Analysis)</a>
         <a href="/ownledger/" class="mobile-nav-link block px-3 py-2 rounded-lg text-cyan-300 hover:bg-slate-900 hover:text-cyan-200 font-semibold text-sm">OwnLedger (Offline Finance)</a>
         <a href="sera/" class="mobile-nav-link block px-3 py-2 rounded-lg text-cyan-300 hover:bg-slate-900 hover:text-cyan-200 font-semibold text-sm">SERA (Password Manager · v1.0.10)</a>
         <!-- Hidden while Timeless CRM is in progress: <a href="/crm" class="mobile-nav-link block px-3 py-2 rounded-lg text-cyan-300 hover:bg-slate-900 hover:text-cyan-200 font-semibold text-sm">Timeless CRM</a> -->
-        <a href="#software" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-900 hover:text-cyan-300 font-mono text-xs">View All Legacy Software →</a>
+        <a href="#software" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-900 hover:text-cyan-300 text-xs">View All Legacy Software →</a>
       </div>
 
       <div class="space-y-1 border-t border-slate-800/80 pt-3">
-        <p class="px-3 pb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">More</p>
+        <p class="px-3 pb-1 text-[10px] uppercase tracking-wider text-slate-400">More</p>
         <a href="#work" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium text-sm">Our Work</a>
         <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-900 hover:text-cyan-400 font-medium text-sm">Plain-English FAQ</a>
         <a href="account/" class="mobile-nav-link block px-3 py-2 rounded-lg text-cyan-300 hover:bg-slate-900 hover:text-cyan-200 font-semibold text-sm">My Account &amp; Licenses</a>
@@ -821,7 +812,7 @@
                 <polygon points="24,8 24,16 20,16" fill="#EAB308"/>
                 <line x1="12" y1="12" x2="24" y2="12" stroke="#EAB308" stroke-width="1.2"/>
               </svg>
-              <span class="font-mono text-[11px] sm:text-xs font-semibold tracking-wide text-slate-200">
+              <span class="text-[11px] sm:text-xs font-semibold tracking-wide text-slate-200">
                 PROUD MARYLAND COMPANY
               </span>
             </div>
@@ -895,17 +886,13 @@
 
           <!-- Right Column: Official Legacy Computing Services Brand Lockup Showcase -->
           <div class="lg:col-span-5">
-            <div class="cyber-panel rounded-3xl p-6 sm:p-7 border-slate-500/40 shadow-2xl relative overflow-hidden">
-              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-slate-300 via-[#18A2D6] to-slate-300"></div>
+            <div class="cyber-panel rounded-3xl p-6 sm:p-7 border-slate-700/60 relative overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-0.5 bg-[#18A2D6]/70"></div>
 
               <!-- Official Logo Stage matching the steel-navy backdrop -->
               <div
                 id="heroLogoStage"
                 class="relative rounded-2xl official-logo-stage p-6 sm:p-7 flex flex-col items-center text-center overflow-hidden">
-                <!-- Animated Cyber Matrix Canvas Background -->
-                <canvas id="matrixCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65" aria-hidden="true"></canvas>
-                <!-- Center Readability Vignette -->
-                <div class="absolute inset-0 pointer-events-none matrix-vignette" aria-hidden="true"></div>
 
                 <div class="brand-logo-slot relative z-10 w-full flex flex-col items-center justify-center overflow-hidden">
                   <!-- Precision Vector Lockup Matching "Legacy Computing Services - Official Logo.jpg" -->
@@ -993,7 +980,7 @@
                       <span class="block font-display text-3xl sm:text-[2.15rem] font-extrabold tracking-[0.06em] text-white leading-none drop-shadow">
                         LEGACY
                       </span>
-                      <span class="block font-display text-xs sm:text-sm font-bold tracking-[0.22em] text-slate-200 uppercase mt-1.5">
+                      <span class="block font-display text-xs sm:text-sm font-bold tracking-wider text-slate-200 uppercase mt-1.5">
                         COMPUTING SERVICES
                       </span>
                       <span class="block font-sans text-[9px] sm:text-[10px] font-semibold tracking-[0.16em] text-slate-300 uppercase mt-2">
@@ -1005,7 +992,7 @@
               </div>
 
               <!-- Plain-English Operating Summary -->
-              <div class="mt-5 space-y-2.5 text-xs font-mono">
+              <div class="mt-5 space-y-2.5 text-xs">
                 <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0B131E]/90 border border-slate-700/80">
                   <span class="text-slate-400">FOUNDER</span>
                   <span class="text-white font-semibold">Scott J. Kramer</span>
@@ -1032,48 +1019,48 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
           <div>
-            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-400">Start Here</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Start Here</span>
             <h2 class="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">What Brings You Here Today?</h2>
           </div>
-          <p class="text-xs sm:text-sm text-slate-400">Pick the path that fits—skip straight to what you need.</p>
+          <p class="text-xs sm:text-sm text-slate-400">Pick the option that fits and skip straight to what you need.</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-5">
-          <a href="#services" class="cyber-panel cyber-panel-hover group rounded-3xl p-6 sm:p-7 border-cyan-500/35 flex flex-col justify-between gap-4">
+          <a href="#services" class="cyber-panel cyber-panel-hover group rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center rounded-full border border-cyan-400/35 bg-cyan-500/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-cyan-300 font-semibold">Path 01 · Local &amp; Remote Services</span>
-                <span class="font-mono text-xs text-slate-400">Bel Air &amp; Harford County</span>
+                <span class="text-xs font-semibold text-cyan-300">Local &amp; Remote Services</span>
+                <span class="text-xs text-slate-400">Bel Air &amp; Harford County</span>
               </div>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
                 Apps, Websites, Smart Home &amp; Computer Help
               </h3>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Websites, custom apps, Nest cameras and smart home setup, PC help, and small-business IT—done properly, with honest advice on whether it's the right fit before you spend a dime.
+                Websites, custom apps, Nest cameras and smart home setup, PC help, and small-business IT. Done properly, with honest advice on whether it's the right fit before you spend a dime.
               </p>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80 text-xs sm:text-sm font-bold text-cyan-300">
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80 text-xs sm:text-sm font-semibold text-cyan-300">
               <span>Explore Services &amp; Pricing →</span>
-              <span class="font-mono text-[11px] text-slate-400 font-normal">Also: Business IT · Upgrade Check</span>
+              <span class="text-xs text-slate-400 font-normal">Also: Business IT · Upgrade Check</span>
             </div>
           </a>
 
-          <a href="#software" class="cyber-panel cyber-panel-hover group rounded-3xl p-6 sm:p-7 border-emerald-500/35 flex flex-col justify-between gap-4">
+          <a href="#software" class="cyber-panel cyber-panel-hover group rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Path 02 · Legacy Software Suite</span>
-                <span class="font-mono text-xs text-slate-400">Direct Download / Web</span>
+                <span class="text-xs font-semibold text-emerald-300">Our Software</span>
+                <span class="text-xs text-slate-400">Direct Download / Web</span>
               </div>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
                 Bowling Apps, Offline Finance &amp; Private Password Vault
               </h3>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Prism Bowling (tournaments &amp; leagues), Speculum Form (video coaching), OwnLedger (personal &amp; business books), and SERA (private family password manager)—built for ownership.
+                Prism Bowling (tournaments &amp; leagues), Speculum Form (video coaching), OwnLedger (personal &amp; business books), and SERA (private family password manager).
               </p>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80 text-xs sm:text-sm font-bold text-emerald-300">
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80 text-xs sm:text-sm font-semibold text-emerald-300">
               <span>Browse Our Software →</span>
-              <span class="font-mono text-[11px] text-slate-400 font-normal">Buy once or flat annual · Zero lock-in</span>
+              <span class="text-xs text-slate-400 font-normal">Buy once or flat annual · No lock-in</span>
             </div>
           </a>
         </div>
@@ -1083,21 +1070,21 @@
     <!-- =================================================================== -->
     <!-- 3. INTERACTIVE "WHAT IT ACTUALLY TAKES" SERVICE BREAKDOWN           -->
     <!-- =================================================================== -->
-    <section id="services" class="py-20 lg:py-28">
+    <section id="services" class="py-14 lg:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="max-w-3xl">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Path 01 · Scope &amp; Expectations</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Services &amp; Pricing</span>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             What Each Service Takes
           </h2>
-          <p class="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+          <p class="mt-3 text-slate-300 text-base sm:text-lg leading-relaxed">
             Pick a service below to see typical timelines, flat pricing, and what we need to start.
           </p>
         </div>
 
         <!-- Accessible Service Switcher Tabs -->
-        <div role="tablist" aria-label="Core Services" class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div role="tablist" aria-label="Core Services" class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
           <button
             type="button"
             role="tab"
@@ -1105,9 +1092,9 @@
             aria-selected="true"
             aria-controls="panel-service-detail"
             onclick="selectServiceTab('websites')"
-            class="svc-tab text-left p-4 rounded-2xl bg-cyan-500 text-slate-950 font-bold shadow-cyber-cyan transition-all cursor-pointer">
-            <span class="block font-mono text-[11px] uppercase opacity-80">01 // Web</span>
-            <span class="block text-sm sm:text-base mt-0.5">Website Building</span>
+            class="svc-tab text-left p-4 rounded-xl bg-[#18A2D6] text-slate-950 font-semibold transition-all cursor-pointer">
+            <span class="block text-[11px] font-medium uppercase tracking-wide opacity-80">Web</span>
+            <span class="block text-sm mt-0.5 font-bold">Website Building</span>
           </button>
 
           <button
@@ -1117,9 +1104,9 @@
             aria-selected="false"
             aria-controls="panel-service-detail"
             onclick="selectServiceTab('custom-pc')"
-            class="svc-tab text-left p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-slate-200 font-bold transition-all cursor-pointer">
-            <span class="block font-mono text-[11px] uppercase text-cyan-400">02 // Systems</span>
-            <span class="block text-sm sm:text-base mt-0.5">Custom PCs</span>
+            class="svc-tab text-left p-4 rounded-xl bg-[#131D2B] border border-slate-800 hover:border-slate-600 text-slate-200 font-semibold transition-all cursor-pointer">
+            <span class="block text-[11px] font-medium uppercase tracking-wide text-cyan-400">Systems</span>
+            <span class="block text-sm mt-0.5 font-bold">Custom PCs</span>
           </button>
 
           <button
@@ -1129,9 +1116,9 @@
             aria-selected="false"
             aria-controls="panel-service-detail"
             onclick="selectServiceTab('upgrades')"
-            class="svc-tab text-left p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-slate-200 font-bold transition-all cursor-pointer">
-            <span class="block font-mono text-[11px] uppercase text-cyan-400">03 // Upgrades</span>
-            <span class="block text-sm sm:text-base mt-0.5">PC Upgrades</span>
+            class="svc-tab text-left p-4 rounded-xl bg-[#131D2B] border border-slate-800 hover:border-slate-600 text-slate-200 font-semibold transition-all cursor-pointer">
+            <span class="block text-[11px] font-medium uppercase tracking-wide text-cyan-400">Upgrades</span>
+            <span class="block text-sm mt-0.5 font-bold">PC Upgrades</span>
           </button>
 
           <button
@@ -1141,9 +1128,9 @@
             aria-selected="false"
             aria-controls="panel-service-detail"
             onclick="selectServiceTab('support')"
-            class="svc-tab text-left p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-slate-200 font-bold transition-all cursor-pointer">
-            <span class="block font-mono text-[11px] uppercase text-cyan-400">04 // Care</span>
-            <span class="block text-sm sm:text-base mt-0.5">Technical Support</span>
+            class="svc-tab text-left p-4 rounded-xl bg-[#131D2B] border border-slate-800 hover:border-slate-600 text-slate-200 font-semibold transition-all cursor-pointer">
+            <span class="block text-[11px] font-medium uppercase tracking-wide text-cyan-400">Support</span>
+            <span class="block text-sm mt-0.5 font-bold">Technical Support</span>
           </button>
 
           <button
@@ -1153,39 +1140,38 @@
             aria-selected="false"
             aria-controls="panel-service-detail"
             onclick="selectServiceTab('software')"
-            data-tab-span="col-span-2 lg:col-span-2 lg:col-start-2"
-            class="svc-tab col-span-2 lg:col-span-2 lg:col-start-2 text-left p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-slate-200 font-bold transition-all cursor-pointer">
-            <span class="block font-mono text-[11px] uppercase text-cyan-400">05 // Software</span>
-            <span class="block text-sm sm:text-base mt-0.5">Custom Business Software</span>
+            class="svc-tab col-span-2 sm:col-span-1 text-left p-4 rounded-xl bg-[#131D2B] border border-slate-800 hover:border-slate-600 text-slate-200 font-semibold transition-all cursor-pointer">
+            <span class="block text-[11px] font-medium uppercase tracking-wide text-cyan-400">Software</span>
+            <span class="block text-sm mt-0.5 font-bold">Custom Software</span>
           </button>
         </div>
 
         <!-- Active Service Detail Panel -->
-        <div id="panel-service-detail" role="tabpanel" class="mt-6 cyber-panel rounded-3xl p-6 sm:p-8 lg:p-10 border-slate-700/80 shadow-2xl">
+        <div id="panel-service-detail" role="tabpanel" class="mt-5 cyber-panel rounded-2xl p-6 sm:p-8 border-slate-700/70">
           <!-- Top Row: Title, Overview & Realistic Metrics -->
-          <div class="pb-8 border-b border-slate-800 grid lg:grid-cols-12 gap-7 items-start">
-            <div id="svcIntro" class="lg:col-span-7 space-y-3">
-              <span id="svcTagline" class="inline-block font-mono text-xs uppercase tracking-wider text-cyan-400">
-                01 // Plain-English Web Engineering
+          <div class="pb-7 border-b border-slate-800 grid lg:grid-cols-12 gap-7 items-start">
+            <div id="svcIntro" class="lg:col-span-7 space-y-2.5">
+              <span id="svcTagline" class="inline-block text-xs font-semibold uppercase tracking-wider text-cyan-400">
+                Websites &amp; Updates
               </span>
               <h3 id="svcTitle" class="font-display text-2xl sm:text-3xl font-bold text-white">
-                Website Building & Modernization
+                Website Building &amp; Modernization
               </h3>
               <p id="svcOverview" class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Fast, mobile-friendly websites for local businesses and nonprofits—no overpriced agency retainers.
+                Fast, mobile-friendly websites for local businesses and nonprofits, without overpriced agency retainers.
               </p>
             </div>
 
             <div id="svcMetrics" class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
-              <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-4">
-                <span class="block font-mono text-[11px] uppercase tracking-wider text-slate-400">Realistic Timeline</span>
+              <div class="rounded-xl bg-[#0D1520] border border-slate-800 p-4">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Realistic Timeline</span>
                 <span id="svcTimeline" class="block text-base sm:text-lg font-bold text-cyan-400 mt-1">2–4 Weeks</span>
-                <span id="svcTimelineNote" class="block text-xs text-slate-400 mt-0.5">Depends on how quickly we gather your photos & info</span>
+                <span id="svcTimelineNote" class="block text-xs text-slate-400 mt-0.5">Depends on how quickly we gather your photos &amp; info</span>
               </div>
-              <div class="rounded-2xl bg-slate-950/85 border border-slate-800 p-4">
-                <span class="block font-mono text-[11px] uppercase tracking-wider text-slate-400">How Pricing Works</span>
+              <div class="rounded-xl bg-[#0D1520] border border-slate-800 p-4">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">How Pricing Works</span>
                 <span id="svcPricing" class="block text-base sm:text-lg font-bold text-emerald-400 mt-1">Flat Project Fee ($750–$2,400+)</span>
-                <span id="svcPricingNote" class="block text-xs text-slate-400 mt-0.5">50% deposit, 50% at launch · Zero agency lock-in</span>
+                <span id="svcPricingNote" class="block text-xs text-slate-400 mt-0.5">50% deposit, 50% at launch · No agency contracts</span>
               </div>
             </div>
           </div>
@@ -1194,7 +1180,7 @@
           <div id="svcMiddle" class="py-8 grid lg:grid-cols-12 gap-7 border-b border-slate-800">
             <!-- Practical Guidance Box -->
             <div id="svcGuidance" class="lg:col-span-7 rounded-2xl bg-gradient-to-br from-emerald-950/40 via-slate-900/90 to-slate-950 border border-emerald-500/35 p-6">
-              <div class="flex items-center gap-2.5 text-emerald-400 font-mono text-xs uppercase tracking-wider font-bold">
+              <div class="flex items-center gap-2.5 text-emerald-400 text-xs uppercase tracking-wider font-bold">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -1207,7 +1193,7 @@
 
             <!-- What We Need From You Checklist -->
             <div id="svcNeeds" class="lg:col-span-5 rounded-2xl bg-slate-950/75 border border-slate-800 p-6">
-              <h4 class="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-3.5">
+              <h4 class="text-xs uppercase tracking-wider text-cyan-400 font-bold mb-3.5">
                 What We Need From You
               </h4>
               <ul id="svcChecklist" class="space-y-2.5 text-sm text-slate-200">
@@ -1224,7 +1210,7 @@
                 id="techSpecsToggleBtn"
                 aria-expanded="false"
                 onclick="toggleEnthusiastSpecs()"
-                class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer">
+                class="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer">
                 <svg id="techSpecsChevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
@@ -1244,10 +1230,10 @@
 
             <!-- Collapsible Technical Specs Drawer (Hidden by default to prevent techno-babble) -->
             <div id="enthusiastSpecsBox" class="hidden rounded-2xl bg-[#070B12] border border-slate-800 p-5">
-              <span class="block font-mono text-[11px] uppercase tracking-wider text-cyan-400 mb-2.5">
+              <span class="block text-[11px] uppercase tracking-wider text-cyan-400 mb-2.5">
                 Technical Details
               </span>
-              <ul id="svcTechSpecsList" class="grid sm:grid-cols-2 gap-2.5 text-xs font-mono text-slate-300">
+              <ul id="svcTechSpecsList" class="grid sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
                 <!-- Populated by JS -->
               </ul>
             </div>
@@ -1260,7 +1246,7 @@
 
           <div class="grid lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-8 space-y-3.5">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 font-mono text-[11px] uppercase tracking-wider text-sky-300">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-[11px] uppercase tracking-wider text-sky-300">
                 <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                 </svg>
@@ -1276,7 +1262,7 @@
                 Skip the hype — get straightforward, hands-on help with everyday AI tools, privacy settings, and whether your computer can run them locally.
               </p>
 
-              <div class="pt-1 flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-slate-300">
+              <div class="pt-1 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-300">
                 <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Everyday &amp; small-business workflows</span>
                 <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Data privacy &amp; account safety</span>
                 <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Local workstation readiness</span>
@@ -1293,7 +1279,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </button>
-              <span class="text-center font-mono text-[11px] text-slate-400">
+              <span class="text-center text-[11px] text-slate-400">
                 1-on-1 Sessions · Local or Remote
               </span>
             </div>
@@ -1305,10 +1291,10 @@
     <!-- =================================================================== -->
     <!-- BUSINESS IT — OUTSOURCED IT DEPARTMENT FOR LOCAL OFFICES            -->
     <!-- =================================================================== -->
-    <section id="business-it" class="py-20 lg:py-28">
+    <section id="business-it" class="py-14 lg:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Outsourced IT</span>
+          <span class="text-xs uppercase tracking-wider text-cyan-400">Outsourced IT</span>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Make Legacy Computing Your IT Department
           </h2>
@@ -1319,7 +1305,7 @@
 
         <div class="mt-10 grid md:grid-cols-3 gap-6">
           <div class="cyber-panel cyber-panel-hover rounded-3xl p-7 border-cyan-500/25">
-            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-bold text-sm">
               01
             </div>
             <h3 class="mt-5 font-display text-xl font-bold text-white">
@@ -1331,7 +1317,7 @@
           </div>
 
           <div class="cyber-panel cyber-panel-hover rounded-3xl p-7 border-emerald-500/25">
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-sm">
               02
             </div>
             <h3 class="mt-5 font-display text-xl font-bold text-white">
@@ -1343,7 +1329,7 @@
           </div>
 
           <div class="cyber-panel cyber-panel-hover rounded-3xl p-7 border-cyan-500/25">
-            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-bold text-sm">
               03
             </div>
             <h3 class="mt-5 font-display text-xl font-bold text-white">
@@ -1357,7 +1343,7 @@
 
         <div class="mt-6 cyber-panel rounded-3xl p-6 sm:p-8 border-slate-700/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-2 max-w-3xl">
-            <span class="inline-block font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold">
+            <span class="inline-block text-xs uppercase tracking-wider text-cyan-400 font-bold">
               Who It’s For
             </span>
             <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
@@ -1389,30 +1375,30 @@
     <!-- only when a real project takes its place. Do not add clients,       -->
     <!-- quotes, or results that are not already documented.                 -->
     <!-- =================================================================== -->
-    <section id="software" class="py-20 lg:py-28 border-t border-slate-800/80">
+    <section id="software" class="py-14 lg:py-20 border-t border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Path 02 · Legacy Software Suite</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Our Software</span>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Software We Built
           </h2>
-          <p class="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
-            Apps we built for real jobs we run ourselves — straightforward, fast, and priced without monthly bloat.
+          <p class="mt-3 text-slate-300 text-base sm:text-lg leading-relaxed">
+            Apps we built for real jobs we run ourselves. Straightforward, fast, and priced without monthly bloat.
           </p>
         </div>
 
-        <div class="mt-10 grid gap-6 lg:grid-cols-2">
-          <article class="cyber-panel cyber-panel-hover lg:col-span-2 flex flex-col justify-between rounded-3xl border-cyan-500/35 px-6 py-7">
+        <div class="mt-8 grid gap-5 lg:grid-cols-2">
+          <article class="cyber-panel cyber-panel-hover lg:col-span-2 flex flex-col justify-between rounded-2xl px-6 py-6">
             <div>
               <div class="flex items-center gap-3">
-                <img src="prism/assets/prism-icon-192.png" alt="Prism Bowling Logo" loading="lazy" decoding="async" class="h-11 w-11 rounded-xl object-cover shadow-cyber-cyan shrink-0" />
+                <img src="prism/assets/prism-icon-192.png" alt="Prism Bowling Logo" loading="lazy" decoding="async" class="h-11 w-11 rounded-xl object-cover shrink-0" />
                 <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Web App · From $49 Event / $149/yr League</span>
+                  <span class="text-xs font-medium text-cyan-400">Web App · From $49 Event / $149/yr League</span>
                   <h3 class="font-display text-lg font-bold text-white">Prism Bowling</h3>
                 </div>
               </div>
               <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                Run bowling leagues and tournaments without spreadsheets or clunky desktop software — live standings on every phone, clear lobby TVs, flyer setup, photo scoring, brackets, treasurer books, and WinLABS-ready / SMART exports.
+                Run bowling leagues and tournaments without spreadsheets or clunky desktop software. Includes live standings on every phone, clear lobby TVs, flyer setup, photo scoring, brackets, treasurer books, and WinLABS-ready / SMART exports.
               </p>
             </div>
             <div class="mt-5 flex flex-wrap items-center gap-4">
@@ -1431,7 +1417,7 @@
               <div class="flex items-center gap-3">
                 <img src="assets/icons/timeless-crm-icon.svg" alt="Timeless CRM Logo" class="h-11 w-11 rounded-xl object-cover shadow-cyber-cyan shrink-0" />
                 <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Flagship Web App</span>
+                  <span class="text-[11px] uppercase tracking-wider text-cyan-400">Flagship Web App</span>
                   <h3 class="font-display text-lg font-bold text-white">Timeless CRM &amp; Tempo AI</h3>
                 </div>
               </div>
@@ -1450,20 +1436,20 @@
           </article>
           -->
 
-          <article class="cyber-panel cyber-panel-hover lg:col-span-2 grid lg:grid-cols-12 items-center gap-6 rounded-3xl border-cyan-500/35 px-6 py-7">
+          <article class="cyber-panel cyber-panel-hover lg:col-span-2 grid lg:grid-cols-12 items-center gap-6 rounded-2xl px-6 py-6">
             <div class="lg:col-span-7 space-y-3">
               <div class="flex items-center gap-3">
-                <img src="speculum-form/assets/icon-192.png" alt="Speculum Form Logo" loading="lazy" decoding="async" class="h-11 w-11 rounded-xl object-cover shadow-cyber-cyan shrink-0 ring-1 ring-white/15" />
+                <img src="speculum-form/assets/icon-192.png" alt="Speculum Form Logo" loading="lazy" decoding="async" class="h-11 w-11 rounded-xl object-cover shrink-0 ring-1 ring-white/10" />
                 <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Desktop App · $59.99 One-Time</span>
+                  <span class="text-xs font-medium text-emerald-400">Desktop App · $59.99 One-Time</span>
                   <h3 class="font-display text-lg font-bold text-white">Speculum Form — Bowling Video &amp; Form Analysis</h3>
                 </div>
               </div>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Offline side-by-side slow-motion bowling video studio with automatic body tracking, plain-English shot breakdowns, wireless phone camera capture, student take-home packs, and built-in Social Studio. Try 3 clips free—then pay $59.99 once with no monthly fees.
+                Offline side-by-side slow-motion bowling video studio with automatic body tracking, plain-English shot breakdowns, wireless phone camera capture, student take-home packs, and built-in Social Studio. Try 3 clips free, then pay $59.99 once with no monthly fees.
               </p>
               <div class="flex flex-wrap items-center gap-4 pt-1">
-                <a href="speculum-form/" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-sm shadow-cyber-cyan transition-all">
+                <a href="speculum-form/" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all">
                   Explore Speculum Form →
                 </a>
                 <a href="speculum-form/#pricing" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition-colors">
@@ -1471,7 +1457,7 @@
                 </a>
               </div>
             </div>
-            <a href="speculum-form/" class="lg:col-span-5 block rounded-2xl overflow-hidden border border-cyan-400/30 bg-[#080C14] shadow-cyber-cyan group">
+            <a href="speculum-form/" class="lg:col-span-5 block rounded-xl overflow-hidden border border-slate-700/80 bg-[#080C14] group">
               <img
                 src="speculum-form/assets/studio-auto-analyze-live.jpg"
                 alt="Speculum Form live dual-angle Back and Side bowling video analysis with 2D skeletal tracking and Auto-Analyze report"
@@ -1482,20 +1468,20 @@
             </a>
           </article>
 
-          <article class="cyber-panel cyber-panel-hover lg:col-span-2 grid lg:grid-cols-12 items-center gap-6 rounded-3xl border-cyan-500/35 px-6 py-7">
+          <article class="cyber-panel cyber-panel-hover lg:col-span-2 grid lg:grid-cols-12 items-center gap-6 rounded-2xl px-6 py-6">
             <div class="lg:col-span-7 space-y-3">
               <div class="flex items-center gap-3">
-                <img src="assets/icons/ownledger-icon-192.png" alt="OwnLedger Logo" loading="lazy" decoding="async" width="44" height="44" class="h-11 w-11 rounded-xl object-cover shadow-cyber-cyan shrink-0 ring-1 ring-white/15" />
+                <img src="assets/icons/ownledger-icon-192.png" alt="OwnLedger Logo" loading="lazy" decoding="async" width="44" height="44" class="h-11 w-11 rounded-xl object-cover shrink-0 ring-1 ring-white/10" />
                 <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Desktop App · $39.99 Core / $59.99 Personal / $89.99 Pro</span>
+                  <span class="text-xs font-medium text-emerald-400">Desktop App · $39.99 Core / $59.99 Personal / $89.99 Pro</span>
                   <h3 class="font-display text-lg font-bold text-white">OwnLedger — Personal &amp; Small-Business Ledger</h3>
                 </div>
               </div>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Plain-English, 100% offline money tracker for Mac and Windows 11. Includes a fast checkbook register, automatic receipt scanning &amp; warranty tracking, instant PDF bank statement matching, easy Quicken &amp; spreadsheet import, encrypted sync through your own iCloud, Google Drive, or OneDrive, and 1-click Schedule C tax packets—buy once with zero subscriptions and zero bank logins.
+                Plain-English, 100% offline money tracker for Mac and Windows 11. Includes a fast checkbook register, receipt scanning and warranty tracking, PDF bank statement matching, Quicken and spreadsheet import, encrypted sync through your own iCloud, Google Drive, or OneDrive, and 1-click Schedule C tax packets. Buy once with no subscriptions or bank logins.
               </p>
               <div class="flex flex-wrap items-center gap-4 pt-1">
-                <a href="/ownledger/" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-sm shadow-cyber-cyan transition-all">
+                <a href="/ownledger/" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all">
                   Explore OwnLedger →
                 </a>
                 <a href="/ownledger/#pricing" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition-colors">
@@ -1503,7 +1489,7 @@
                 </a>
               </div>
             </div>
-            <a href="/ownledger/#screenshots" class="lg:col-span-5 block rounded-2xl overflow-hidden border border-cyan-400/30 bg-[#080C14] shadow-cyber-cyan group">
+            <a href="/ownledger/#screenshots" class="lg:col-span-5 block rounded-xl overflow-hidden border border-slate-700/80 bg-[#080C14] group">
               <img
                 src="assets/portfolio/ownledger-app-preview.jpg"
                 alt="OwnLedger desktop Overview dashboard showing Safe to Spend, Net Worth ($50,940.30), Budgets Watchlists, Recent Activity, and Top Spending"
@@ -1511,28 +1497,28 @@
                 decoding="async"
                 class="w-full h-auto object-cover transition duration-300 group-hover:scale-[1.02]"
               />
-              <div class="border-t border-slate-800/90 bg-[#09111B] px-3.5 py-2 flex items-center justify-between gap-2 font-mono text-[10.5px] text-slate-300">
-                <span>100% Offline · Bank-Grade Encryption · Zero Bank Logins</span>
+              <div class="border-t border-slate-800/90 bg-[#09111B] px-3.5 py-2 flex items-center justify-between gap-2 text-xs text-slate-300">
+                <span>Offline · Encrypted · No Bank Logins</span>
                 <span class="text-cyan-300 shrink-0">View 5 Screens →</span>
               </div>
             </a>
           </article>
 
-          <article class="cyber-panel cyber-panel-hover lg:col-span-2 flex flex-col justify-between rounded-3xl border-cyan-500/35 px-6 py-7">
+          <article class="cyber-panel cyber-panel-hover lg:col-span-2 flex flex-col justify-between rounded-2xl px-6 py-6">
             <div>
               <div class="flex items-center gap-3">
-                <img src="sera/assets/icon-192.png" alt="SERA Logo" loading="lazy" decoding="async" width="44" height="44" class="h-11 w-11 rounded-xl object-contain shadow-cyber-cyan shrink-0 ring-1 ring-white/15 bg-[#0B132B] p-1" />
+                <img src="sera/assets/icon-192.png" alt="SERA Logo" loading="lazy" decoding="async" width="44" height="44" class="h-11 w-11 rounded-xl object-contain shrink-0 ring-1 ring-white/10 bg-[#0B132B] p-1" />
                 <div>
-                  <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">Desktop Live (v1.0.10) · Extension · iOS TestFlight</span>
+                  <span class="text-xs font-medium text-emerald-400">Desktop Live (v1.0.10) · Extension · iOS TestFlight</span>
                   <h3 class="font-display text-lg font-bold text-white">SERA — Private Family Password Manager</h3>
                 </div>
               </div>
               <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                Most password managers got bloated with pop-ups and features nobody asked for. SERA was built by a Certified Ethical Hacker to simply do the job right—and we use it for our own families every day. Private Spaces, Windows Hello, Touch ID &amp; Face ID, printable Backup Cards, and Family ($40/yr) includes Sera Legacy Mode so loved ones have what they need while private items stay sealed. Personal starts at $20/yr with a 14-day free trial.
+                Most password managers got bloated with pop-ups and features nobody asked for. SERA was built to simply do the job right, and we use it for our own families every day. Includes private Spaces, Windows Hello, Touch ID and Face ID, printable Backup Cards, and Sera Legacy Mode on the Family plan ($40/yr) so loved ones have what they need while private items stay sealed. Personal starts at $20/yr with a 14-day free trial.
               </p>
             </div>
             <div class="mt-5 flex flex-wrap items-center gap-4">
-              <a href="sera/" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-sm shadow-cyber-cyan transition-all">
+              <a href="sera/" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all">
                 Explore SERA →
               </a>
               <a href="sera/#security" class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-300 hover:text-cyan-200 transition-colors">
@@ -1544,10 +1530,10 @@
       </div>
     </section>
 
-    <section id="work" class="py-20 lg:py-28 border-t border-slate-800/80 bg-[#0A111C]/70">
+    <section id="work" class="py-14 lg:py-20 border-t border-slate-800/80 bg-[#0A111C]/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Client Portfolio</span>
+          <span class="text-xs uppercase tracking-wider text-cyan-400">Client Portfolio</span>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Client Work
           </h2>
@@ -1562,7 +1548,7 @@
               <div class="lg:col-span-5 border-b border-slate-800 lg:border-b-0 lg:border-r bg-slate-950/35 p-4 sm:p-5 flex flex-col justify-center">
                 <div class="grid grid-cols-2 gap-3">
                   <figure>
-                    <figcaption class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Before</figcaption>
+                    <figcaption class="text-[10px] uppercase tracking-wider text-slate-400">Before</figcaption>
                     <img
                       src="assets/portfolio/chusbc-before.jpg"
                       alt="Cecil Harford United States Bowling Congress website before the redesign"
@@ -1573,7 +1559,7 @@
                       class="mt-1.5 aspect-[16/10] w-full rounded-xl border border-slate-800 object-cover object-top" />
                   </figure>
                   <figure>
-                    <figcaption class="font-mono text-[10px] uppercase tracking-wider text-cyan-400">After</figcaption>
+                    <figcaption class="text-[10px] uppercase tracking-wider text-cyan-400">After</figcaption>
                     <img
                       src="assets/portfolio/chusbc-after.jpg"
                       alt="Cecil Harford United States Bowling Congress website after the redesign"
@@ -1598,7 +1584,7 @@
                       decoding="async"
                       class="h-10 w-10 shrink-0 rounded-lg bg-white object-contain p-1 ring-1 ring-white/80" />
                     <div class="min-w-0">
-                      <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Website · CHUSBC</span>
+                      <span class="text-[11px] uppercase tracking-wider text-cyan-400">Website · CHUSBC</span>
                       <h3 class="font-display text-lg sm:text-xl font-bold leading-tight text-white">Cecil Harford United States Bowling Congress</h3>
                     </div>
                   </div>
@@ -1655,10 +1641,10 @@
                 </div>
 
                 <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Project tags">
-                  <li class="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300">Web Design</li>
-                  <li class="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300">Mobile App</li>
-                  <li class="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300">AI</li>
-                  <li class="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300">Live Streaming</li>
+                  <li class="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-cyan-300">Web Design</li>
+                  <li class="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-cyan-300">Mobile App</li>
+                  <li class="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-cyan-300">AI</li>
+                  <li class="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-cyan-300">Live Streaming</li>
                 </ul>
               </div>
             </div>
@@ -1670,14 +1656,14 @@
     <!-- =================================================================== -->
     <!-- 4. FOUNDER PHILOSOPHY & CORE STANDARDS (SINGLE SPOTLIGHT)           -->
     <!-- =================================================================== -->
-    <section id="manifesto" class="py-20 lg:py-28 bg-[#0E1726] border-y border-slate-700/70">
+    <section id="manifesto" class="py-14 lg:py-20 bg-[#0E1726] border-y border-slate-700/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <!-- Single Authoritative Quote Block -->
         <div class="cyber-panel rounded-3xl p-7 sm:p-10 lg:p-12 border-slate-500/40 shadow-cyber-cyan relative overflow-hidden">
           <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-slate-300 via-[#18A2D6] to-slate-300"></div>
 
           <div class="max-w-4xl">
-            <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-sky-400">
+            <span class="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-sky-400">
               About Scott · 25+ Years in Tech
             </span>
 
@@ -1687,7 +1673,7 @@
 
             <div class="mt-6 pt-6 border-t border-slate-700/80">
               <p class="text-base font-bold text-white">Scott J. Kramer</p>
-              <p class="text-xs font-mono text-sky-300 mt-0.5">
+              <p class="text-xs text-sky-300 mt-0.5">
                 Founder & Principal Engineer
               </p>
             </div>
@@ -1697,7 +1683,7 @@
         <!-- Three Concrete Operating Standards (No Repeated Slogans) -->
         <div class="grid md:grid-cols-3 gap-6">
           <div class="cyber-panel cyber-panel-hover rounded-3xl p-7 border-cyan-500/25">
-            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-bold text-sm">
               01
             </div>
             <h3 class="mt-5 font-display text-xl font-bold text-white">
@@ -1709,7 +1695,7 @@
           </div>
 
           <div class="cyber-panel cyber-panel-hover rounded-3xl p-7 border-emerald-500/25">
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-mono font-bold text-sm">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-sm">
               02
             </div>
             <h3 class="mt-5 font-display text-xl font-bold text-white">
@@ -1721,7 +1707,7 @@
           </div>
 
           <div class="cyber-panel cyber-panel-hover rounded-3xl p-7 border-cyan-500/25">
-            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono font-bold text-sm">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-bold text-sm">
               03
             </div>
             <h3 class="mt-5 font-display text-xl font-bold text-white">
@@ -1738,10 +1724,10 @@
     <!-- =================================================================== -->
     <!-- 5. "SHOULD YOU UPGRADE OR REPLACE?" QUICK SELF-CHECK                -->
     <!-- =================================================================== -->
-    <section id="upgrade-check" class="py-20 lg:py-24">
+    <section id="upgrade-check" class="py-14 lg:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Self-Check</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Quick Check</span>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Should You Upgrade or Replace Your PC?
           </h2>
@@ -1750,48 +1736,48 @@
           </p>
         </div>
 
-        <div class="mt-8 grid md:grid-cols-3 gap-4">
+        <div class="mt-7 grid md:grid-cols-3 gap-4">
           <button
             type="button"
             onclick="selectScenario(0)"
-            class="scenario-btn text-left p-6 rounded-2xl bg-slate-900 border-2 border-cyan-400 shadow-cyber-cyan transition-all cursor-pointer">
-            <span class="font-mono text-xs text-cyan-400 uppercase">Scenario 01</span>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">Slow Startup & Full Drive</h3>
-            <p class="mt-2 text-sm text-slate-300">Under 6 years old, slow to boot, or low on storage.</p>
+            class="scenario-btn text-left p-5 rounded-xl bg-[#131D2B] border-2 border-cyan-400 transition-all cursor-pointer">
+            <span class="text-xs font-semibold text-cyan-400">Option 1</span>
+            <h3 class="mt-1.5 font-display text-lg font-bold text-white">Slow Startup & Full Drive</h3>
+            <p class="mt-1.5 text-sm text-slate-300">Under 6 years old, slow to boot, or low on storage.</p>
           </button>
 
           <button
             type="button"
             onclick="selectScenario(1)"
-            class="scenario-btn text-left p-6 rounded-2xl bg-slate-900/70 border-2 border-slate-800 hover:border-slate-600 transition-all cursor-pointer">
-            <span class="font-mono text-xs text-slate-400 uppercase">Scenario 02</span>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">Random Freezing or Loud Fans</h3>
-            <p class="mt-2 text-sm text-slate-300">Overheating, unexpected crashes, or struggling under load.</p>
+            class="scenario-btn text-left p-5 rounded-xl bg-[#131D2B] border-2 border-slate-800 hover:border-slate-600 transition-all cursor-pointer">
+            <span class="text-xs font-semibold text-slate-400">Option 2</span>
+            <h3 class="mt-1.5 font-display text-lg font-bold text-white">Random Freezing or Loud Fans</h3>
+            <p class="mt-1.5 text-sm text-slate-300">Overheating, unexpected crashes, or struggling under load.</p>
           </button>
 
           <button
             type="button"
             onclick="selectScenario(2)"
-            class="scenario-btn text-left p-6 rounded-2xl bg-slate-900/70 border-2 border-slate-800 hover:border-slate-600 transition-all cursor-pointer">
-            <span class="font-mono text-xs text-slate-400 uppercase">Scenario 03</span>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">7+ Years Old / Out of Security Updates</h3>
-            <p class="mt-2 text-sm text-slate-300">Aging hardware locked out of supported OS updates.</p>
+            class="scenario-btn text-left p-5 rounded-xl bg-[#131D2B] border-2 border-slate-800 hover:border-slate-600 transition-all cursor-pointer">
+            <span class="text-xs font-semibold text-slate-400">Option 3</span>
+            <h3 class="mt-1.5 font-display text-lg font-bold text-white">7+ Years Old / Out of Security Updates</h3>
+            <p class="mt-1.5 text-sm text-slate-300">Aging hardware locked out of supported OS updates.</p>
           </button>
         </div>
 
-        <div class="mt-6 cyber-panel rounded-3xl p-6 sm:p-8 border-emerald-500/35 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="mt-5 cyber-panel rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-2 max-w-3xl">
-            <span id="scenarioVerdictBadge" class="inline-block font-mono text-xs uppercase tracking-wider text-emerald-400 font-bold">
+            <span id="scenarioVerdictBadge" class="inline-block text-xs font-semibold uppercase tracking-wider text-emerald-400">
               Our Take: Upgrade &amp; Tune-Up (Save Money)
             </span>
             <p id="scenarioAdviceText" class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Don’t buy a new PC yet—an SSD, extra memory, and startup cleanup usually make it faster than day one without losing files.
+              Don’t buy a new PC yet. An SSD, extra memory, and startup cleanup usually make it faster than day one without losing files.
             </p>
           </div>
           <a
             id="scenarioCtaLink"
             href="#contact"
-            class="shrink-0 inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all">
+            class="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#18A2D6] hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all">
             Ask About an Upgrade →
           </a>
         </div>
@@ -1801,37 +1787,37 @@
     <!-- =================================================================== -->
     <!-- 6. HOW WORKING TOGETHER WORKS (4-STEP WORKFLOW)                     -->
     <!-- =================================================================== -->
-    <section id="process" class="py-20 lg:py-24 bg-[#0E1726] border-y border-slate-700/70">
+    <section id="process" class="py-14 lg:py-16 bg-[#0F1825] border-y border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Process</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">How It Works</span>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             How Working Together Works
           </h2>
         </div>
 
-        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="cyber-panel rounded-2xl p-6">
-            <span class="font-mono text-xs text-cyan-400 font-bold">STEP 01</span>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">Describe Your Goal</h3>
+            <span class="text-xs font-semibold text-cyan-400">1.</span>
+            <h3 class="mt-1.5 font-display text-lg font-bold text-white">Describe Your Goal</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">Tell us what you need or what’s slowing you down in everyday words.</p>
           </div>
 
           <div class="cyber-panel rounded-2xl p-6">
-            <span class="font-mono text-xs text-cyan-400 font-bold">STEP 02</span>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">Clear Flat Quote</h3>
+            <span class="text-xs font-semibold text-cyan-400">2.</span>
+            <h3 class="mt-1.5 font-display text-lg font-bold text-white">Clear Flat Quote</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">Receive realistic timelines, exact labor costs, and options before spending a dime.</p>
           </div>
 
           <div class="cyber-panel rounded-2xl p-6">
-            <span class="font-mono text-xs text-cyan-400 font-bold">STEP 03</span>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">Build, Tune, or Design</h3>
+            <span class="text-xs font-semibold text-cyan-400">3.</span>
+            <h3 class="mt-1.5 font-display text-lg font-bold text-white">Build, Tune, or Design</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">We back up your data first, build with itemized part receipts, or share live site previews.</p>
           </div>
 
           <div class="cyber-panel rounded-2xl p-6">
-            <span class="font-mono text-xs text-emerald-400 font-bold">STEP 04</span>
-            <h3 class="mt-2 font-display text-lg font-bold text-white">Clean Handoff</h3>
+            <span class="text-xs font-semibold text-emerald-400">4.</span>
+            <h3 class="mt-1.5 font-display text-lg font-bold text-white">Clean Handoff</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">Walk away with a tested system or live website and a 1-page summary of everything you own.</p>
           </div>
         </div>
@@ -1844,7 +1830,7 @@
     <section id="testimonials" class="py-16 lg:py-20 border-t border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Real Feedback · Forest Hill Lanes</span>
+          <span class="text-xs uppercase tracking-wider text-emerald-400">Real Feedback · Forest Hill Lanes</span>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             What People Actually Said
           </h2>
@@ -1858,7 +1844,7 @@
             <p class="text-base text-slate-100 leading-relaxed">
               “It was awesome seeing the standings on the TV so I could track where my son/daughter was at—the ability to also scan the code and track their scores was great too.”
             </p>
-            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider">
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3 text-[11px] uppercase tracking-wider">
               <span class="text-cyan-300 font-semibold">Tournament Parent</span>
               <span class="text-slate-400">Forest Hill Lanes Trial</span>
             </div>
@@ -1868,7 +1854,7 @@
             <p class="text-base text-slate-100 leading-relaxed">
               “It was extremely easy to input the scores and move onto the next game—it sure beats paper.”
             </p>
-            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider">
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3 text-[11px] uppercase tracking-wider">
               <span class="text-emerald-300 font-semibold">Floor Helper</span>
               <span class="text-slate-400">24-Lane Live Scoring</span>
             </div>
@@ -1885,10 +1871,10 @@
     <!-- =================================================================== -->
     <!-- 7. FAQ ACCORDION                                                    -->
     <!-- =================================================================== -->
-    <section id="faq" class="py-20 lg:py-24">
+    <section id="faq" class="py-14 lg:py-16">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Policies & Answers</span>
+          <span class="text-xs uppercase tracking-wider text-cyan-400">Policies & Answers</span>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Frequently Asked Questions
           </h2>
@@ -1944,7 +1930,7 @@
     <section id="anything-else" class="py-16 lg:py-20 bg-[#0E1726] border-t border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Honest Scope · Straight Answers</span>
+          <span class="text-xs uppercase tracking-wider text-cyan-400">Honest Scope · Straight Answers</span>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Have Something Else in Mind? Let's Talk.
           </h2>
@@ -1955,7 +1941,7 @@
 
         <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <a href="#contact" onclick="document.getElementById('serviceSelect').value='Smart Home, Nest Cameras & Wi-Fi Setup'" class="cyber-panel cyber-panel-hover rounded-2xl p-6 space-y-2.5 block">
-            <span class="block font-mono text-[11px] uppercase tracking-wider text-cyan-400">Smart Home</span>
+            <span class="block text-[11px] uppercase tracking-wider text-cyan-400">Smart Home</span>
             <h3 class="font-display text-lg font-bold text-white">Smart Home &amp; Cameras</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
               Nest or Ring cameras, video doorbells, smart thermostats, mesh Wi-Fi, and getting everything configured reliably on your phone.
@@ -1963,7 +1949,7 @@
           </a>
 
           <a href="#contact" onclick="document.getElementById('serviceSelect').value='Technical Support & Diagnostics'" class="cyber-panel cyber-panel-hover rounded-2xl p-6 space-y-2.5 block">
-            <span class="block font-mono text-[11px] uppercase tracking-wider text-emerald-400">Everyday Tech</span>
+            <span class="block text-[11px] uppercase tracking-wider text-emerald-400">Everyday Tech</span>
             <h3 class="font-display text-lg font-bold text-white">Computer &amp; Home Help</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
               Slow PCs, Mac or iPhone setup, printers, backups, file transfers, and cleaning up pop-ups or scam scares.
@@ -1971,7 +1957,7 @@
           </a>
 
           <a href="#contact" onclick="document.getElementById('serviceSelect').value='Build a Cool Idea / Custom Project'" class="cyber-panel cyber-panel-hover rounded-2xl p-6 space-y-2.5 block">
-            <span class="block font-mono text-[11px] uppercase tracking-wider text-sky-400">Build It</span>
+            <span class="block text-[11px] uppercase tracking-wider text-sky-400">Build It</span>
             <h3 class="font-display text-lg font-bold text-white">Apps, Sites &amp; Custom Ideas</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
               Have an idea for an app, website, or replacing messy spreadsheets? Let's talk through what's realistic and whether we're the right team to build it.
@@ -1979,7 +1965,7 @@
           </a>
 
           <a href="#contact" onclick="document.getElementById('serviceSelect').value='Managed IT / Helpdesk for my business'" class="cyber-panel cyber-panel-hover rounded-2xl p-6 space-y-2.5 block">
-            <span class="block font-mono text-[11px] uppercase tracking-wider text-slate-300">Small Business</span>
+            <span class="block text-[11px] uppercase tracking-wider text-slate-300">Small Business</span>
             <h3 class="font-display text-lg font-bold text-white">Business IT &amp; Setup</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
               Work email, Apple or Windows device setup, security basics, and someone local to call—without bloated agency contracts.
@@ -1989,7 +1975,7 @@
 
         <div class="mt-6 cyber-panel rounded-2xl p-6 sm:p-7 border-cyan-500/35 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-2 max-w-3xl">
-            <span class="block font-mono text-[11px] uppercase tracking-wider text-emerald-400">Second Pair of Eyes · No Scare Tactics</span>
+            <span class="block text-[11px] uppercase tracking-wider text-emerald-400">Second Pair of Eyes · No Scare Tactics</span>
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
               Built an App or Site With AI? Let's Check It Before Real Users Do.
             </h3>
@@ -2007,12 +1993,12 @@
     <!-- =================================================================== -->
     <!-- 8. STREAMLINED CONSULTATION & INTAKE FORM                           -->
     <!-- =================================================================== -->
-    <section id="contact" class="py-20 lg:py-28 bg-[#0A101D] border-t border-slate-800/80">
+    <section id="contact" class="py-14 lg:py-20 bg-[#0A101D] border-t border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-12 items-start">
           <!-- Left Column: Direct Contact & Logistics -->
           <div class="lg:col-span-5 space-y-6">
-            <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">Get In Touch</span>
+            <span class="text-xs uppercase tracking-wider text-cyan-400">Get In Touch</span>
             <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
               Tell Us What You’re Working On
             </h2>
@@ -2022,15 +2008,15 @@
 
             <!-- Direct Inbox Card -->
             <div class="cyber-panel rounded-2xl p-5 border-slate-700/80 space-y-3">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Direct Email</span>
+              <span class="text-[11px] uppercase tracking-wider text-slate-400">Direct Email</span>
               <div class="flex items-center justify-between gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5">
-                <a href="mailto:scott@legacycomputingservices.com" class="font-mono text-xs sm:text-sm text-cyan-400 hover:text-cyan-300 truncate">
+                <a href="mailto:scott@legacycomputingservices.com" class="text-xs sm:text-sm text-cyan-400 hover:text-cyan-300 truncate">
                   scott@legacycomputingservices.com
                 </a>
                 <button
                   type="button"
                   onclick="copyEmailAddress()"
-                  class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-white shrink-0 transition-colors cursor-pointer">
+                  class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-white shrink-0 transition-colors cursor-pointer">
                   Copy
                 </button>
               </div>
@@ -2041,7 +2027,7 @@
 
             <!-- Logistics & Service Area Summary (Fresh, Practical Info) -->
             <div class="rounded-2xl bg-[#0B131E]/90 border border-slate-800 p-5 space-y-3 text-xs sm:text-sm text-slate-300">
-              <p class="font-mono text-[11px] uppercase tracking-wider text-sky-400 font-semibold">
+              <p class="text-[11px] uppercase tracking-wider text-sky-400 font-semibold">
                 How Service & Handoffs Work
               </p>
               <ul class="space-y-2">
@@ -2063,7 +2049,7 @@
               <form id="intakeForm" class="space-y-5" novalidate>
                 <div class="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label for="clientName" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
+                    <label for="clientName" class="block text-xs uppercase tracking-wider text-slate-300 mb-2">
                       Your Name <span class="text-emerald-400">*</span>
                     </label>
                     <input
@@ -2075,7 +2061,7 @@
                   </div>
 
                   <div>
-                    <label for="clientEmail" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
+                    <label for="clientEmail" class="block text-xs uppercase tracking-wider text-slate-300 mb-2">
                       Email Address <span class="text-emerald-400">*</span>
                     </label>
                     <input
@@ -2089,7 +2075,7 @@
 
                 <div class="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label for="serviceSelect" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
+                    <label for="serviceSelect" class="block text-xs uppercase tracking-wider text-slate-300 mb-2">
                       What Can We Help With? <span class="text-emerald-400">*</span>
                     </label>
                     <select
@@ -2111,7 +2097,7 @@
                   </div>
 
                   <div>
-                    <label for="timelineBudget" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
+                    <label for="timelineBudget" class="block text-xs uppercase tracking-wider text-slate-300 mb-2">
                       Target Timeline or Budget (Optional)
                     </label>
                     <input
@@ -2123,7 +2109,7 @@
                 </div>
 
                 <div>
-                  <label for="plainEnglishGoal" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-2">
+                  <label for="plainEnglishGoal" class="block text-xs uppercase tracking-wider text-slate-300 mb-2">
                     Project Goal or Issue Description <span class="text-emerald-400">*</span>
                   </label>
                   <textarea
@@ -2160,7 +2146,7 @@
                   </svg>
                 </div>
                 <div class="space-y-2">
-                  <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">Ready to Send</span>
+                  <span class="text-xs uppercase tracking-widest text-emerald-400">Ready to Send</span>
                   <h3 class="font-display text-2xl font-bold text-white">Thanks, <span id="confirmName">Friend</span>!</h3>
                   <p class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
                     Your inquiry regarding <strong id="confirmService" class="text-cyan-400">Tech Support</strong> is formatted and ready. Click below to send it directly through your email app, or edit and send another.
@@ -2208,7 +2194,7 @@
             </div>
             <div>
               <span class="block font-display text-base font-extrabold tracking-wide text-white uppercase">Legacy Computing Services LLC</span>
-              <span class="block font-mono text-xs text-sky-400">Protecting what matters. Building what’s next.</span>
+              <span class="block text-xs text-sky-400">Protecting what matters. Building what’s next.</span>
             </div>
           </div>
           <p class="text-sm text-slate-400 max-w-md leading-relaxed">
@@ -2217,7 +2203,7 @@
         </div>
 
         <div class="lg:col-span-3 space-y-3">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-slate-300">Quick Links</h3>
+          <h3 class="text-xs uppercase tracking-wider text-slate-300">Quick Links</h3>
           <ul class="space-y-2 text-sm text-slate-400">
             <li><a href="#services" class="hover:text-cyan-400 transition-colors">What Each Service Takes</a></li>
             <li><a href="#software" class="hover:text-cyan-400 transition-colors">Legacy Software Suite</a></li>
@@ -2236,12 +2222,12 @@
         </div>
 
         <div class="lg:col-span-4 space-y-3">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-slate-300">Service Area & Contact</h3>
+          <h3 class="text-xs uppercase tracking-wider text-slate-300">Service Area & Contact</h3>
           <p class="text-sm text-slate-400 leading-relaxed">
             Bel Air, Forest Hill, Aberdeen, Abingdon, Fallston & Greater Harford County, Maryland (plus remote support & web engineering nationwide).
           </p>
-          <p class="text-sm font-mono text-cyan-400">scott@legacycomputingservices.com</p>
-          <p class="text-xs font-mono text-slate-500">legacycomputingservices.com</p>
+          <p class="text-sm text-cyan-400">scott@legacycomputingservices.com</p>
+          <p class="text-xs text-slate-500">legacycomputingservices.com</p>
         </div>
       </div>
 
@@ -2249,13 +2235,13 @@
         <div class="mx-auto inline-flex items-center gap-2.5 sm:mx-0">
           <img src="assets/legacy-umbrella-shield.png" width="36" height="38" alt="" class="h-auto w-9 shrink-0" />
           <span class="text-left leading-tight">
-            <span class="block font-mono text-[0.66rem] font-semibold tracking-[0.06em] text-slate-500">A Legacy Company</span>
+            <span class="block text-[0.66rem] font-semibold tracking-[0.06em] text-slate-500">A Legacy Company</span>
             <span class="mt-0.5 block text-[0.84rem] font-bold text-slate-300">Legacy Computing Services, LLC</span>
           </span>
         </div>
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© <span id="yearSpan">2026</span> Legacy Computing Services LLC. All rights reserved.</p>
-          <p class="font-mono flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <p class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <a href="privacy.html" class="text-slate-400 hover:text-cyan-400">Privacy Policy</a>
             <a href="https://legacybowlingacademy.com/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-cyan-400">Legacy Bowling Academy</a>
             <a href="https://legacycreations.art/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-cyan-400">Legacy Creations</a>
@@ -2403,9 +2389,9 @@
     // -----------------------------------------------------------------------
     const serviceData = {
       'websites': {
-        tagline: '01 // Websites & Updates',
+        tagline: 'Websites & Updates',
         title: 'Website Building & Modernization',
-        overview: 'Fast, mobile-friendly websites for local businesses and nonprofits—no overpriced agency retainers.',
+        overview: 'Fast, mobile-friendly websites for local businesses and nonprofits, without overpriced agency retainers.',
         timeline: '2–4 Weeks',
         timelineNote: 'Depends on how quickly we gather your photos & info',
         pricing: 'Flat Project Fee ($750–$2,400+)',
@@ -2426,13 +2412,13 @@
         selectOption: 'Website Building & Modernization'
       },
       'custom-pc': {
-        tagline: '02 // Custom PCs Built to Last',
+        tagline: 'Custom PCs Built to Last',
         title: 'Custom PC Builds',
-        overview: 'Custom desktops tailored to gaming, editing, CAD, or quiet office work—with zero pre-installed bloatware.',
+        overview: 'Custom desktops tailored to gaming, editing, CAD, or quiet office work, with no pre-installed bloatware.',
         timeline: '5–10 Business Days',
         timelineNote: 'Includes parts shipping, assembly & 24-hour stability burn-in',
         pricing: 'Actual Retail Parts + Flat Build Fee ($175–$275)',
-        pricingNote: 'Itemized receipts included · Zero hardware markup',
+        pricingNote: 'Itemized receipts included · No parts markup',
         honestTruth: 'We pick reliable, standard parts for your budget, pass through exact retail receipts for full warranties, and stress-test overnight before handoff.',
         checklist: [
           'What you primarily do on the PC',
@@ -2449,14 +2435,14 @@
         selectOption: 'Custom PC Build'
       },
       'upgrades': {
-        tagline: '03 // Speed Up Your Computer',
+        tagline: 'Speed Up Your Computer',
         title: 'PC Upgrades',
         overview: 'Make your current desktop or laptop boot faster and run cooler without buying new or losing files.',
         timeline: '1–3 Business Days',
         timelineNote: 'Often same-day once compatible parts arrive',
         pricing: '$95–$145 Flat Labor + Parts at Cost',
         pricingNote: 'Compatibility verified before ordering parts',
-        honestTruth: 'We check real bottlenecks before you spend a dime—if an SSD and RAM boost buys 3+ fast years, we recommend that first.',
+        honestTruth: 'We check real bottlenecks before you spend a dime. If an SSD and RAM boost buys 3+ fast years, we recommend that first.',
         checklist: [
           'Your PC brand/model number',
           'What feels slow or runs out of space',
@@ -2472,14 +2458,14 @@
         selectOption: 'Workstation & PC Upgrades'
       },
       'support': {
-        tagline: '04 // Fixes & Tech Support',
+        tagline: 'Fixes & Tech Support',
         title: 'Technical Support & Diagnostics',
         overview: 'Plain-English fixes for crashes, slowdowns, pop-ups, printers, and Wi-Fi issues.',
         timeline: 'Same-Day Remote or 24–48 Hr Local',
         timelineNote: 'Local drop-off, pickup, or on-site',
         pricing: '$95 Flat Diagnostic (Credited Toward Repair)',
         pricingNote: 'Clear approval before any additional work',
-        honestTruth: 'No mystery hourly meter—we find the root cause, explain it clearly, fix it cleanly, and help keep it from coming back.',
+        honestTruth: 'No mystery hourly meter. We find the root cause, explain it clearly, fix it cleanly, and help keep it from coming back.',
         checklist: [
           'Brief note on what is happening',
           'Remote help vs. local drop-off / on-site',
@@ -2495,9 +2481,9 @@
         selectOption: 'Technical Support & Diagnostics'
       },
       'software': {
-        tagline: '05 // Custom Business Software',
+        tagline: 'Custom Business Software',
         title: 'Custom Business Software',
-        overview: 'Custom web software for scheduling, tracking, customer records, and reporting—built around your exact workflow.',
+        overview: 'Custom web software for scheduling, tracking, customer records, and reporting, built around your workflow.',
         ctaLabel: 'Ask About Custom Business Software',
         selectOption: 'Custom business software'
       }
@@ -2527,27 +2513,22 @@
       const data = serviceData[key];
       if (!data) return;
 
-      const applyTabSpan = (btn) => {
-        const span = btn.getAttribute('data-tab-span');
-        if (span) btn.classList.add(...span.split(/\s+/));
-      };
-
-      // Update tab button styles & ARIA states
+            // Update tab button styles & ARIA states
       document.querySelectorAll('.svc-tab').forEach(btn => {
         btn.setAttribute('aria-selected', 'false');
-        btn.className = 'svc-tab text-left p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-slate-200 font-bold transition-all cursor-pointer';
-        applyTabSpan(btn);
+        const keepSpan = btn.id === 'tab-software' ? ' col-span-2 sm:col-span-1' : '';
+        btn.className = 'svc-tab' + keepSpan + ' text-left p-4 rounded-xl bg-[#131D2B] border border-slate-800 hover:border-slate-600 text-slate-200 font-semibold transition-all cursor-pointer';
         const sub = btn.querySelector('span:first-child');
-        if (sub) sub.className = 'block font-mono text-[11px] uppercase text-cyan-400';
+        if (sub) sub.className = 'block text-[11px] font-medium uppercase tracking-wide text-cyan-400';
       });
 
       const activeBtn = document.getElementById(`tab-${key}`);
       if (activeBtn) {
         activeBtn.setAttribute('aria-selected', 'true');
-        activeBtn.className = 'svc-tab text-left p-4 rounded-2xl bg-cyan-500 text-slate-950 font-bold shadow-cyber-cyan transition-all cursor-pointer';
-        applyTabSpan(activeBtn);
+        const keepSpan = activeBtn.id === 'tab-software' ? ' col-span-2 sm:col-span-1' : '';
+        activeBtn.className = 'svc-tab' + keepSpan + ' text-left p-4 rounded-xl bg-[#18A2D6] text-slate-950 font-semibold transition-all cursor-pointer';
         const activeSub = activeBtn.querySelector('span:first-child');
-        if (activeSub) activeSub.className = 'block font-mono text-[11px] uppercase opacity-80';
+        if (activeSub) activeSub.className = 'block text-[11px] font-medium uppercase tracking-wide opacity-80';
       }
 
       // Null-safe helper for text hydration
@@ -2676,11 +2657,11 @@
       document.querySelectorAll('.scenario-btn').forEach((btn, i) => {
         const tag = btn.querySelector('span');
         if (i === idx) {
-          btn.className = 'scenario-btn text-left p-6 rounded-2xl bg-slate-900 border-2 border-cyan-400 shadow-cyber-cyan transition-all cursor-pointer';
-          tag.className = 'font-mono text-xs text-cyan-400 uppercase';
+          btn.className = 'scenario-btn text-left p-5 rounded-xl bg-[#131D2B] border-2 border-cyan-400 transition-all cursor-pointer';
+          tag.className = 'text-xs font-semibold text-cyan-400';
         } else {
-          btn.className = 'scenario-btn text-left p-6 rounded-2xl bg-slate-900/70 border-2 border-slate-800 hover:border-slate-600 transition-all cursor-pointer';
-          tag.className = 'font-mono text-xs text-slate-400 uppercase';
+          btn.className = 'scenario-btn text-left p-5 rounded-xl bg-[#131D2B] border-2 border-slate-800 hover:border-slate-600 transition-all cursor-pointer';
+          tag.className = 'text-xs font-semibold text-slate-400';
         }
       });
 
@@ -2801,113 +2782,6 @@
         banner.classList.add('translate-y-24', 'opacity-0');
       }, 4000);
     }
-
-    // -----------------------------------------------------------------------
-    // 8. HERO LOGO STAGE CYBER MATRIX BACKGROUND ANIMATION
-    // -----------------------------------------------------------------------
-    (function initHeroMatrix() {
-      const canvas = document.getElementById('matrixCanvas');
-      const container = document.getElementById('heroLogoStage');
-      if (!canvas || !container) return;
-
-      const ctx = canvas.getContext('2d');
-      const chars = '01011001LCS<>/{}[]#01';
-      const fontSize = 13;
-      let columns = 0;
-      let drops = [];
-      let lastFrame = 0;
-      const frameInterval = 55; // Smooth, calm telemetry cadence (~18fps)
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function resizeMatrix() {
-        const rect = container.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        columns = Math.ceil(rect.width / fontSize);
-        drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -24));
-
-        if (prefersReducedMotion) {
-          drawStaticFrame(rect.width, rect.height);
-        }
-      }
-
-      function drawStaticFrame(width, height) {
-        ctx.clearRect(0, 0, width, height);
-        ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
-        for (let i = 0; i < columns; i++) {
-          const rows = Math.floor(height / fontSize);
-          for (let r = 0; r < rows; r += 2) {
-            if ((i + r) % 3 === 0) {
-              const glyph = chars[Math.floor(Math.random() * chars.length)];
-              ctx.fillStyle = r % 4 === 0 ? 'rgba(56, 189, 248, 0.35)' : 'rgba(24, 162, 214, 0.22)';
-              ctx.fillText(glyph, i * fontSize, r * fontSize);
-            }
-          }
-        }
-      }
-
-      let running = false;
-      function renderMatrix(timestamp) {
-        if (prefersReducedMotion || !inView) { running = false; return; }
-        running = true;
-        requestAnimationFrame(renderMatrix);
-
-        if (timestamp - lastFrame < frameInterval) return;
-        lastFrame = timestamp;
-
-        const width = container.clientWidth;
-        const height = container.clientHeight;
-
-        // Soft steel-navy trail fade matching #0B131E
-        ctx.fillStyle = 'rgba(11, 19, 30, 0.14)';
-        ctx.fillRect(0, 0, width, height);
-
-        ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
-
-        for (let i = 0; i < drops.length; i++) {
-          const yPos = drops[i] * fontSize;
-          if (yPos > 0) {
-            const glyph = chars[Math.floor(Math.random() * chars.length)];
-            // Bright cyan-silver head, deeper teal body
-            const isHead = Math.random() > 0.72;
-            ctx.fillStyle = isHead ? 'rgba(125, 211, 252, 0.72)' : 'rgba(24, 162, 214, 0.34)';
-            ctx.fillText(glyph, i * fontSize, yPos);
-          }
-
-          if (yPos > height && Math.random() > 0.965) {
-            drops[i] = 0;
-          }
-          drops[i]++;
-        }
-      }
-
-      const observer = new ResizeObserver(() => resizeMatrix());
-      observer.observe(container);
-      resizeMatrix();
-
-      let inView = true;
-      let started = false;
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver((entries) => {
-          inView = Boolean(entries[0] && entries[0].isIntersecting);
-          if (inView && started && !running && !prefersReducedMotion) requestAnimationFrame(renderMatrix);
-        }, { threshold: 0.05 }).observe(container);
-      }
-
-      const startLoop = () => {
-        if (prefersReducedMotion || started) return;
-        started = true;
-        if (inView) requestAnimationFrame(renderMatrix);
-      };
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(startLoop, { timeout: 600 });
-      } else {
-        setTimeout(startLoop, 350);
-      }
-    })();
   </script>
 
   <!-- Homepage chat. Hidden unless window.LCS_CHAT_ENDPOINT is a full http(s) URL. -->
@@ -3106,8 +2980,8 @@
       }
 
       function scheduleTeaser() {
-        if (!teaser || !teaserAsk || !teaserDismiss || teaserBlocked()) return;
-        teaserShowTimer = window.setTimeout(showTeaser, TEASER_DELAY_MS);
+        // Keep the floating shield quiet so the teaser bubble never overlaps buttons or content.
+        return;
       }
 
       function scrollLog() {
