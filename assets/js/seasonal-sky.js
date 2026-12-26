@@ -1,7 +1,7 @@
 /**
  * Legacy Family Seasonal Sky Easter Egg
- * - Dec 1 – Dec 26: Flying Santa sleigh & reindeer silhouette with golden stardust trail
- * - Dec 27 – Jan 2: Minimalist New Year fireworks bursts in the background sky
+ * - Dec 1 – Dec 25: Flying Santa sleigh & reindeer silhouette with golden stardust trail
+ * - Dec 26 – Jan 2: Minimalist New Year fireworks bursts in the background sky
  * - Jan 3 – Nov 30: Completely dormant (zero DOM/CPU overhead)
  *
  * Preview overrides: ?sky=santa | ?sky=newyear | ?sky=off
@@ -30,8 +30,8 @@
     const now = new Date();
     const month = now.getMonth() + 1; // 1–12
     const day = now.getDate();        // 1–31
-    if (month === 12 && day >= 1 && day <= 26) return 'santa';
-    if ((month === 12 && day >= 27) || (month === 1 && day <= 2)) return 'newyear';
+    if (month === 12 && day >= 1 && day <= 25) return 'santa';
+    if ((month === 12 && day >= 26) || (month === 1 && day <= 2)) return 'newyear';
     return 'off';
   }
 
@@ -242,7 +242,7 @@
   }
 
   /* ------------------------------------------------------------------------ */
-  /* Mode 2: Classy Minimalist New Year Fireworks (Dec 27 – Jan 2)            */
+  /* Mode 2: Classy Minimalist New Year Fireworks (Dec 26 – Jan 2)            */
   /* ------------------------------------------------------------------------ */
   function startNewYearMode() {
     const canvas = createOverlay('canvas');
